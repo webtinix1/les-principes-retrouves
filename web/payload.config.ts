@@ -25,6 +25,7 @@ import { Recueils } from "./payload/globals/recueils";
 import { TextesLecture } from "./payload/collections/TextesLecture";
 import { Articles, Medias } from "./payload/collections/Blog";
 import { editeurProse } from "./payload/editeur";
+import { LOCALISATION, traduisible } from "./payload/localisation";
 import { amorcer } from "./payload/seed";
 import { emailAdapter } from "./payload/email";
 import { purgerJournal } from "./lib/espace/securite";
@@ -57,7 +58,7 @@ export default buildConfig({
   },
   i18n: { supportedLanguages: { fr }, fallbackLanguage: "fr" },
   collections: [
-    Ouvrages,
+    traduisible(Ouvrages),
     CommandesOuvrages,
     PaiementsOuvrages,
     VentesNumeriques,
@@ -65,23 +66,25 @@ export default buildConfig({
     Reclamations,
     Commandes,
     CodesAcces,
-    Modules,
+    traduisible(Modules),
     MessagesContact,
-    Ressources,
+    traduisible(Ressources),
     Documents,
-    Strates,
-    Concepts,
-    Autorites,
-    TextesLecture,
-    Articles,
-    Medias,
+    traduisible(Strates),
+    traduisible(Concepts),
+    traduisible(Autorites),
+    traduisible(TextesLecture),
+    traduisible(Articles),
+    traduisible(Medias),
     Users,
     Lecteurs,
     DemandesService,
     PropositionsCollaboration,
     JournalSecurite,
   ],
-  globals: [...GLOBALS_CONTENU, VenteOuvrages, LibrairieReglages, Recueils],
+  globals: [...GLOBALS_CONTENU.map(traduisible), VenteOuvrages, LibrairieReglages, traduisible(Recueils)],
+  // Trois langues : français (référence), anglais, espagnol.
+  localization: LOCALISATION,
   editor: editeurProse,
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL || "" },

@@ -136,7 +136,7 @@ export interface Config {
   db: {
     defaultIDType: string;
   };
-  fallbackLocale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('fr' | 'en' | 'es') | ('fr' | 'en' | 'es')[];
   globals: {
     'contenu-fronton': ContenuFronton;
     'contenu-accueil': ContenuAccueil;
@@ -189,7 +189,7 @@ export interface Config {
     'librairie-reglages': LibrairieReglagesSelect<false> | LibrairieReglagesSelect<true>;
     recueils: RecueilsSelect<false> | RecueilsSelect<true>;
   };
-  locale: null;
+  locale: 'fr' | 'en' | 'es';
   widgets: {
     collections: CollectionsWidget;
   };
