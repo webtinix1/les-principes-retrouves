@@ -1,4 +1,5 @@
 import { getSurcharge } from "@/lib/contenu";
+import { langueCourante } from "@/lib/i18n-serveur";
 
 type BlocProseV16Props = {
   /** Clé « riche » du registre (`content/blocs/`). */
@@ -20,7 +21,8 @@ type BlocProseV16Props = {
  * `.wrap`, exactement comme dans le prototype.
  */
 export async function BlocProseV16({ cle, classeSurcharge, children }: BlocProseV16Props) {
-  const surcharge = await getSurcharge(cle);
+  const langue = await langueCourante();
+  const surcharge = await getSurcharge(cle, langue);
 
   if (surcharge?.type === "html") {
     return (

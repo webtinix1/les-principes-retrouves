@@ -26,6 +26,7 @@ import { TextesLecture } from "./payload/collections/TextesLecture";
 import { Articles, Medias } from "./payload/collections/Blog";
 import { editeurProse } from "./payload/editeur";
 import { LOCALISATION, traduisible } from "./payload/localisation";
+import { pluginTraduction } from "./payload/traduction";
 import { amorcer } from "./payload/seed";
 import { emailAdapter } from "./payload/email";
 import { purgerJournal } from "./lib/espace/securite";
@@ -85,6 +86,8 @@ export default buildConfig({
   globals: [...GLOBALS_CONTENU.map(traduisible), VenteOuvrages, LibrairieReglages, traduisible(Recueils)],
   // Trois langues : français (référence), anglais, espagnol.
   localization: LOCALISATION,
+  // Bouton « Traduire » : actif seulement si OPENAI_API_KEY ou GOOGLE_TRANSLATE_API_KEY est définie.
+  plugins: pluginTraduction(),
   editor: editeurProse,
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL || "" },

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/lien";
 import { useState } from "react";
 
 export function FormulaireReinitialisation({ t, token }: { t: Record<string, string>; token: string }) {

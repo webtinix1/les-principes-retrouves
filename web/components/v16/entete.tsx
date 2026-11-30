@@ -1,24 +1,30 @@
-import Link from "next/link";
+import Link from "@/components/lien";
 import { getNavigation } from "@/lib/navigation-textes";
+import { langueCourante } from "@/lib/i18n-serveur";
 import { NavigationV16 } from "@/components/v16/navigation";
+import { SelecteurLangue } from "@/components/v16/selecteur-langue";
 
-/** En-tête du prototype V16 : filet doré, marque en losange, navigation. */
+/** En-tête du prototype V16 : filet doré, marque en losange, navigation, sélecteur de langue. */
 export async function EnteteV16() {
-  const { pages, textes: t } = await getNavigation();
+  const langue = await langueCourante();
+  const { pages, textes: t } = await getNavigation(langue);
   return (
     <>
       <div className="topline" />
       <header>
         <div className="header-inner">
-          <Link className="brand" href="/" aria-label={t["marque.logo_aria"]}>
-            <div className="brand-mark" aria-hidden="true">
-              <span>{t["v16.marque_symbole"]}</span>
-            </div>
-            <div>
-              <div className="brand-name">{t["v16.marque_nom"]}</div>
-              <div className="brand-sub">{t["v16.marque_devise"]}</div>
-            </div>
-          </Link>
+          <div className="entete-marque">
+            <Link className="brand" href="/" aria-label={t["marque.logo_aria"]}>
+              <div className="brand-mark" aria-hidden="true">
+                <span>{t["v16.marque_symbole"]}</span>
+              </div>
+              <div>
+                <div className="brand-name">{t["v16.marque_nom"]}</div>
+                <div className="brand-sub">{t["v16.marque_devise"]}</div>
+              </div>
+            </Link>
+            <SelecteurLangue langue={langue} aria="Langue · Language · Idioma" />
+          </div>
           <NavigationV16
             pages={pages.flatMap((p) => {
               const lien = { page_id: p.page_id, label: p.label, href: p.href };

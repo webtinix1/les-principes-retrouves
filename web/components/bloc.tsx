@@ -3,6 +3,7 @@ import { PROSE_CLASS } from "@/components/section";
 import { isValidElement } from "react";
 import { getSurcharge } from "@/lib/contenu";
 import { ancrerTitres, ancreTitre, libelleTitre } from "@/lib/contenu/sanitize";
+import { langueCourante } from "@/lib/i18n-serveur";
 
 /**
  * Blocs de contenu éditables depuis le back-office Payload (/admin → Pages).
@@ -49,7 +50,8 @@ type BlocProseProps = {
 
 /** Bloc de prose multi-paragraphes, dans la colonne de lecture standard. */
 export async function BlocProse({ cle, className, ancres, children }: BlocProseProps) {
-  const surcharge = await getSurcharge(cle);
+  const langue = await langueCourante();
+  const surcharge = await getSurcharge(cle, langue);
 
   if (surcharge?.type === "html") {
     return (
@@ -87,7 +89,8 @@ export async function BlocTexte({
   className,
   children,
 }: BlocTexteProps) {
-  const surcharge = await getSurcharge(cle);
+  const langue = await langueCourante();
+  const surcharge = await getSurcharge(cle, langue);
 
   return (
     <Balise data-bloc={cle} className={className}>
@@ -142,7 +145,8 @@ export async function sommaireDuBloc(
   cle: string,
   contenu: React.ReactNode,
 ): Promise<{ id: string; label: string }[]> {
-  const surcharge = await getSurcharge(cle);
+  const langue = await langueCourante();
+  const surcharge = await getSurcharge(cle, langue);
   if (surcharge?.type === "html") {
     return ancrerTitres(surcharge.html)
       .titres.filter((t) => t.niveau === 2)

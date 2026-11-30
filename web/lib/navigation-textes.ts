@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { getTextes } from "@/lib/contenu";
+import { LANGUE_DEFAUT, type Langue } from "@/payload/localisation";
 import { FOOTER_LINKS, NAV_PAGES, type Famille, type NavPage, type PageCanonique } from "@/lib/navigation";
 
 /**
@@ -50,8 +51,8 @@ export type Navigation = {
 };
 
 /** Navigation du site avec ses textes éditables (mise en cache pour le rendu). */
-export const getNavigation = cache(async (): Promise<Navigation> => {
-  const t = await getTextes("site_navigation");
+export const getNavigation = cache(async (langue: Langue = LANGUE_DEFAUT): Promise<Navigation> => {
+  const t = await getTextes("site_navigation", langue);
   const pages = NAV_PAGES.map((p) => ({
     ...p,
     label: t[`menu.${p.page_id}`] || p.label,
@@ -73,8 +74,11 @@ export const getNavigation = cache(async (): Promise<Navigation> => {
 });
 
 /** Page canonique (libellés éditables) par identifiant. */
-export async function getPageCanonique(page_id: string): Promise<PageCanonique & { nomFamille: string }> {
-  const nav = await getNavigation();
+export async function getPageCanonique(
+  page_id: string,
+  langue: Langue = LANGUE_DEFAUT,
+): Promise<PageCanonique & { nomFamille: string }> {
+  const nav = await getNavigation(langue);
   const p = nav.pages.find((x) => x.page_id === page_id);
   if (!p) throw new Error(`Page de navigation inconnue : ${page_id}`);
   return { ...p, nomFamille: nav.nomFamille[p.famille] };

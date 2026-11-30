@@ -1,5 +1,6 @@
 import { getListe, getTexte } from "@/lib/contenu";
 import { cn } from "@/lib/utils";
+import { langueCourante } from "@/lib/i18n-serveur";
 
 /**
  * Rappel de la boucle d'accès (dessinée en grand sur Transmission) :
@@ -20,10 +21,11 @@ export async function BoucleAcces({
   courante?: number;
   className?: string;
 }) {
-  const etapes = await getListe<{ repere: string; texte: string }>("site_interface.boucle_etapes");
-  const ici_libelle = await getTexte("site_interface.boucle.ici");
-  const aria = await getTexte("site_interface.boucle.aria");
-  const legende = await getTexte("site_interface.boucle.legende");
+  const langue = await langueCourante();
+  const etapes = await getListe<{ repere: string; texte: string }>("site_interface.boucle_etapes", langue);
+  const ici_libelle = await getTexte("site_interface.boucle.ici", undefined, langue);
+  const aria = await getTexte("site_interface.boucle.aria", undefined, langue);
+  const legende = await getTexte("site_interface.boucle.legende", undefined, langue);
   return (
     <figure aria-label={aria} className={cn("m-0 flex flex-col gap-4", className)}>
       <ol className="relative flex flex-col">

@@ -4,6 +4,7 @@ import { buttonVariants } from "@/components/ui/button";
 import type { RessourceCms } from "@/lib/cms";
 import { getTextes, remplir } from "@/lib/contenu";
 import { cn } from "@/lib/utils";
+import { langueCourante } from "@/lib/i18n-serveur";
 
 /** Libellé d'un niveau d'accès (« module_i » → « Module I »), textes du back-office. */
 export function libelleNiveau(t: Record<string, string>, niveau: string): string | undefined {
@@ -53,8 +54,9 @@ export async function CarteRessource({
   unlocked: boolean;
   available: boolean;
 }) {
+  const langue = await langueCourante();
   // Textes d'interface : back-office, global « Site — Interface ».
-  const t = await getTextes("site_interface");
+  const t = await getTextes("site_interface", langue);
   const niveauLabel = libelleNiveau(t, ressource.niveau_requis) ?? t["niveau.inconnu"];
   const etat = available && unlocked ? "ouvert" : !available ? "attente" : "reserve";
   return (

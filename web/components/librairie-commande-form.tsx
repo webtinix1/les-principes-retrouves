@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { cheminLangue } from "@/lib/i18n";
+import { useLangue } from "@/lib/i18n-client";
 
 export type ZoneClient = {
   nom: string;
@@ -24,6 +26,7 @@ const euro = (n: number) =>
 
 /** Formulaire de commande de l'édition imprimée (le serveur recalcule tous les montants). */
 export function LibrairieCommandeForm({ tome, titre, prix, zones, pays, t }: Props) {
+  const langue = useLangue();
   const [quantite, setQuantite] = useState(1);
   const [codePays, setCodePays] = useState("CG");
   const [etat, setEtat] = useState<"idle" | "envoi" | "erreur">("idle");
@@ -65,7 +68,7 @@ export function LibrairieCommandeForm({ tome, titre, prix, zones, pays, t }: Pro
       });
       const d = (await res.json()) as { ok: boolean; redirect?: string; error?: string };
       if (res.ok && d.ok && d.redirect) {
-        window.location.assign(d.redirect);
+        window.location.assign(cheminLangue(langue, d.redirect));
         return;
       }
       setErreur(d.error ?? t.erreur);

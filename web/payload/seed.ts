@@ -7,7 +7,7 @@ import { STRATES } from "@/content/concepts";
 import { AUTORITES } from "@/content/autorites";
 import { WORKING_PAPERS, PIECES_OPERATOIRES } from "@/content/working-papers";
 import { RECUEILS, type BlocLecture, type Recueil } from "@/content/lectures";
-import { nomChamp, slugGlobal } from "./globals/contenu";
+import { nomChamp, partiesPage, slugGlobal, slugsGlobal } from "./globals/contenu";
 import { AMORCE_LISTES } from "./globals/listes";
 
 /**
@@ -150,11 +150,14 @@ async function amorcerCollections(payload: Payload) {
 async function amorcerPages(payload: Payload) {
   const origine = ORIGINE as Origine;
   for (const page of PAGES_BLOCS) {
-    const slug = slugGlobal(page);
+    // Une longue page est répartie sur plusieurs globals : chacun est amorcé à part.
+    const slugs = slugsGlobal(page);
+    for (const [i, blocs] of partiesPage(page).entries()) {
+    const slug = slugs[i];
     const actuel = (await payload.findGlobal({ slug, depth: 0 })) as unknown as Record<string, unknown>;
 
     const data: Record<string, unknown> = {};
-    for (const bloc of page.blocs) {
+    for (const bloc of blocs) {
       const champ = nomChamp(bloc.cle);
       if (actuel[champ] != null && actuel[champ] !== "") continue;
       const o = origine[bloc.cle];
@@ -165,7 +168,7 @@ async function amorcerPages(payload: Payload) {
         if (texte) data[champ] = texte;
       }
     }
-    for (const liste of page.listes ?? []) {
+    for (const liste of i === 0 ? (page.listes ?? []) : []) {
       const existant = actuel[liste.nom];
       if (Array.isArray(existant) && existant.length > 0) continue;
       data[liste.nom] = liste.origine.map((el) =>
@@ -176,7 +179,8 @@ async function amorcerPages(payload: Payload) {
     }
     if (Object.keys(data).length === 0) continue;
     await payload.updateGlobal({ slug, data: data as never });
-    payload.logger.info(`[amorçage] ${page.chemin} (${page.page}) : ${Object.keys(data).length} champ(s)`);
+    payload.logger.info(`[amorçage] ${page.chemin} (${slug}) : ${Object.keys(data).length} champ(s)`);
+    }
   }
 }
 

@@ -1,4 +1,5 @@
 import { getTexte, getTextes } from "@/lib/contenu";
+import { LANGUE_DEFAUT, type Langue } from "@/payload/localisation";
 
 /**
  * Textes d'interface de la lecture des tomes (registre content/blocs/site_lecture.ts,
@@ -13,11 +14,11 @@ export function remplacer(texte: string, valeurs: Valeurs = {}): string {
 }
 
 /** Un texte de « site_lecture » (clé courte : "citer.titre"), marqueurs remplis. */
-export async function libelle(cle: string, valeurs?: Valeurs): Promise<string> {
-  return remplacer(await getTexte(`site_lecture.${cle}`), valeurs);
+export async function libelle(cle: string, valeurs?: Valeurs, langue: Langue = LANGUE_DEFAUT): Promise<string> {
+  return remplacer(await getTexte(`site_lecture.${cle}`, undefined, langue), valeurs);
 }
 
 /** Tous les textes de « site_lecture », par clé courte (marqueurs non remplis). */
-export function libellesLecture(): Promise<Record<string, string>> {
-  return getTextes("site_lecture");
+export function libellesLecture(langue: Langue = LANGUE_DEFAUT): Promise<Record<string, string>> {
+  return getTextes("site_lecture", langue);
 }

@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { separerLangue } from "@/lib/i18n";
 
 /**
  * Aides à la lecture ajoutées au prototype V16, sans toucher aux textes :
@@ -62,7 +63,7 @@ export function AidesLecture({ sommaire, retourHaut }: { sommaire: string; retou
     const id = requestAnimationFrame(() => {
       const s = lireSections();
       const longue = document.documentElement.scrollHeight > window.innerHeight * 3;
-      setSections(s.length >= 4 && longue && !pathname.startsWith("/ouvrage") ? s : []);
+      setSections(s.length >= 4 && longue && !separerLangue(pathname).chemin.startsWith("/ouvrage") ? s : []);
       setOuvert(false);
     });
     return () => cancelAnimationFrame(id);

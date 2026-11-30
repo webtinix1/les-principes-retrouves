@@ -12,6 +12,7 @@ import * as migration_20261127_100915_integration_lots_2_3 from './20261127_1009
 import * as migration_20261127_163516_blog from './20261127_163516_blog';
 import * as migration_20261130_174000_articles_exemple from './20261130_174000_articles_exemple';
 import * as migration_20261130_175815_multilingue from './20261130_175815_multilingue';
+import * as migration_20261130_182739_decoupage_pages_longues from './20261130_182739_decoupage_pages_longues';
 
 export const migrations = [
   {
@@ -82,6 +83,11 @@ export const migrations = [
   {
     up: migration_20261130_175815_multilingue.up,
     down: migration_20261130_175815_multilingue.down,
-    name: '20261130_175815_multilingue'
+    name: '20261130_175815_multilingue',
+  },
+  {
+    up: migration_20261130_182739_decoupage_pages_longues.up,
+    down: migration_20261130_182739_decoupage_pages_longues.down,
+    name: '20261130_182739_decoupage_pages_longues'
   },
 ];

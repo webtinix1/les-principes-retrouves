@@ -1,4 +1,5 @@
 import { getListe, getTextes } from "@/lib/contenu";
+import { langueCourante } from "@/lib/i18n-serveur";
 
 /**
  * Textes des formulaires (back-office, global « Site — Formulaires »), lus côté
@@ -13,9 +14,10 @@ export type TextesFormulaires = {
 };
 
 export async function getTextesFormulaires(): Promise<TextesFormulaires> {
+  const langue = await langueCourante();
   const [textes, pays] = await Promise.all([
-    getTextes("site_formulaires"),
-    getListe<{ code: string; libelle: string }>("site_formulaires.pays"),
+    getTextes("site_formulaires", langue),
+    getListe<{ code: string; libelle: string }>("site_formulaires.pays", langue),
   ]);
   return { textes, pays };
 }

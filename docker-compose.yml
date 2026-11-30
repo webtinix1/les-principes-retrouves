@@ -44,6 +44,10 @@ services:
       CONTACT_INBOX_EMAIL: ${CONTACT_INBOX_EMAIL:-}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       RESEND_FROM: ${RESEND_FROM:-}
+      # Bouton « Traduire » du back-office : actif seulement si une clé est renseignée.
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      TRADUCTION_MODELE: ${TRADUCTION_MODELE:-}
+      GOOGLE_TRANSLATE_API_KEY: ${GOOGLE_TRANSLATE_API_KEY:-}
     volumes:
       # PDF intégraux téléversés depuis le back-office (/app/data/documents)
       - app-data:/app/data

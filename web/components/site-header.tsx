@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/lien";
 import { LogoMaat } from "@/components/logo-maat";
 import {
   BarrePosition,

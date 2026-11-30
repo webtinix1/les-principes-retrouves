@@ -1815,6 +1815,14 @@
   resolved "https://registry.yarnpkg.com/@nolyfill/is-core-module/-/is-core-module-1.0.39.tgz#3dc35ba0f1e66b403c00b39344f870298ebb1c8e"
   integrity sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==
 
+"@payload-enchants/translator@^1.3.0":
+  version "1.3.0"
+  resolved "https://registry.yarnpkg.com/@payload-enchants/translator/-/translator-1.3.0.tgz#f7e7b5bf9f2c2e906d695df9e8b08e90f117fca6"
+  integrity sha512-uALYDleB8Nqz1RDcOQ4MIYwe2GYrASh+EPxy6PlddReASm2Cyqxjd2kcbuTc0MpBir0n9/No/MdQJQLk4wOCtw==
+  dependencies:
+    bson-objectid "^2.0.4"
+    he "^1.2.0"
+
 "@payloadcms/db-postgres@3.92.1":
   version "3.92.1"
   resolved "https://registry.yarnpkg.com/@payloadcms/db-postgres/-/db-postgres-3.92.1.tgz#b1ec268a2bbc6721eca770ad8940ab416bfc3a5b"
@@ -2852,7 +2860,7 @@ browserslist@^4.24.0, browserslist@^4.26.2:
     node-releases "^2.0.50"
     update-browserslist-db "^1.2.3"
 
-bson-objectid@2.0.4:
+bson-objectid@2.0.4, bson-objectid@^2.0.4:
   version "2.0.4"
   resolved "https://registry.yarnpkg.com/bson-objectid/-/bson-objectid-2.0.4.tgz#339211572ef97dc98f2d68eaee7b99b7be59a089"
   integrity sha512-vgnKAUzcDoa+AeyYwXCoHyF2q6u/8H46dxu5JN+4/TZeq/Dlinn0K6GvxsCLb3LHUJl0m/TLiEK31kUwtgocMQ==
@@ -4588,6 +4596,11 @@ hasown@^2.0.2, hasown@^2.0.3, hasown@^2.0.4:
   integrity sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==
   dependencies:
     function-bind "^1.1.2"
+
+he@^1.2.0:
+  version "1.2.0"
+  resolved "https://registry.yarnpkg.com/he/-/he-1.2.0.tgz#84ae65fa7eafb165fddb61566ae14baf05664f0f"
+  integrity sha512-F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw==
 
 help-me@^5.0.0:
   version "5.0.0"

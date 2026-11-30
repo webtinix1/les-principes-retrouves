@@ -1,9 +1,10 @@
-import Link from "next/link";
+import Link from "@/components/lien";
 import { Lock, LockOpen } from "lucide-react";
 import { numero2 } from "@/lib/navigation";
 import { getPageCanonique } from "@/lib/navigation-textes";
 import { getTexte } from "@/lib/contenu";
 import { cn } from "@/lib/utils";
+import { langueCourante } from "@/lib/i18n-serveur";
 
 /**
  * Composants éditoriaux du design system de la refonte (planche
@@ -25,8 +26,9 @@ export async function SurCettePage({
   entrees: EntreeSommaire[];
   className?: string;
 }) {
+  const langue = await langueCourante();
   if (entrees.length < 2) return null;
-  const titreSommaire = await getTexte("site_interface.sommaire.titre");
+  const titreSommaire = await getTexte("site_interface.sommaire.titre", undefined, langue);
   return (
     <nav aria-label={titreSommaire} className={cn("flex flex-col", className)}>
       <span className="pb-2.5 font-code text-[11.5px] text-encre-3">{titreSommaire}</span>
@@ -71,8 +73,9 @@ export async function OuverturePage({
   /** Exergue ou chapeau sous l'ouverture. */
   children?: React.ReactNode;
 }) {
-  const p = await getPageCanonique(page_id);
-  const surTotal = await getTexte("site_navigation.position.sur_total");
+  const langue = await langueCourante();
+  const p = await getPageCanonique(page_id, langue);
+  const surTotal = await getTexte("site_navigation.position.sur_total", undefined, langue);
   const mots = typeof titre === "string" ? titre.split(" ") : null;
   return (
     <section className="surface-claire border-b border-filet bg-papier px-5 pt-10 pb-14 md:pt-[72px] md:pb-24 lg:px-6 xl:px-10">
@@ -217,7 +220,8 @@ export function ArticleNumerote({
 
 /** Badges de statut : jamais la couleur seule (icône, trait plein / pointillé, libellé). */
 export async function BadgeAcces({ libre }: { libre: boolean }) {
-  const libelle = await getTexte(libre ? "site_interface.badge.acces_libre" : "site_interface.badge.dans_ouvrage");
+  const langue = await langueCourante();
+  const libelle = await getTexte(libre ? "site_interface.badge.acces_libre" : "site_interface.badge.dans_ouvrage", undefined, langue);
   return libre ? (
     <span className="inline-flex h-[26px] items-center gap-1.5 rounded-[2px] border border-succes px-2.5 font-ui text-[12.5px] font-semibold whitespace-nowrap text-succes">
       <LockOpen aria-hidden="true" className="size-[13px]" strokeWidth={2} />
@@ -233,7 +237,8 @@ export async function BadgeAcces({ libre }: { libre: boolean }) {
 
 /** Fil d'Ariane. Le dernier élément est la page courante. */
 export async function FilAriane({ items }: { items: { label: string; href?: string }[] }) {
-  const aria = await getTexte("site_interface.fil_ariane.aria");
+  const langue = await langueCourante();
+  const aria = await getTexte("site_interface.fil_ariane.aria", undefined, langue);
   return (
     <nav aria-label={aria} className="font-ui text-sm text-encre-3">
       <ol className="flex flex-wrap items-center gap-2">
