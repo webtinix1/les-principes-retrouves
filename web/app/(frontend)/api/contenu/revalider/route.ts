@@ -1,4 +1,4 @@
-import { revalidatePath } from "next/cache";
+import { revaliderChemins, revaliderSite } from "@/payload/revalidation";
 import { CHEMINS_EDITABLES } from "@/content/blocs";
 import { payloadClient } from "@/lib/payload";
 import { cheminsOuvrage } from "@/content/lectures";
@@ -40,13 +40,11 @@ export async function POST(request: Request) {
     return Response.json({ erreur: "Base injoignable." }, { status: 503 });
   }
 
-  for (const chemin of CHEMINS) {
-    revalidatePath(chemin);
-  }
-  // Sommaires et textes des tomes (liens d'achat saisis dans le back-office).
-  for (const chemin of cheminsOuvrage()) {
-    revalidatePath(chemin);
-  }
+  // Tout le site dans les trois langues (pages sous /[lang], dont le Fronton
+  // et le blog), puis chaque page nommée dans chaque langue (/fr/x, /en/x, /es/x),
+  // sommaires et textes des tomes compris.
+  revaliderSite();
+  revaliderChemins([...CHEMINS, "/blog", ...cheminsOuvrage()]);
 
   return Response.json({ revalide: CHEMINS });
 }

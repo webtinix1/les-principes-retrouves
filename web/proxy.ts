@@ -15,6 +15,9 @@ import { COOKIE_LANGUE, estLangue, LANGUE_DEFAUT, LANGUES, separerLangue, type L
 /** Robots d'indexation, aperçus de liens, outils d'audit : jamais redirigés. */
 const ROBOT = /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|pingdom|lighthouse|headless|monitor/i;
 
+/** Marque d'une requête réécrite par le proxy vers `/fr/...`. */
+const EN_TETE_INTERNE = "x-langue-reecrite";
+
 /** Première langue du site désignée par l'en-tête `Accept-Language` (par ordre de préférence). */
 function langueDuNavigateur(entete: string | null): Langue | null {
   if (!entete) return null;
@@ -43,6 +46,10 @@ export function proxy(request: NextRequest) {
     return url;
   };
 
+  // Requête déjà réécrite par ce proxy (`/x` → `/fr/x`) : en production, le
+  // proxy repasse sur l'adresse réécrite ; on la laisse servir telle quelle.
+  if (request.headers.get(EN_TETE_INTERNE) === "1") return NextResponse.next();
+
   // `/fr/...` : une seule adresse pour le français, sans préfixe.
   if (prefixe && langue === LANGUE_DEFAUT) {
     return NextResponse.redirect(cible(chemin), 308);
@@ -64,7 +71,11 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  const reponse = NextResponse.rewrite(cible(`/${LANGUE_DEFAUT}${chemin === "/" ? "" : chemin}`));
+  const entetes = new Headers(request.headers);
+  entetes.set(EN_TETE_INTERNE, "1");
+  const reponse = NextResponse.rewrite(cible(`/${LANGUE_DEFAUT}${chemin === "/" ? "" : chemin}`), {
+    request: { headers: entetes },
+  });
   reponse.headers.set("Vary", "Accept-Language, Cookie");
   return reponse;
 }
