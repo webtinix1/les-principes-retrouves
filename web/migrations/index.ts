@@ -10,6 +10,7 @@ import * as migration_20261126_183826_librairie from './20261126_183826_librairi
 import * as migration_20261126_204821_librairie_navigation_textes from './20261126_204821_librairie_navigation_textes';
 import * as migration_20261127_100915_integration_lots_2_3 from './20261127_100915_integration_lots_2_3';
 import * as migration_20261127_163516_blog from './20261127_163516_blog';
+import * as migration_20261130_174000_articles_exemple from './20261130_174000_articles_exemple';
 
 export const migrations = [
   {
@@ -71,5 +72,10 @@ export const migrations = [
     up: migration_20261127_163516_blog.up,
     down: migration_20261127_163516_blog.down,
     name: '20261127_163516_blog'
+  },
+  {
+    up: migration_20261130_174000_articles_exemple.up,
+    down: migration_20261130_174000_articles_exemple.down,
+    name: '20261130_174000_articles_exemple',
   },
 ];

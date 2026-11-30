@@ -22,10 +22,13 @@ export async function EnteteV16() {
           <NavigationV16
             pages={pages.flatMap((p) => {
               const lien = { page_id: p.page_id, label: p.label, href: p.href };
-              // La librairie suit « Ouvrages » au menu, hors de l'ordre de lecture des pages.
-              return p.page_id === "ouvrage"
-                ? [lien, { page_id: "librairie", label: t["menu.librairie"] || "Librairie", href: "/librairie" }]
-                : [lien];
+              // Entrées hors de l'ordre de lecture des pages : la librairie suit
+              // « Ouvrages », le blog précède « Espace utilisateurs ».
+              if (p.page_id === "ouvrage")
+                return [lien, { page_id: "librairie", label: t["menu.librairie"] || "Librairie", href: "/librairie" }];
+              if (p.page_id === "utilisateurs")
+                return [{ page_id: "blog", label: t["menu.blog"] || "Blog", href: "/blog" }, lien];
+              return [lien];
             })}
             menu={t["v16.menu"]}
             aria={t["entete.nav_aria"]}
