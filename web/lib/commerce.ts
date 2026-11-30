@@ -1,8 +1,9 @@
 import { randomBytes } from "crypto";
 import { getModules, type ModuleCms } from "@/lib/cms";
+import { LANGUE_DEFAUT, type Langue } from "@/payload/localisation";
 
-export async function getModule(id: string): Promise<ModuleCms | undefined> {
-  return (await getModules()).find((m) => m.id === id);
+export async function getModule(id: string, langue: Langue = LANGUE_DEFAUT): Promise<ModuleCms | undefined> {
+  return (await getModules(langue)).find((m) => m.id === id);
 }
 
 /** Un module est achetable en ligne s'il a un tarif (Module I & II). Module III = devis. */

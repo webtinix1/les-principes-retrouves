@@ -4,6 +4,8 @@ import { useState } from "react";
 import { CircleAlert, ShieldCheck } from "lucide-react";
 import { CASE, CHAMP, LIBELLE, LIGNE_CASE, MESSAGE_ERREUR, OBLIGATOIRE } from "@/components/champs";
 import { cn } from "@/lib/utils";
+import { cheminLangue } from "@/lib/i18n";
+import { useLangue } from "@/lib/i18n-client";
 
 export type Regime = "b2b" | "b2c";
 
@@ -38,6 +40,7 @@ export function CheckoutFormClient({
   pays,
   ...props
 }: Props & { t: Record<string, string>; pays: { code: string; libelle: string }[] }) {
+  const langue = useLangue();
   const REGIME_LABEL: Record<Regime, string> = { b2b: t.regime_b2b, b2c: t.regime_b2c };
   const regimes: Regime[] = props.regimes ?? ["b2b", "b2c"];
   const tarif: Record<Regime, string | null> = {
@@ -76,7 +79,7 @@ export function CheckoutFormClient({
       });
       const d = (await res.json()) as { ok: boolean; error?: string; redirect?: string };
       if (res.ok && d.ok && d.redirect) {
-        window.location.assign(d.redirect);
+        window.location.assign(cheminLangue(langue, d.redirect));
         return;
       }
       setEtat("erreur");

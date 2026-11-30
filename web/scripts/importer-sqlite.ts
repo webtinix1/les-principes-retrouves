@@ -17,7 +17,7 @@ import { getPayload, type Payload } from "payload";
 import { convertHTMLToLexical, editorConfigFactory } from "@payloadcms/richtext-lexical";
 import config from "@payload-config";
 import { BLOC_PAR_CLE, PAGE_PAR_CLE } from "@/content/blocs";
-import { nomChamp, slugGlobal } from "@/payload/globals/contenu";
+import { nomChamp, slugGlobalDuBloc } from "@/payload/globals/contenu";
 import { editeurProse } from "@/payload/editeur";
 
 type Ligne = Record<string, unknown>;
@@ -161,7 +161,7 @@ for (const b of await lignes("ContenuBloc")) {
   const page = PAGE_PAR_CLE.get(cle);
   const def = BLOC_PAR_CLE.get(cle);
   if (page && def) {
-    const slug = slugGlobal(page);
+    const slug = slugGlobalDuBloc(page, cle);
     const data = parGlobal.get(slug) ?? {};
     data[nomChamp(cle)] =
       def.type === "riche"

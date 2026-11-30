@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { payloadClient } from "@/lib/payload";
 import { lexicalEnHtml } from "@/lib/contenu/lexical";
+import { LANGUE_DEFAUT, type Langue } from "@/payload/localisation";
 
 /** Article du blog tel que l'affichent les pages (aucune dépendance à Payload). */
 export type ArticleBlog = {
@@ -69,7 +70,7 @@ const PUBLIE = { statut: { equals: "publie" } } as const;
 
 /** Tous les articles publiés, du plus récent au plus ancien. */
 export const getArticles = cache(
-  (): Promise<ArticleBlog[]> =>
+  (langue: Langue = LANGUE_DEFAUT): Promise<ArticleBlog[]> =>
     sansBase(async () => {
       const payload = await payloadClient();
       const { docs } = await payload.find({
@@ -78,6 +79,8 @@ export const getArticles = cache(
         sort: "-date_publication",
         pagination: false,
         depth: 1,
+        locale: langue,
+        fallbackLocale: LANGUE_DEFAUT,
       });
       return (docs as unknown as DocArticle[]).map(versArticle);
     }, []),
@@ -87,8 +90,8 @@ export const getArticles = cache(
  * Les trois articles du Fronton : ceux mis en avant (les plus récents
  * d'abord), complétés au besoin par les derniers parus.
  */
-export async function getArticlesUne(): Promise<ArticleBlog[]> {
-  const tous = await getArticles();
+export async function getArticlesUne(langue: Langue = LANGUE_DEFAUT): Promise<ArticleBlog[]> {
+  const tous = await getArticles(langue);
   const enAvant = tous.filter((a) => a.mis_en_avant);
   const autres = tous.filter((a) => !a.mis_en_avant);
   return [...enAvant, ...autres].slice(0, ARTICLES_UNE);
@@ -96,7 +99,7 @@ export async function getArticlesUne(): Promise<ArticleBlog[]> {
 
 /** Un article publié, avec son texte en HTML (liste blanche du site). */
 export const getArticle = cache(
-  (slug: string): Promise<ArticleComplet | null> =>
+  (slug: string, langue: Langue = LANGUE_DEFAUT): Promise<ArticleComplet | null> =>
     sansBase(async () => {
       const payload = await payloadClient();
       const { docs } = await payload.find({
@@ -104,6 +107,8 @@ export const getArticle = cache(
         where: { and: [PUBLIE, { slug: { equals: slug } }] },
         limit: 1,
         depth: 1,
+        locale: langue,
+        fallbackLocale: LANGUE_DEFAUT,
       });
       const d = docs[0] as unknown as DocArticle | undefined;
       if (!d) return null;
@@ -117,9 +122,11 @@ export const getArticle = cache(
     }, null),
 );
 
-/** « 27 novembre 2026 ». */
-export function dateLongue(iso: string): string {
-  return new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
+const LOCALE_DATE: Record<Langue, string> = { fr: "fr-FR", en: "en-GB", es: "es-ES" };
+
+/** « 27 novembre 2026 » / « 27 November 2026 » / « 27 de noviembre de 2026 ». */
+export function dateLongue(iso: string, langue: Langue = LANGUE_DEFAUT): string {
+  return new Intl.DateTimeFormat(LOCALE_DATE[langue], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
     new Date(iso),
   );
 }

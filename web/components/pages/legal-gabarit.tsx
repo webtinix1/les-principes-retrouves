@@ -1,6 +1,7 @@
-import Link from "next/link";
+import Link from "@/components/lien";
 import { getTexte } from "@/lib/contenu";
-import "@/app/(frontend)/(site)/pages-annexes.css";
+import { langueCourante } from "@/lib/i18n-serveur";
+import "@/app/(frontend)/[lang]/(site)/pages-annexes.css";
 
 export type EntreeSommaire = { id: string; label: string };
 
@@ -24,10 +25,11 @@ export async function GabaritLegal({
   sommaire: EntreeSommaire[];
   children: React.ReactNode;
 }) {
+  const langue = await langueCourante();
   const [accueil, aria, titreSommaire] = await Promise.all([
-    getTexte("site_interface.legal.fil_accueil"),
-    getTexte("site_interface.fil_ariane.aria"),
-    getTexte("site_interface.sommaire.titre"),
+    getTexte("site_interface.legal.fil_accueil", undefined, langue),
+    getTexte("site_interface.fil_ariane.aria", undefined, langue),
+    getTexte("site_interface.sommaire.titre", undefined, langue),
   ]);
   return (
     <section className="page fade annexe-v16">

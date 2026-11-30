@@ -1,8 +1,9 @@
 import type { OffreTome } from "@/lib/cms";
-import Link from "next/link";
+import Link from "@/components/lien";
 import { libelle } from "@/lib/lecture";
 import { getTexte } from "@/lib/contenu";
 import { TOMES } from "@/lib/librairie/statuts";
+import { langueCourante } from "@/lib/i18n-serveur";
 
 /**
  * Bouton « Acquérir le Tome … » (allure `.btn` du prototype V16) : ouvre la
@@ -22,18 +23,19 @@ export async function AcquerirTome({
   /** Ligne « Paiement sécurisé via Chariow » sous le bouton. */
   mention?: boolean;
 }) {
+  const langue = await langueCourante();
   // Fiche de l’ouvrage (librairie) : toujours proposée, y compris sans lien Chariow.
   const slug = (Object.keys(TOMES) as (keyof typeof TOMES)[]).find((k) => TOMES[k] === etiquette);
   const lienFiche = slug ? (
     <p className="note">
-      <Link href={`/librairie/${slug}`}>{await getTexte("librairie.fiche.lien_fiche", { tome: etiquette })}</Link>
+      <Link href={`/librairie/${slug}`}>{await getTexte("librairie.fiche.lien_fiche", { tome: etiquette }, langue)}</Link>
     </p>
   ) : null;
   if (!offre) return lienFiche;
   const [bouton, nouvelOnglet, paiement] = await Promise.all([
-    libelle("acquerir.bouton", { tome: etiquette }),
-    libelle("acquerir.nouvel_onglet"),
-    libelle("acquerir.paiement"),
+    libelle("acquerir.bouton", { tome: etiquette }, langue),
+    libelle("acquerir.nouvel_onglet", undefined, langue),
+    libelle("acquerir.paiement", undefined, langue),
   ]);
   return (
     <div className={className ? `ouvrage-achat ${className}` : "ouvrage-achat"}>

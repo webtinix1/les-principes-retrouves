@@ -787,3 +787,63 @@ header nav a,
 .maat-emblem--compact {
   margin-bottom: 0;
 }
+
+/* Sélecteur de langue « FR · EN · ES » : sous la marque, aligné sur son texte,
+   sans changer la hauteur de l'en-tête (deux lignes de menu à 1366 px). */
+.entete-marque {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.langues {
+  display: flex;
+  align-items: center;
+  padding-left: 47px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+.langue-item {
+  display: inline-flex;
+  align-items: center;
+}
+.langue-sep {
+  color: #ffffff55;
+}
+.langues a {
+  display: inline-block;
+  padding: 5px 6px;
+  border-radius: 3px;
+  color: #e9eef3;
+  opacity: 0.8;
+}
+.langues a:hover {
+  color: var(--gold2);
+  opacity: 1;
+}
+.langues a[aria-current="true"] {
+  color: var(--gold2);
+  font-weight: bold;
+  opacity: 1;
+}
+.langues a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+@media (max-width: 850px) {
+  .entete-marque {
+    flex: 1;
+  }
+  .langues {
+    padding-left: 44px;
+  }
+  .langues a {
+    padding: 8px 9px;
+  }
+}
+@media (min-width: 851px) {
+  html.entete-compacte .langues {
+    display: none;
+  }
+}

@@ -1,8 +1,19 @@
-import Link from "next/link";
+import Link from "@/components/lien";
 import { dateLongue, type ArticleBlog } from "@/lib/blog";
+import { LANGUE_DEFAUT, type Langue } from "@/lib/i18n";
 
 /** Carte d'un article (Fronton et liste du blog), dans la charte du prototype V16. */
-export function CarteArticle({ article, lire, titreNiveau = "h3" }: { article: ArticleBlog; lire: string; titreNiveau?: "h2" | "h3" }) {
+export function CarteArticle({
+  article,
+  lire,
+  titreNiveau = "h3",
+  langue = LANGUE_DEFAUT,
+}: {
+  article: ArticleBlog;
+  lire: string;
+  titreNiveau?: "h2" | "h3";
+  langue?: Langue;
+}) {
   const Titre = titreNiveau;
   const href = `/blog/${article.slug}`;
   return (
@@ -20,7 +31,7 @@ export function CarteArticle({ article, lire, titreNiveau = "h3" }: { article: A
         </Link>
       )}
       <div className="tag">
-        <time dateTime={article.date}>{dateLongue(article.date)}</time>
+        <time dateTime={article.date}>{dateLongue(article.date, langue)}</time>
       </div>
       <Titre className="blog-carte-titre">
         <Link href={href}>{article.titre}</Link>

@@ -1,13 +1,15 @@
-import Link from "next/link";
+import Link from "@/components/lien";
 import { getListe } from "@/lib/contenu";
 import { getNavigation } from "@/lib/navigation-textes";
+import { langueCourante } from "@/lib/i18n-serveur";
 
 type Contact = { titre: string; texte: string; lien: string; aria: string };
 
 /** Pied de page du prototype V16 : contacts officiels, signature, liens légaux. */
 export async function PiedV16() {
-  const { footer, textes: t } = await getNavigation();
-  const contacts = await getListe<Contact>("site_navigation.contacts");
+  const langue = await langueCourante();
+  const { footer, textes: t } = await getNavigation(langue);
+  const contacts = await getListe<Contact>("site_navigation.contacts", langue);
   const legaux = footer.filter((l) => !l.href.includes("#"));
   return (
     <footer>

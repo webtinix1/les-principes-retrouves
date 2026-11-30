@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { payloadClient } from "@/lib/payload";
 import { getVenteOuvrages } from "@/lib/cms";
+import { LANGUE_DEFAUT, type Langue } from "@/payload/localisation";
 import { AUTEUR_DESIGNATION, TOMES, type TomeId } from "./statuts";
 
 /**
@@ -78,10 +79,10 @@ export const ZONES_ORIGINE: Zone[] = [
 const nombre = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const texte = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v.trim() : undefined);
 
-export const getOuvrage = cache(async (tome: string): Promise<Ouvrage | null> => {
+export const getOuvrage = cache(async (tome: string, langue: Langue = LANGUE_DEFAUT): Promise<Ouvrage | null> => {
   if (tome !== "tome-i" && tome !== "tome-ii") return null;
   const origine = OUVRAGES_ORIGINE[tome];
-  const vente = (await getVenteOuvrages().catch(() => ({}) as Awaited<ReturnType<typeof getVenteOuvrages>>))[tome];
+  const vente = (await getVenteOuvrages(langue).catch(() => ({}) as Awaited<ReturnType<typeof getVenteOuvrages>>))[tome];
   const repli: Ouvrage = {
     ...origine,
     numerique: { prix: origine.prix_pdf, lien: vente?.lien ?? null },
@@ -95,6 +96,8 @@ export const getOuvrage = cache(async (tome: string): Promise<Ouvrage | null> =>
       where: { tome: { equals: tome } },
       limit: 1,
       depth: 0,
+      locale: langue,
+      fallbackLocale: LANGUE_DEFAUT,
     });
     const d = docs[0];
     if (!d) return repli;
@@ -135,10 +138,15 @@ export const getOuvrage = cache(async (tome: string): Promise<Ouvrage | null> =>
   }
 });
 
-export const getReglages = cache(async (): Promise<Reglages> => {
+export const getReglages = cache(async (langue: Langue = LANGUE_DEFAUT): Promise<Reglages> => {
   try {
     const payload = await payloadClient();
-    const g = await payload.findGlobal({ slug: "librairie-reglages", depth: 0 });
+    const g = await payload.findGlobal({
+      slug: "librairie-reglages",
+      depth: 0,
+      locale: langue,
+      fallbackLocale: LANGUE_DEFAUT,
+    });
     return {
       zones: (g.zones ?? []).map((z) => ({
         nom: z.nom,

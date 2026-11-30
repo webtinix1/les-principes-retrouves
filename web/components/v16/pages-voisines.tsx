@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/lien";
 import { usePathname } from "next/navigation";
+import { separerLangue } from "@/lib/i18n";
 
 /** `titre` : libellé du menu V16 de la page (aucun texte hors prototype). */
 export type PageVoisine = { href: string; titre: string };
@@ -18,7 +19,8 @@ export function PagesVoisines({
   libelles: { aria: string; precedente: string; suivante: string; retourDebut: string };
 }) {
   const pathname = usePathname();
-  const i = pages.findIndex((p) => p.href === pathname);
+  const chemin = separerLangue(pathname).chemin;
+  const i = pages.findIndex((p) => p.href === chemin);
   if (i < 0) return null;
   const precedente = pages[i - 1];
   const suivante = pages[i + 1];

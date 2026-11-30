@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { payloadClient } from "@/lib/payload";
+import { LANGUE_DEFAUT, type Langue } from "@/payload/localisation";
 import { MODULES as MODULES_CODE, type Module } from "@/content/modules";
 import { STRATES as STRATES_CODE, type Strate } from "@/content/concepts";
 import { AUTORITES as AUTORITES_CODE, type Autorite } from "@/content/autorites";
@@ -36,7 +37,7 @@ const textes = (a?: { texte: string }[] | null) => (a ?? []).map((x) => x.texte)
 export type ModuleCms = Module & { niveau: string };
 
 export const getModules = cache(
-  (): Promise<ModuleCms[]> =>
+  (langue: Langue = LANGUE_DEFAUT): Promise<ModuleCms[]> =>
     ouRepli(
       async () => {
         const payload = await payloadClient();
@@ -45,6 +46,8 @@ export const getModules = cache(
           sort: "ordre",
           pagination: false,
           depth: 0,
+          locale: langue,
+          fallbackLocale: LANGUE_DEFAUT,
         });
         return docs.map((m) => ({
           id: m.module_id,
@@ -75,13 +78,13 @@ const NIVEAU_MODULE_CODE: Record<string, string> = {
 };
 
 export const getStrates = cache(
-  (): Promise<Strate[]> =>
+  (langue: Langue = LANGUE_DEFAUT): Promise<Strate[]> =>
     ouRepli(
       async () => {
         const payload = await payloadClient();
         const [strates, concepts] = await Promise.all([
-          payload.find({ collection: "strates", sort: "ordre", pagination: false, depth: 0 }),
-          payload.find({ collection: "concepts", sort: "numero", pagination: false, depth: 0 }),
+          payload.find({ collection: "strates", sort: "ordre", pagination: false, depth: 0, locale: langue, fallbackLocale: LANGUE_DEFAUT }),
+          payload.find({ collection: "concepts", sort: "numero", pagination: false, depth: 0, locale: langue, fallbackLocale: LANGUE_DEFAUT }),
         ]);
         return strates.docs.map((s) => ({
           id: s.strate_id,
@@ -104,7 +107,7 @@ export const getStrates = cache(
 );
 
 export const getAutorites = cache(
-  (): Promise<Autorite[]> =>
+  (langue: Langue = LANGUE_DEFAUT): Promise<Autorite[]> =>
     ouRepli(
       async () => {
         const payload = await payloadClient();
@@ -113,6 +116,8 @@ export const getAutorites = cache(
           sort: "ordre",
           pagination: false,
           depth: 0,
+          locale: langue,
+          fallbackLocale: LANGUE_DEFAUT,
         });
         return docs.map((a) => ({ id: a.autorite_id, nom: a.nom, pays: a.pays, apport: a.apport }));
       },
@@ -130,7 +135,7 @@ export type RessourceCms = Ressource & {
 };
 
 export const getRessources = cache(
-  (): Promise<RessourceCms[]> =>
+  (langue: Langue = LANGUE_DEFAUT): Promise<RessourceCms[]> =>
     ouRepli<RessourceCms[]>(
       async () => {
         const payload = await payloadClient();
@@ -139,6 +144,8 @@ export const getRessources = cache(
           sort: "ordre",
           pagination: false,
           depth: 1,
+          locale: langue,
+          fallbackLocale: LANGUE_DEFAUT,
         });
         return docs.map((r) => ({
           id: r.ressource_id,
@@ -196,11 +203,16 @@ function offre(v: unknown): OffreTome | undefined {
 
 /** Liens d'achat des tomes saisis dans le back-office (Boutique › Vente des ouvrages). */
 export const getVenteOuvrages = cache(
-  (): Promise<VenteOuvrages> =>
+  (langue: Langue = LANGUE_DEFAUT): Promise<VenteOuvrages> =>
     ouRepli<VenteOuvrages>(
       async () => {
         const payload = await payloadClient();
-        const g = (await payload.findGlobal({ slug: "vente-ouvrages", depth: 0 })) as unknown as Ligne;
+        const g = (await payload.findGlobal({
+          slug: "vente-ouvrages",
+          depth: 0,
+          locale: langue,
+          fallbackLocale: LANGUE_DEFAUT,
+        })) as unknown as Ligne;
         return { "tome-i": offre(g.tome_i), "tome-ii": offre(g.tome_ii) };
       },
       {},
@@ -301,17 +313,19 @@ function recueilCms(code: Recueil, g: Ligne | undefined, docs: Ligne[]): Recueil
  * tomes), sous la forme de `content/lectures` — qui sert de repli sans base.
  */
 export const getRecueils = cache(
-  (): Promise<Recueil[]> =>
+  (langue: Langue = LANGUE_DEFAUT): Promise<Recueil[]> =>
     ouRepli(
       async () => {
         const payload = await payloadClient();
         const [g, { docs }] = await Promise.all([
-          payload.findGlobal({ slug: "recueils", depth: 0 }),
+          payload.findGlobal({ slug: "recueils", depth: 0, locale: langue, fallbackLocale: LANGUE_DEFAUT }),
           payload.find({
             collection: "textes-lecture",
             sort: "ordre",
             pagination: false,
             depth: 0,
+            locale: langue,
+            fallbackLocale: LANGUE_DEFAUT,
           }),
         ]);
         const global = g as unknown as Ligne;
@@ -329,12 +343,12 @@ export const getRecueils = cache(
     ),
 );
 
-export async function getRecueil(tome: string): Promise<Recueil | undefined> {
-  return (await getRecueils()).find((r) => r.tome === tome);
+export async function getRecueil(tome: string, langue: Langue = LANGUE_DEFAUT): Promise<Recueil | undefined> {
+  return (await getRecueils(langue)).find((r) => r.tome === tome);
 }
 
 /** Textes d'un tome dans l'ordre de lecture (toutes parties confondues). */
-export async function getTextesDe(tome: string): Promise<TexteLecture[]> {
-  const recueil = await getRecueil(tome);
+export async function getTextesDe(tome: string, langue: Langue = LANGUE_DEFAUT): Promise<TexteLecture[]> {
+  const recueil = await getRecueil(tome, langue);
   return recueil ? recueil.parties.flatMap((p) => p.textes) : [];
 }

@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/lien";
 import { usePathname } from "next/navigation";
+import { separerLangue } from "@/lib/i18n";
 import { numero2, type PageCanonique } from "@/lib/navigation";
 
 /** Libellés de la pagination, lus côté serveur dans le back-office (cf. layout du site). */
@@ -27,7 +28,7 @@ export function PaginationCanonique({
   libelles: LibellesPagination;
 }) {
   const pathname = usePathname();
-  const i = pages.findIndex((p) => p.href === pathname);
+  const i = pages.findIndex((p) => p.href === separerLangue(pathname).chemin);
   if (i <= 0) return null;
   const precedente = pages[i - 1];
   const suivante = pages[i + 1];

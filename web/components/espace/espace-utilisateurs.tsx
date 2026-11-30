@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { formaterDate } from "@/lib/i18n";
+import { useLangue } from "@/lib/i18n-client";
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
@@ -189,6 +191,7 @@ function PanneauUtilisateur({ id, titre, children }: { id: string; titre: string
 }
 
 export function EspaceUtilisateurs({ t, panneauInitial, lecteur, demandes, ressources, message }: Props) {
+  const langue = useLangue();
   const router = useRouter();
   const depart = PANNEAUX.includes(panneauInitial as Panneau) ? (panneauInitial as Panneau) : null;
   const [panneau, setPanneau] = useState<Panneau | null>(depart);
@@ -499,7 +502,7 @@ export function EspaceUtilisateurs({ t, panneauInitial, lecteur, demandes, resso
                         <tr key={d.reference}>
                           <td>{d.reference}</td>
                           <td>{d.type === "service" ? t[`opt.nature.${d.nature}`] : t[`opt.collaboration.${d.nature}`]}</td>
-                          <td>{new Date(d.date).toLocaleDateString("fr-FR")}</td>
+                          <td>{formaterDate(d.date, langue, { day: "2-digit", month: "2-digit", year: "numeric" })}</td>
                           <td>{t[`opt.statut.${d.statut}`]}</td>
                         </tr>
                       ))}

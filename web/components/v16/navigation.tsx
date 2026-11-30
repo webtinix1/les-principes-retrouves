@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/lien";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { separerLangue } from "@/lib/i18n";
 
 export type LienNav = { page_id: string; label: string; href: string };
 
@@ -43,7 +44,8 @@ export function NavigationV16({ pages, menu, aria }: { pages: LienNav[]; menu: s
     };
   }, [ouvert]);
 
-  const actif = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
+  const cheminPage = separerLangue(pathname).chemin;
+  const actif = (href: string) => (href === "/" ? cheminPage === "/" : cheminPage === href || cheminPage.startsWith(href + "/"));
   return (
     <>
       <button

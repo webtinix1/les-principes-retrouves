@@ -136,7 +136,7 @@ export interface Config {
   db: {
     defaultIDType: string;
   };
-  fallbackLocale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('fr' | 'en' | 'es') | ('fr' | 'en' | 'es')[];
   globals: {
     'contenu-fronton': ContenuFronton;
     'contenu-accueil': ContenuAccueil;
@@ -145,18 +145,26 @@ export interface Config {
     'contenu-constitution': ContenuConstitution;
     'contenu-institution': ContenuInstitution;
     'contenu-note-epistemologique': ContenuNoteEpistemologique;
+    'contenu-note-epistemologique-2': ContenuNoteEpistemologique2;
     'contenu-concepts': ContenuConcept;
     'contenu-ouvrage': ContenuOuvrage;
     'contenu-librairie': ContenuLibrairie;
+    'contenu-librairie-2': ContenuLibrairie2;
+    'contenu-librairie-3': ContenuLibrairie3;
     'contenu-blog': ContenuBlog;
     'contenu-laboratoire': ContenuLaboratoire;
     'contenu-transmission': ContenuTransmission;
     'contenu-utilisateurs': ContenuUtilisateur;
+    'contenu-utilisateurs-2': ContenuUtilisateurs2;
+    'contenu-utilisateurs-3': ContenuUtilisateurs3;
+    'contenu-utilisateurs-4': ContenuUtilisateurs4;
     'contenu-mentions-legales': ContenuMentionsLegale;
     'contenu-confidentialite': ContenuConfidentialite;
     'contenu-cgv': ContenuCgv;
     'contenu-site-navigation': ContenuSiteNavigation;
+    'contenu-site-navigation-2': ContenuSiteNavigation2;
     'contenu-site-interface': ContenuSiteInterface;
+    'contenu-site-interface-2': ContenuSiteInterface2;
     'contenu-site-formulaires': ContenuSiteFormulaire;
     'contenu-site-lecture': ContenuSiteLecture;
     'vente-ouvrages': VenteOuvrage;
@@ -171,25 +179,33 @@ export interface Config {
     'contenu-constitution': ContenuConstitutionSelect<false> | ContenuConstitutionSelect<true>;
     'contenu-institution': ContenuInstitutionSelect<false> | ContenuInstitutionSelect<true>;
     'contenu-note-epistemologique': ContenuNoteEpistemologiqueSelect<false> | ContenuNoteEpistemologiqueSelect<true>;
+    'contenu-note-epistemologique-2': ContenuNoteEpistemologique2Select<false> | ContenuNoteEpistemologique2Select<true>;
     'contenu-concepts': ContenuConceptsSelect<false> | ContenuConceptsSelect<true>;
     'contenu-ouvrage': ContenuOuvrageSelect<false> | ContenuOuvrageSelect<true>;
     'contenu-librairie': ContenuLibrairieSelect<false> | ContenuLibrairieSelect<true>;
+    'contenu-librairie-2': ContenuLibrairie2Select<false> | ContenuLibrairie2Select<true>;
+    'contenu-librairie-3': ContenuLibrairie3Select<false> | ContenuLibrairie3Select<true>;
     'contenu-blog': ContenuBlogSelect<false> | ContenuBlogSelect<true>;
     'contenu-laboratoire': ContenuLaboratoireSelect<false> | ContenuLaboratoireSelect<true>;
     'contenu-transmission': ContenuTransmissionSelect<false> | ContenuTransmissionSelect<true>;
     'contenu-utilisateurs': ContenuUtilisateursSelect<false> | ContenuUtilisateursSelect<true>;
+    'contenu-utilisateurs-2': ContenuUtilisateurs2Select<false> | ContenuUtilisateurs2Select<true>;
+    'contenu-utilisateurs-3': ContenuUtilisateurs3Select<false> | ContenuUtilisateurs3Select<true>;
+    'contenu-utilisateurs-4': ContenuUtilisateurs4Select<false> | ContenuUtilisateurs4Select<true>;
     'contenu-mentions-legales': ContenuMentionsLegalesSelect<false> | ContenuMentionsLegalesSelect<true>;
     'contenu-confidentialite': ContenuConfidentialiteSelect<false> | ContenuConfidentialiteSelect<true>;
     'contenu-cgv': ContenuCgvSelect<false> | ContenuCgvSelect<true>;
     'contenu-site-navigation': ContenuSiteNavigationSelect<false> | ContenuSiteNavigationSelect<true>;
+    'contenu-site-navigation-2': ContenuSiteNavigation2Select<false> | ContenuSiteNavigation2Select<true>;
     'contenu-site-interface': ContenuSiteInterfaceSelect<false> | ContenuSiteInterfaceSelect<true>;
+    'contenu-site-interface-2': ContenuSiteInterface2Select<false> | ContenuSiteInterface2Select<true>;
     'contenu-site-formulaires': ContenuSiteFormulairesSelect<false> | ContenuSiteFormulairesSelect<true>;
     'contenu-site-lecture': ContenuSiteLectureSelect<false> | ContenuSiteLectureSelect<true>;
     'vente-ouvrages': VenteOuvragesSelect<false> | VenteOuvragesSelect<true>;
     'librairie-reglages': LibrairieReglagesSelect<false> | LibrairieReglagesSelect<true>;
     recueils: RecueilsSelect<false> | RecueilsSelect<true>;
   };
-  locale: null;
+  locale: 'fr' | 'en' | 'es';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -2772,6 +2788,26 @@ export interface ContenuNoteEpistemologique {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Grande section — 8. Le Canon de la découverte
+   */
+  canon_sept_principes?:
+    | {
+        texte?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Textes de la page /note-epistemologique. Un champ vidé fait revenir le texte d'origine.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-note-epistemologique-2".
+ */
+export interface ContenuNoteEpistemologique2 {
+  id: string;
   unite_titre?: string | null;
   unite_corps?: {
     root: {
@@ -2884,15 +2920,6 @@ export interface ContenuNoteEpistemologique {
     };
     [k: string]: unknown;
   } | null;
-  /**
-   * Grande section — 8. Le Canon de la découverte
-   */
-  canon_sept_principes?:
-    | {
-        texte?: string | null;
-        id?: string | null;
-      }[]
-    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3127,6 +3154,17 @@ export interface ContenuLibrairie {
   conditions_numerique?: string | null;
   conditions_imprime?: string | null;
   conditions_livraison?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Textes de la page /librairie. Un champ vidé fait revenir le texte d'origine.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-librairie-2".
+ */
+export interface ContenuLibrairie2 {
+  id: string;
   /**
    * Les mots entre accolades ({n}, {tome}…) sont remplacés automatiquement : à conserver.
    */
@@ -3161,6 +3199,17 @@ export interface ContenuLibrairie {
   commande_traitement?: string | null;
   commande_erreur?: string | null;
   commande_ferme?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Textes de la page /librairie. Un champ vidé fait revenir le texte d'origine.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-librairie-3".
+ */
+export interface ContenuLibrairie3 {
+  id: string;
   /**
    * Les mots entre accolades ({n}, {tome}…) sont remplacés automatiquement : à conserver.
    */
@@ -3492,6 +3541,17 @@ export interface ContenuUtilisateur {
   connexion_mot_de_passe?: string | null;
   connexion_bouton?: string | null;
   connexion_oubli?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Textes de la page /espace-utilisateurs. Un champ vidé fait revenir le texte d'origine.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-utilisateurs-2".
+ */
+export interface ContenuUtilisateurs2 {
+  id: string;
   oubli_titre?: string | null;
   oubli_bouton?: string | null;
   oubli_confirmation?: string | null;
@@ -3537,6 +3597,17 @@ export interface ContenuUtilisateur {
   lecteur_col_nature?: string | null;
   lecteur_col_date?: string | null;
   lecteur_col_statut?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Textes de la page /espace-utilisateurs. Un champ vidé fait revenir le texte d'origine.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-utilisateurs-3".
+ */
+export interface ContenuUtilisateurs3 {
+  id: string;
   donnees_titre?: string | null;
   donnees_intro?: string | null;
   donnees_profils_titre?: string | null;
@@ -3574,6 +3645,17 @@ export interface ContenuUtilisateur {
   message_erreur_robot?: string | null;
   message_erreur_connexion_requise?: string | null;
   message_erreur_generique?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Textes de la page /espace-utilisateurs. Un champ vidé fait revenir le texte d'origine.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-utilisateurs-4".
+ */
+export interface ContenuUtilisateurs4 {
+  id: string;
   opt_nature_information?: string | null;
   opt_nature_documentaire?: string | null;
   opt_nature_institutionnelle?: string | null;
@@ -3811,6 +3893,29 @@ export interface ContenuSiteNavigation {
   familles_fondements?: string | null;
   familles_savoir?: string | null;
   familles_parcours?: string | null;
+  /**
+   * Un lien vide affiche le contact en attente (bordure pointillée, non cliquable).
+   */
+  contacts?:
+    | {
+        titre?: string | null;
+        texte?: string | null;
+        lien?: string | null;
+        aria?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Textes communs à tout le site. Un champ vidé fait revenir le texte d'origine.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-site-navigation-2".
+ */
+export interface ContenuSiteNavigation2 {
+  id: string;
   titre_fronton?: string | null;
   titre_seuil?: string | null;
   titre_institution?: string | null;
@@ -3841,18 +3946,6 @@ export interface ContenuSiteNavigation {
   seo_titre_defaut?: string | null;
   seo_modele_titre?: string | null;
   seo_description?: string | null;
-  /**
-   * Un lien vide affiche le contact en attente (bordure pointillée, non cliquable).
-   */
-  contacts?:
-    | {
-        titre?: string | null;
-        texte?: string | null;
-        lien?: string | null;
-        aria?: string | null;
-        id?: string | null;
-      }[]
-    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3915,6 +4008,55 @@ export interface ContenuSiteInterface {
   comparaison_onglets_aria?: string | null;
   commander_seo_titre?: string | null;
   commander_seo_description?: string | null;
+  /**
+   * Boucle d’accès (inscription, confirmation, Laboratoire). Garder quatre étapes, dans l’ordre. Le code « EBZ-XXXX-XXXX » est mis en forme automatiquement.
+   */
+  boucle_etapes?:
+    | {
+        repere?: string | null;
+        texte?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Inscription à un module (/commander/…) — colonne latérale « Après votre demande »
+   */
+  commander_etapes_paiement?:
+    | {
+        texte?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Inscription à un module (/commander/…) — colonne latérale « Après votre demande »
+   */
+  commander_etapes_devis?:
+    | {
+        texte?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Inscription à un module (/commander/…) — « Paiement sécurisé ». Icônes dans l’ordre : téléphone, carte, devises.
+   */
+  commander_moyens?:
+    | {
+        titre?: string | null;
+        detail?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Textes communs à tout le site. Un champ vidé fait revenir le texte d'origine.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-site-interface-2".
+ */
+export interface ContenuSiteInterface2 {
+  id: string;
   commander_fil_transmission?: string | null;
   commander_duree?: string | null;
   commander_prerequis?: string | null;
@@ -3957,44 +4099,6 @@ export interface ContenuSiteInterface {
   erreur404_accueil?: string | null;
   erreur404_tomes?: string | null;
   erreur404_plan?: string | null;
-  /**
-   * Boucle d’accès (inscription, confirmation, Laboratoire). Garder quatre étapes, dans l’ordre. Le code « EBZ-XXXX-XXXX » est mis en forme automatiquement.
-   */
-  boucle_etapes?:
-    | {
-        repere?: string | null;
-        texte?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Inscription à un module (/commander/…) — colonne latérale « Après votre demande »
-   */
-  commander_etapes_paiement?:
-    | {
-        texte?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Inscription à un module (/commander/…) — colonne latérale « Après votre demande »
-   */
-  commander_etapes_devis?:
-    | {
-        texte?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Inscription à un module (/commander/…) — « Paiement sécurisé ». Icônes dans l’ordre : téléphone, carte, devises.
-   */
-  commander_moyens?:
-    | {
-        titre?: string | null;
-        detail?: string | null;
-        id?: string | null;
-      }[]
-    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -4563,6 +4667,21 @@ export interface ContenuNoteEpistemologiqueSelect<T extends boolean = true> {
   ellipse_corps?: T;
   crise_titre?: T;
   crise_corps?: T;
+  canon_sept_principes?:
+    | T
+    | {
+        texte?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-note-epistemologique-2_select".
+ */
+export interface ContenuNoteEpistemologique2Select<T extends boolean = true> {
   unite_titre?: T;
   unite_corps?: T;
   unite_formule?: T;
@@ -4577,12 +4696,6 @@ export interface ContenuNoteEpistemologiqueSelect<T extends boolean = true> {
   canon_sept_conclusion?: T;
   livre_titre?: T;
   livre_corps?: T;
-  canon_sept_principes?:
-    | T
-    | {
-        texte?: T;
-        id?: T;
-      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -4787,6 +4900,15 @@ export interface ContenuLibrairieSelect<T extends boolean = true> {
   conditions_numerique?: T;
   conditions_imprime?: T;
   conditions_livraison?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-librairie-2_select".
+ */
+export interface ContenuLibrairie2Select<T extends boolean = true> {
   commande_seo_titre?: T;
   commande_surtitre?: T;
   commande_titre?: T;
@@ -4815,6 +4937,15 @@ export interface ContenuLibrairieSelect<T extends boolean = true> {
   commande_traitement?: T;
   commande_erreur?: T;
   commande_ferme?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-librairie-3_select".
+ */
+export interface ContenuLibrairie3Select<T extends boolean = true> {
   suivi_titre?: T;
   suivi_surtitre?: T;
   suivi_statut?: T;
@@ -5093,6 +5224,15 @@ export interface ContenuUtilisateursSelect<T extends boolean = true> {
   connexion_mot_de_passe?: T;
   connexion_bouton?: T;
   connexion_oubli?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-utilisateurs-2_select".
+ */
+export interface ContenuUtilisateurs2Select<T extends boolean = true> {
   oubli_titre?: T;
   oubli_bouton?: T;
   oubli_confirmation?: T;
@@ -5138,6 +5278,15 @@ export interface ContenuUtilisateursSelect<T extends boolean = true> {
   lecteur_col_nature?: T;
   lecteur_col_date?: T;
   lecteur_col_statut?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-utilisateurs-3_select".
+ */
+export interface ContenuUtilisateurs3Select<T extends boolean = true> {
   donnees_titre?: T;
   donnees_intro?: T;
   donnees_profils_titre?: T;
@@ -5169,6 +5318,15 @@ export interface ContenuUtilisateursSelect<T extends boolean = true> {
   message_erreur_robot?: T;
   message_erreur_connexion_requise?: T;
   message_erreur_generique?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-utilisateurs-4_select".
+ */
+export interface ContenuUtilisateurs4Select<T extends boolean = true> {
   opt_nature_information?: T;
   opt_nature_documentaire?: T;
   opt_nature_institutionnelle?: T;
@@ -5287,6 +5445,24 @@ export interface ContenuSiteNavigationSelect<T extends boolean = true> {
   familles_fondements?: T;
   familles_savoir?: T;
   familles_parcours?: T;
+  contacts?:
+    | T
+    | {
+        titre?: T;
+        texte?: T;
+        lien?: T;
+        aria?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-site-navigation-2_select".
+ */
+export interface ContenuSiteNavigation2Select<T extends boolean = true> {
   titre_fronton?: T;
   titre_seuil?: T;
   titre_institution?: T;
@@ -5317,15 +5493,6 @@ export interface ContenuSiteNavigationSelect<T extends boolean = true> {
   seo_titre_defaut?: T;
   seo_modele_titre?: T;
   seo_description?: T;
-  contacts?:
-    | T
-    | {
-        titre?: T;
-        texte?: T;
-        lien?: T;
-        aria?: T;
-        id?: T;
-      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -5380,6 +5547,41 @@ export interface ContenuSiteInterfaceSelect<T extends boolean = true> {
   comparaison_onglets_aria?: T;
   commander_seo_titre?: T;
   commander_seo_description?: T;
+  boucle_etapes?:
+    | T
+    | {
+        repere?: T;
+        texte?: T;
+        id?: T;
+      };
+  commander_etapes_paiement?:
+    | T
+    | {
+        texte?: T;
+        id?: T;
+      };
+  commander_etapes_devis?:
+    | T
+    | {
+        texte?: T;
+        id?: T;
+      };
+  commander_moyens?:
+    | T
+    | {
+        titre?: T;
+        detail?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-site-interface-2_select".
+ */
+export interface ContenuSiteInterface2Select<T extends boolean = true> {
   commander_fil_transmission?: T;
   commander_duree?: T;
   commander_prerequis?: T;
@@ -5413,32 +5615,6 @@ export interface ContenuSiteInterfaceSelect<T extends boolean = true> {
   erreur404_accueil?: T;
   erreur404_tomes?: T;
   erreur404_plan?: T;
-  boucle_etapes?:
-    | T
-    | {
-        repere?: T;
-        texte?: T;
-        id?: T;
-      };
-  commander_etapes_paiement?:
-    | T
-    | {
-        texte?: T;
-        id?: T;
-      };
-  commander_etapes_devis?:
-    | T
-    | {
-        texte?: T;
-        id?: T;
-      };
-  commander_moyens?:
-    | T
-    | {
-        titre?: T;
-        detail?: T;
-        id?: T;
-      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

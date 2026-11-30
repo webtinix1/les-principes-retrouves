@@ -23,6 +23,45 @@ export function nomChamp(cle: string): string {
   return cle.split(".").slice(1).join("_");
 }
 
+/**
+ * Nombre maximal de textes par global. Avec trois langues, Payload lit les
+ * textes traduisibles d'un global en une seule fonction PostgreSQL, limitée à
+ * 100 arguments (2 par champ) : au-delà d'environ 49 champs, la lecture échoue.
+ * Une page plus longue est répartie sur plusieurs globals (« Page (2/3) »).
+ */
+export const MAX_CHAMPS_PAR_GLOBAL = 45;
+
+/** Blocs d'une page répartis par global, sans couper une section si possible. */
+export function partiesPage(page: PageBlocs): BlocDef[][] {
+  const parties: BlocDef[][] = [[]];
+  const sections: BlocDef[][] = [];
+  for (const bloc of page.blocs) {
+    const derniere = sections.at(-1);
+    if (derniere && (derniere[0].aide ?? "") === (bloc.aide ?? "")) derniere.push(bloc);
+    else sections.push([bloc]);
+  }
+  for (const section of sections) {
+    for (let i = 0; i < section.length; i += MAX_CHAMPS_PAR_GLOBAL) {
+      const morceau = section.slice(i, i + MAX_CHAMPS_PAR_GLOBAL);
+      const courante = parties.at(-1)!;
+      if (courante.length > 0 && courante.length + morceau.length > MAX_CHAMPS_PAR_GLOBAL) parties.push([...morceau]);
+      else courante.push(...morceau);
+    }
+  }
+  return parties;
+}
+
+/** Globals d'une page : le premier garde le slug historique, les suivants « -2 », « -3 »… */
+export function slugsGlobal(page: PageBlocs): GlobalSlug[] {
+  return partiesPage(page).map((_, i) => (i === 0 ? slugGlobal(page) : (`${slugGlobal(page)}-${i + 1}` as GlobalSlug)));
+}
+
+/** Global qui porte un bloc donné. */
+export function slugGlobalDuBloc(page: PageBlocs, cle: string): GlobalSlug {
+  const i = partiesPage(page).findIndex((p) => p.some((b) => b.cle === cle));
+  return slugsGlobal(page)[Math.max(i, 0)];
+}
+
 function champ(bloc: BlocDef): Field {
   // Le repère de section (`aide`) titre déjà le volet repliable : pas de description.
   const commun = { name: nomChamp(bloc.cle), label: bloc.label };
@@ -81,9 +120,16 @@ function champsParSection(blocs: BlocDef[]): Field[] {
   }));
 }
 
-export const GLOBALS_CONTENU: GlobalConfig[] = PAGES_BLOCS.map((page) => ({
-  slug: slugGlobal(page),
-  label: page.titre,
+export const GLOBALS_CONTENU: GlobalConfig[] = PAGES_BLOCS.flatMap((page) => {
+  const parties = partiesPage(page);
+  const slugs = slugsGlobal(page);
+  return parties.map((blocs, i) => globalDePage(page, blocs, slugs[i], i, parties.length));
+});
+
+function globalDePage(page: PageBlocs, blocs: BlocDef[], slug: GlobalSlug, i: number, n: number): GlobalConfig {
+  return {
+  slug,
+  label: n > 1 ? `${page.titre} (${i + 1}/${n})` : page.titre,
   admin: {
     group: page.groupe ?? "Pages",
     description:
@@ -97,8 +143,9 @@ export const GLOBALS_CONTENU: GlobalConfig[] = PAGES_BLOCS.map((page) => ({
     afterChange: [() => (page.portee === "site" ? revaliderSite() : revaliderChemins([page.chemin]))],
   },
   fields: [
-    ...champsParSection(page.blocs),
-    ...(LISTES_PAR_PAGE[page.page] || page.listes?.length
+    ...champsParSection(blocs),
+    // Les listes de la page restent sur son premier global.
+    ...(i === 0 && (LISTES_PAR_PAGE[page.page] || page.listes?.length)
       ? [
           {
             type: "collapsible" as const,
@@ -111,4 +158,5 @@ export const GLOBALS_CONTENU: GlobalConfig[] = PAGES_BLOCS.map((page) => ({
         ]
       : []),
   ],
-}));
+  };
+}
