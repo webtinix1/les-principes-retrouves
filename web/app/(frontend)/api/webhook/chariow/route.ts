@@ -84,7 +84,7 @@ export async function POST(request: Request) {
   const commandeAnnoncee = txt(obj(corps.custom_metadata ?? corps.metadata).commande_id);
   const lire = (id: string | null) =>
     id ? cms.findByID({ collection: "commandes", id, depth: 0 }).catch(() => null) : Promise.resolve(null);
-  let commande = parRef.docs[0] ?? (await lire(commandeChariow));
+  let commande: Awaited<ReturnType<typeof lire>> = parRef.docs[0] ?? (await lire(commandeChariow));
   if (!commande && commandeAnnoncee) {
     const candidate = await lire(commandeAnnoncee);
     const transaction = txt(obj(vente.payment).transaction_id);
