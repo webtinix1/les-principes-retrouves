@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { payloadClient } from "@/lib/payload";
+import { adresseNotifications, sendMail } from "@/lib/email";
 import { contactSchema } from "@/lib/contact-schema";
 import { rateLimit, clientIp, reponse429 } from "@/lib/rate-limit";
 
@@ -26,7 +27,10 @@ async function verifyTurnstile(token: string | undefined): Promise<boolean> {
   }
 }
 
-/** Envoie une notification e-mail via Resend si la configuration est présente. */
+/**
+ * Notification e-mail du message reçu, par le canal commun (Réglages e-mail du
+ * back-office, sinon Resend), à l'adresse qui reçoit les messages du site.
+ */
 async function sendEmail(input: {
   nom: string;
   email: string;
@@ -34,29 +38,14 @@ async function sendEmail(input: {
   sujet: string;
   message: string;
 }): Promise<"sent" | "skipped" | "error"> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_INBOX_EMAIL;
-  const from = process.env.RESEND_FROM;
-  if (!apiKey || !to || !from) return "skipped";
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from,
-        to,
-        reply_to: input.email,
-        subject: `[Contact] ${input.sujet}`,
-        text: `Nom : ${input.nom}\nE-mail : ${input.email}\nOrganisation : ${input.organisation ?? "—"}\n\n${input.message}`,
-      }),
-    });
-    return res.ok ? "sent" : "error";
-  } catch {
-    return "error";
-  }
+  const to = await adresseNotifications();
+  if (!to) return "skipped";
+  return sendMail({
+    to,
+    replyTo: input.email,
+    subject: `[Contact] ${input.sujet}`,
+    text: `Nom : ${input.nom}\nE-mail : ${input.email}\nOrganisation : ${input.organisation ?? "—"}\n\n${input.message}`,
+  });
 }
 
 export async function POST(request: Request) {

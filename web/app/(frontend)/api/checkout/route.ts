@@ -4,7 +4,7 @@ import { payloadClient } from "@/lib/payload";
 import { getModule, isPurchasable, tarifFor } from "@/lib/commerce";
 import { getPaymentProvider } from "@/lib/payment";
 import { finalizePaidCommande } from "@/lib/checkout";
-import { sendMail } from "@/lib/email";
+import { adresseNotifications, sendMail } from "@/lib/email";
 import { rateLimit, clientIp, reponse429 } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
@@ -75,7 +75,7 @@ export async function POST(request: Request) {
       },
     });
     await sendMail({
-      to: process.env.CONTACT_INBOX_EMAIL ?? "",
+      to: (await adresseNotifications()) ?? "",
       subject: `[Devis] ${formation.numero} — ${data.buyer_nom}`,
       text: `Demande de devis.\nModule : ${formation.titre}\nNom : ${data.buyer_nom}\nE-mail : ${data.buyer_email}\nOrganisation : ${data.buyer_organisation || "—"}`,
       replyTo: data.buyer_email,

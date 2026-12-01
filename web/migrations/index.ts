@@ -14,6 +14,7 @@ import * as migration_20261130_174000_articles_exemple from './20261130_174000_a
 import * as migration_20261130_175815_multilingue from './20261130_175815_multilingue';
 import * as migration_20261130_182739_decoupage_pages_longues from './20261130_182739_decoupage_pages_longues';
 import * as migration_20261130_183000_articles_exemple_trilingue from './20261130_183000_articles_exemple_trilingue';
+import * as migration_20261130_215733_reglages_email from './20261130_215733_reglages_email';
 
 export const migrations = [
   {
@@ -89,11 +90,16 @@ export const migrations = [
   {
     up: migration_20261130_182739_decoupage_pages_longues.up,
     down: migration_20261130_182739_decoupage_pages_longues.down,
-    name: '20261130_182739_decoupage_pages_longues'
+    name: '20261130_182739_decoupage_pages_longues',
   },
   {
     up: migration_20261130_183000_articles_exemple_trilingue.up,
     down: migration_20261130_183000_articles_exemple_trilingue.down,
     name: '20261130_183000_articles_exemple_trilingue',
+  },
+  {
+    up: migration_20261130_215733_reglages_email.up,
+    down: migration_20261130_215733_reglages_email.down,
+    name: '20261130_215733_reglages_email'
   },
 ];

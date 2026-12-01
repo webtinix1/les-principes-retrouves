@@ -1,6 +1,7 @@
 import type { Payload } from "payload";
 import { genererReference } from "@/lib/espace/reference";
 import { envoyerModele } from "@/lib/espace/mails";
+import { adresseNotifications } from "@/lib/email";
 import { journaliser } from "@/lib/espace/securite";
 
 type Genre = "service" | "collaboration";
@@ -48,7 +49,7 @@ export async function enregistrerDemande(payload: Payload, e: Entree): Promise<s
   });
   await envoyerModele(payload, email, e.genre, { reference });
 
-  const interne = process.env.CONTACT_INBOX_EMAIL;
+  const interne = await adresseNotifications();
   if (interne) {
     await payload
       .sendEmail({

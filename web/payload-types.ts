@@ -170,6 +170,7 @@ export interface Config {
     'vente-ouvrages': VenteOuvrage;
     'librairie-reglages': LibrairieReglage;
     recueils: Recueil;
+    'reglages-email': ReglagesEmail;
   };
   globalsSelect: {
     'contenu-fronton': ContenuFrontonSelect<false> | ContenuFrontonSelect<true>;
@@ -204,6 +205,7 @@ export interface Config {
     'vente-ouvrages': VenteOuvragesSelect<false> | VenteOuvragesSelect<true>;
     'librairie-reglages': LibrairieReglagesSelect<false> | LibrairieReglagesSelect<true>;
     recueils: RecueilsSelect<false> | RecueilsSelect<true>;
+    'reglages-email': ReglagesEmailSelect<false> | ReglagesEmailSelect<true>;
   };
   locale: 'fr' | 'en' | 'es';
   widgets: {
@@ -4380,6 +4382,45 @@ export interface Recueil {
   createdAt?: string | null;
 }
 /**
+ * Serveur d'envoi (SMTP) de tous les e-mails automatiques du site : création de compte, mot de passe oublié, accusés de réception, commandes, formulaire de contact. Enregistrez, puis envoyez un e-mail de test.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reglages-email".
+ */
+export interface ReglagesEmail {
+  id: string;
+  /**
+   * Décoché : les e-mails partent par la configuration technique du serveur (si elle existe), sinon ne partent pas.
+   */
+  actif?: boolean | null;
+  /**
+   * Fourni par votre hébergeur de messagerie.
+   */
+  hote?: string | null;
+  /**
+   * 587 (STARTTLS) ou 465 (SSL).
+   */
+  port?: number | null;
+  securite?: ('starttls' | 'ssl' | 'aucune') | null;
+  utilisateur?: string | null;
+  /**
+   * Chiffré en base et jamais réaffiché. Laissez vide pour conserver le mot de passe enregistré.
+   */
+  mot_de_passe?: string | null;
+  expediteur_nom?: string | null;
+  /**
+   * Doit être autorisée par le serveur SMTP (souvent identique à l'identifiant).
+   */
+  expediteur_adresse?: string | null;
+  repondre_a?: string | null;
+  /**
+   * Formulaire de contact et notifications internes.
+   */
+  destinataire_notifications?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "contenu-fronton_select".
  */
@@ -5806,6 +5847,25 @@ export interface RecueilsSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reglages-email_select".
+ */
+export interface ReglagesEmailSelect<T extends boolean = true> {
+  actif?: T;
+  hote?: T;
+  port?: T;
+  securite?: T;
+  utilisateur?: T;
+  mot_de_passe?: T;
+  expediteur_nom?: T;
+  expediteur_adresse?: T;
+  repondre_a?: T;
+  destinataire_notifications?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
