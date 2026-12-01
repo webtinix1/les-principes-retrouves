@@ -3,6 +3,22 @@
 export const TOMES = { "tome-i": "Tome I", "tome-ii": "Tome II" } as const;
 export type TomeId = keyof typeof TOMES;
 
+/** Libellé d'un tome dans chaque langue du site. */
+export const TOMES_PAR_LANGUE: Record<"fr" | "en" | "es", Record<TomeId, string>> = {
+  fr: TOMES,
+  en: { "tome-i": "Volume I", "tome-ii": "Volume II" },
+  es: { "tome-i": "Tomo I", "tome-ii": "Tomo II" },
+};
+
+/** Tome désigné par un libellé, quelle qu'en soit la langue (« Tome I », « Volume I »…). */
+export function tomeDeLibelle(libelle: string): TomeId | undefined {
+  for (const libelles of Object.values(TOMES_PAR_LANGUE)) {
+    const id = (Object.keys(libelles) as TomeId[]).find((k) => libelles[k] === libelle);
+    if (id) return id;
+  }
+  return undefined;
+}
+
 export const STATUT_COMMANDE_OUVRAGE = {
   en_attente_paiement: "En attente de paiement",
   payee: "Payée",

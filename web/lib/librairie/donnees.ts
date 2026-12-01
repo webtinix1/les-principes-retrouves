@@ -2,7 +2,7 @@ import { cache } from "react";
 import { payloadClient } from "@/lib/payload";
 import { getVenteOuvrages } from "@/lib/cms";
 import { LANGUE_DEFAUT, type Langue } from "@/payload/localisation";
-import { AUTEUR_DESIGNATION, TOMES, type TomeId } from "./statuts";
+import { AUTEUR_DESIGNATION, TOMES, TOMES_PAR_LANGUE, type TomeId } from "./statuts";
 
 /**
  * Lecture des produits de la librairie. Repli sur les valeurs d'origine si la
@@ -85,6 +85,7 @@ export const getOuvrage = cache(async (tome: string, langue: Langue = LANGUE_DEF
   const vente = (await getVenteOuvrages(langue).catch(() => ({}) as Awaited<ReturnType<typeof getVenteOuvrages>>))[tome];
   const repli: Ouvrage = {
     ...origine,
+    etiquette: TOMES_PAR_LANGUE[langue][tome],
     numerique: { prix: origine.prix_pdf, lien: vente?.lien ?? null },
     imprime: { actif: false, prix: null },
     conditions: {},
@@ -103,7 +104,7 @@ export const getOuvrage = cache(async (tome: string, langue: Langue = LANGUE_DEF
     if (!d) return repli;
     return {
       tome,
-      etiquette: TOMES[tome],
+      etiquette: TOMES_PAR_LANGUE[langue][tome],
       reference_editoriale: texte(d.reference_editoriale),
       titre_complet: d.titre_complet,
       sous_titre: texte(d.sous_titre),
