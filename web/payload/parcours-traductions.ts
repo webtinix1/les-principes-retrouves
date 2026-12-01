@@ -1,0 +1,182 @@
+import type { Field, Payload } from "payload";
+
+/**
+ * Parcours des champs traduisibles (localized) d'un document Payload.
+ * Partagé par l'extraction des textes et par la migration qui écrit les
+ * traductions : on ne touche qu'aux chaînes de champs localisés (texte,
+ * zone de texte, et nœuds texte des champs riches Lexical).
+ */
+
+type Obj = Record<string, unknown>;
+const estObj = (v: unknown): v is Obj => !!v && typeof v === "object" && !Array.isArray(v);
+
+/** Chaîne digne d'être traduite (contient au moins une lettre). */
+export const aTraduire = (s: unknown): s is string => typeof s === "string" && /\p{L}/u.test(s);
+
+/** Applique `f` à chaque nœud texte d'un état Lexical ; renvoie une copie. */
+function lexical(v: unknown, f: (s: string) => string): unknown {
+  if (Array.isArray(v)) return v.map((x) => lexical(x, f));
+  if (!estObj(v)) return v;
+  const copie: Obj = {};
+  for (const [k, x] of Object.entries(v)) copie[k] = k === "text" && v.type === "text" && aTraduire(x) ? f(x) : lexical(x, f);
+  return copie;
+}
+
+/**
+ * Copie de `donnees` dans laquelle chaque chaîne d'un champ localisé est passée
+ * dans `f` (les autres valeurs sont reprises telles quelles).
+ */
+export function transformer(champs: Field[], donnees: unknown, f: (s: string) => string, localise = false): unknown {
+  if (!estObj(donnees)) return donnees;
+  const sortie: Obj = { ...donnees };
+  for (const champ of champs) {
+    if (champ.type === "tabs") {
+      for (const onglet of champ.tabs) {
+        if ("name" in onglet && onglet.name) {
+          sortie[onglet.name] = transformer(onglet.fields, sortie[onglet.name], f, localise || Boolean(onglet.localized));
+        } else Object.assign(sortie, transformer(onglet.fields, sortie, f, localise));
+      }
+      continue;
+    }
+    if (!("name" in champ) || !champ.name) {
+      if ("fields" in champ && Array.isArray(champ.fields)) Object.assign(sortie, transformer(champ.fields, sortie, f, localise));
+      continue;
+    }
+    const loc = localise || Boolean((champ as { localized?: boolean }).localized);
+    const v = sortie[champ.name];
+    if (v === null || v === undefined) continue;
+    switch (champ.type) {
+      case "text":
+      case "textarea":
+        if (loc && aTraduire(v)) sortie[champ.name] = f(v);
+        break;
+      case "richText":
+        if (loc) sortie[champ.name] = lexical(v, f);
+        break;
+      case "group":
+        sortie[champ.name] = transformer(champ.fields, v, f, loc);
+        break;
+      case "array":
+        if (Array.isArray(v)) sortie[champ.name] = v.map((ligne) => transformer(champ.fields, ligne, f, loc));
+        break;
+      case "blocks":
+        if (Array.isArray(v))
+          sortie[champ.name] = v.map((b) => {
+            const def = champ.blocks.find((x) => x.slug === (b as Obj)?.blockType);
+            return def ? transformer(def.fields, b, f, loc) : b;
+          });
+        break;
+      default:
+        break;
+    }
+  }
+  return sortie;
+}
+
+/** Chaînes des champs localisés d'un document (dans l'ordre). */
+export function chaines(champs: Field[], donnees: unknown): string[] {
+  const out: string[] = [];
+  transformer(champs, donnees, (s) => (out.push(s), s));
+  return out;
+}
+
+/** Documents de contenu traduisibles : globals et collections, avec leurs champs. */
+export function cibles(payload: Payload) {
+  const globals = payload.config.globals
+    .filter((g) => JSON.stringify(g.fields).includes('"localized":true'))
+    .map((g) => ({ type: "global" as const, slug: g.slug, fields: g.fields }));
+  const collections = payload.config.collections
+    .filter((c) => JSON.stringify(c.fields).includes('"localized":true'))
+    .map((c) => ({ type: "collection" as const, slug: c.slug, fields: c.fields }));
+  return { globals, collections };
+}
+
+/**
+ * Données à écrire dans la langue cible : chaque chaîne d'un champ localisé
+ * reçoit sa traduction (dictionnaire « texte français → traduction ») si la
+ * langue cible est encore vide à cet endroit. Une traduction déjà saisie n'est
+ * jamais écrasée. Un champ riche n'est rempli que si TOUS ses textes ont une
+ * traduction (jamais de paragraphe à moitié traduit). Renvoie aussi le nombre
+ * de textes remplis et manquants.
+ */
+export function remplir(
+  champs: Field[],
+  fr: unknown,
+  cible: unknown,
+  dico: Record<string, string>,
+): { donnees: unknown; remplis: number; manquants: number } {
+  let remplis = 0;
+  let manquants = 0;
+  const parcourir = (fs: Field[], f: unknown, c: unknown, localise: boolean): unknown => {
+    if (!estObj(f)) return f;
+    const co = estObj(c) ? c : {};
+    const sortie: Obj = { ...f };
+    for (const champ of fs) {
+      if (champ.type === "tabs") {
+        for (const onglet of champ.tabs) {
+          if ("name" in onglet && onglet.name)
+            sortie[onglet.name] = parcourir(onglet.fields, f[onglet.name], co[onglet.name], localise || Boolean(onglet.localized));
+          else Object.assign(sortie, parcourir(onglet.fields, sortie, co, localise));
+        }
+        continue;
+      }
+      if (!("name" in champ) || !champ.name) {
+        if ("fields" in champ && Array.isArray(champ.fields)) Object.assign(sortie, parcourir(champ.fields, sortie, co, localise));
+        continue;
+      }
+      const loc = localise || Boolean((champ as { localized?: boolean }).localized);
+      const v = f[champ.name];
+      const vc = co[champ.name];
+      if (v === null || v === undefined) continue;
+      switch (champ.type) {
+        case "text":
+        case "textarea":
+          if (!loc) break;
+          if (aTraduire(vc)) sortie[champ.name] = vc;
+          else if (aTraduire(v) && dico[v]) (sortie[champ.name] = dico[v]), remplis++;
+          else if (aTraduire(v)) (sortie[champ.name] = null), manquants++;
+          break;
+        case "richText": {
+          if (!loc) break;
+          if (vc && estObj(vc)) {
+            sortie[champ.name] = vc;
+            break;
+          }
+          const textes = [] as string[];
+          lexical(v, (s) => (textes.push(s), s));
+          if (textes.every((s) => dico[s])) {
+            sortie[champ.name] = lexical(v, (s) => dico[s]);
+            remplis += textes.length;
+          } else {
+            sortie[champ.name] = null;
+            manquants += textes.filter((s) => !dico[s]).length;
+          }
+          break;
+        }
+        case "group":
+          sortie[champ.name] = parcourir(champ.fields, v, vc, loc);
+          break;
+        case "array":
+          if (Array.isArray(v))
+            sortie[champ.name] = v.map((ligne, i) => {
+              const lc = Array.isArray(vc) ? (vc.find((x) => estObj(x) && x.id === (ligne as Obj)?.id) ?? vc[i]) : undefined;
+              return parcourir(champ.fields, ligne, lc, loc);
+            });
+          break;
+        case "blocks":
+          if (Array.isArray(v))
+            sortie[champ.name] = v.map((b, i) => {
+              const def = champ.blocks.find((x) => x.slug === (b as Obj)?.blockType);
+              const bc = Array.isArray(vc) ? vc[i] : undefined;
+              return def ? parcourir(def.fields, b, bc, loc) : b;
+            });
+          break;
+        default:
+          break;
+      }
+    }
+    return sortie;
+  };
+  const donnees = parcourir(champs, fr, cible, false);
+  return { donnees, remplis, manquants };
+}

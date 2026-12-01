@@ -2,7 +2,7 @@ import type { OffreTome } from "@/lib/cms";
 import Link from "@/components/lien";
 import { libelle } from "@/lib/lecture";
 import { getTexte } from "@/lib/contenu";
-import { TOMES } from "@/lib/librairie/statuts";
+import { tomeDeLibelle } from "@/lib/librairie/statuts";
 import { langueCourante } from "@/lib/i18n-serveur";
 
 /**
@@ -25,7 +25,7 @@ export async function AcquerirTome({
 }) {
   const langue = await langueCourante();
   // Fiche de l’ouvrage (librairie) : toujours proposée, y compris sans lien Chariow.
-  const slug = (Object.keys(TOMES) as (keyof typeof TOMES)[]).find((k) => TOMES[k] === etiquette);
+  const slug = tomeDeLibelle(etiquette);
   const lienFiche = slug ? (
     <p className="note">
       <Link href={`/librairie/${slug}`}>{await getTexte("librairie.fiche.lien_fiche", { tome: etiquette }, langue)}</Link>

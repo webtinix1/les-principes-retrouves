@@ -4,6 +4,9 @@ import { langueCourante } from "@/lib/i18n-serveur";
 import { NavigationV16 } from "@/components/v16/navigation";
 import { SelecteurLangue } from "@/components/v16/selecteur-langue";
 
+/** Entrée « Librairie » du menu (sans bloc éditable dédié) : libellé par langue. */
+const LIBELLE_LIBRAIRIE = { fr: "Librairie", en: "Bookshop", es: "Librería" } as const;
+
 /** En-tête du prototype V16 : filet doré, marque en losange, navigation, sélecteur de langue. */
 export async function EnteteV16() {
   const langue = await langueCourante();
@@ -31,7 +34,7 @@ export async function EnteteV16() {
               // Entrées hors de l'ordre de lecture des pages : la librairie suit
               // « Ouvrages », le blog précède « Espace utilisateurs ».
               if (p.page_id === "ouvrage")
-                return [lien, { page_id: "librairie", label: t["menu.librairie"] || "Librairie", href: "/librairie" }];
+                return [lien, { page_id: "librairie", label: t["menu.librairie"] || LIBELLE_LIBRAIRIE[langue], href: "/librairie" }];
               if (p.page_id === "utilisateurs")
                 return [{ page_id: "blog", label: t["menu.blog"] || "Blog", href: "/blog" }, lien];
               return [lien];
