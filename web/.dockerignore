@@ -17,3 +17,5 @@ README.md
 protected/documents
 test-results
 playwright-report
+# E-mails de développement (contiennent des jetons)
+.dev-emails

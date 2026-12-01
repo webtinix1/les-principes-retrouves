@@ -52,10 +52,11 @@ export const chariowProvider: PaymentProvider = {
     const saleId = j.data?.purchase?.id;
     const ref = saleId ?? j.data?.payment?.transaction_id ?? "chariow";
 
-    // Produit gratuit / déjà acheté → paiement immédiat.
-    if (j.data?.step === "completed" || j.data?.step === "already_purchased") {
-      return { kind: "paid", payment_ref: ref };
-    }
+    // Produit gratuit → paiement immédiat.
+    if (j.data?.step === "completed") return { kind: "paid", payment_ref: ref };
+    // Déjà acheté (reconnu par l'e-mail) : le code existant est renvoyé par
+    // e-mail, jamais affiché à l'écran.
+    if (j.data?.step === "already_purchased") return { kind: "already_purchased", payment_ref: ref };
 
     const url = j.data?.payment?.checkout_url;
     if (!url) throw new Error("Chariow : URL de paiement absente.");

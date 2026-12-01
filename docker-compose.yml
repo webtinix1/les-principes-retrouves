@@ -13,6 +13,7 @@ services:
       args:
         # Adresse publique figée au build (canonical, sitemap, robots).
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://lesprincipesretrouves.com}
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
     image: ${COMPOSE_PROJECT_NAME:-principes-retrouves}-web
     restart: unless-stopped
     depends_on:
@@ -48,6 +49,9 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       TRADUCTION_MODELE: ${TRADUCTION_MODELE:-}
       GOOGLE_TRANSLATE_API_KEY: ${GOOGLE_TRANSLATE_API_KEY:-}
+      # Langues proposées à Google (les autres restent servies, en noindex) : « fr », puis « fr,en,es » une fois traduites.
+      LANGUES_INDEXEES: ${LANGUES_INDEXEES:-fr}
+      CHARIOW_PULSE_SECRET: ${CHARIOW_PULSE_SECRET:-}
     volumes:
       # PDF intégraux téléversés depuis le back-office (/app/data/documents)
       - app-data:/app/data

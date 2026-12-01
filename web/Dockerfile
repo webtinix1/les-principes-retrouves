@@ -14,6 +14,10 @@ FROM node:22-alpine AS builder
 # Adresse publique du site, figée au build (canonical, sitemap, robots, Open Graph).
 ARG NEXT_PUBLIC_SITE_URL=https://lesprincipesretrouves.com
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
+# Clé publique Cloudflare Turnstile (anti-robots des formulaires), figée au build.
+# À fournir AVEC TURNSTILE_SECRET_KEY : l'une sans l'autre bloque les formulaires.
+ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules

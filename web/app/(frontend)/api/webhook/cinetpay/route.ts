@@ -1,44 +1,19 @@
 import { NextResponse } from "next/server";
-import { finalizePaidCommande } from "@/lib/checkout";
 
 export const runtime = "nodejs";
 
 /**
- * Webhook de confirmation CinetPay (Lot 4 — squelette).
- * Refuse tout tant que CINETPAY_SECRET_KEY n'est pas configuré, pour éviter
- * qu'un appel externe ne valide une commande en mode simulé.
+ * Webhook de confirmation CinetPay des FORMATIONS (squelette, non branché).
  *
- * À finaliser au reçu du compte marchand :
- *  - vérifier la signature / le token CinetPay (HMAC) ;
- *  - re-vérifier le statut réel via l'API CinetPay /v2/payment/check ;
- *  - puis finaliser la commande correspondante.
+ * Il répond toujours 501 : tant que la vérification n'est pas écrite, un simple
+ * POST { commande_id } ne doit en aucun cas pouvoir émettre un code d'accès,
+ * même si CINETPAY_SECRET_KEY est ajoutée au serveur (par ex. pour la librairie,
+ * qui a son propre webhook vérifié : /api/librairie/paiement/notification).
+ *
+ * Pour le brancher : relire le statut réel via l'API CinetPay /v2/payment/check
+ * (cpm_trans_id), retrouver la commande par sa référence de paiement, puis
+ * appeler finalizePaidCommande — comme le fait le webhook de la librairie.
  */
-export async function POST(request: Request) {
-  const secret = process.env.CINETPAY_SECRET_KEY;
-  if (!secret) {
-    return NextResponse.json(
-      { ok: false, error: "Webhook non configuré." },
-      { status: 501 },
-    );
-  }
-
-  // PLACEHOLDER: validation de la signature CinetPay avec `secret`.
-  let payload: Record<string, unknown> = {};
-  try {
-    payload = (await request.json()) as Record<string, unknown>;
-  } catch {
-    return NextResponse.json({ ok: false }, { status: 400 });
-  }
-
-  const commande_id = String(payload.commande_id ?? "");
-  const payment_ref = String(payload.cpm_trans_id ?? payload.payment_ref ?? "");
-  if (!commande_id) return NextResponse.json({ ok: false }, { status: 400 });
-
-  try {
-    await finalizePaidCommande(commande_id, payment_ref || `CINETPAY-${commande_id}`);
-    return NextResponse.json({ ok: true });
-  } catch (err) {
-    console.error("[webhook cinetpay]", err);
-    return NextResponse.json({ ok: false }, { status: 500 });
-  }
+export async function POST() {
+  return NextResponse.json({ ok: false, error: "Webhook non configuré." }, { status: 501 });
 }

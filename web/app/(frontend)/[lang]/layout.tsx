@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { getTexte } from "@/lib/contenu";
 import { LANGUES } from "@/lib/i18n";
 import { langueDe } from "@/lib/i18n-serveur";
+import { langueIndexee } from "@/lib/seo";
 import "../globals.css";
 // Charte du prototype maître V16 (Georgia / Arial, polices système : aucun téléchargement).
 import "../v16.css";
@@ -15,6 +16,9 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return LANGUES.map((lang) => ({ lang }));
 }
+
+/** Couleur de la barre du navigateur mobile : bleu marine de la charte V16. */
+export const viewport: Viewport = { themeColor: "#0B2A4A" };
 
 // Métadonnées par défaut : éditables dans le back-office, global « Site —
 // Navigation et pied de page » (section « Référencement »), dans la langue de la page.
@@ -30,6 +34,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     twitter: {
       card: "summary_large_image",
     },
+    // Langue pas encore traduite (repli sur le français) : servie, mais pas indexée.
+    ...(langueIndexee(langue) ? {} : { robots: { index: false, follow: true } }),
   };
 }
 

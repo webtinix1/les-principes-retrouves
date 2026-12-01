@@ -1,12 +1,10 @@
+import { celluleCsv } from "@/lib/csv";
 import type { CollectionConfig, PayloadRequest } from "payload";
 import { connecte, estAdmin } from "../access";
 import { options } from "./MessagesContact";
 import { STATUT_COMMANDE, REGIME_TARIF } from "@/lib/libelles";
 
-function csvCell(v: unknown): string {
-  const s = v === null || v === undefined ? "" : String(v);
-  return `"${s.replace(/"/g, '""')}"`;
-}
+const csvCell = celluleCsv;
 
 /** Export CSV de toutes les commandes (bouton au-dessus de la liste). */
 async function exportCsv(req: PayloadRequest): Promise<Response> {

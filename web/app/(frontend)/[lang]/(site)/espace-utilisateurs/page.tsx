@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const langue = await langueDe(params);
   const t = await getTextes("utilisateurs", langue);
-  return pageMetadata({ title: t["seo.titre"], description: t["seo.description"], path: "/espace-utilisateurs", langue });
+  return pageMetadata({ title: t["seo.titre"], description: t["seo.description"], path: "/espace-utilisateurs", langue, prive: true });
 }
 
 type Params = { panneau?: string; verifie?: string };

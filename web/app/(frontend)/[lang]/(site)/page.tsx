@@ -3,7 +3,7 @@ import { getTextes } from "@/lib/contenu";
 import { getArticlesUne } from "@/lib/blog";
 import { CarteArticle } from "@/components/blog/carte-article";
 import "@/components/blog/blog.css";
-import { pageMetadata, JsonLd, organizationJsonLd } from "@/lib/seo";
+import { pageMetadata, JsonLd, organizationJsonLd, siteWebJsonLd } from "@/lib/seo";
 import { langueDe } from "@/lib/i18n-serveur";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -23,6 +23,7 @@ export default async function Fronton({ params }: Props) {
   return (
     <section className="page fade" id="page-fronton">
       <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={siteWebJsonLd(langue)} />
       <div className="fronton">
         <div className="wrap fronton-inner">
           <h1>{t["titre"]}</h1>

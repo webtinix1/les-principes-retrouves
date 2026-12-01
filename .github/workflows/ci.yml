@@ -86,6 +86,7 @@ jobs:
           EMAIL_TRANSPORT: fichier
           EMAIL_FICHIER_EN_PRODUCTION: oui
           LIBRAIRIE_PAIEMENT_SIMULE: oui
+          FORMATIONS_PAIEMENT_SIMULE: oui
           ESPACE_LIMITE_MULT: "50"
           CHARIOW_PULSE_SECRET: secret-ci-chariow
         run: |
