@@ -3,7 +3,7 @@ import { z } from "zod";
 import { payloadClient } from "@/lib/payload";
 import { getModule, isPurchasable, tarifFor } from "@/lib/commerce";
 import { getPaymentProvider } from "@/lib/payment";
-import { finalizePaidCommande } from "@/lib/checkout";
+import { finalizePaidCommande, renvoyerCodeExistant } from "@/lib/checkout";
 import { adresseNotifications, sendMail } from "@/lib/email";
 import { rateLimit, clientIp, reponse429 } from "@/lib/rate-limit";
 
@@ -126,6 +126,20 @@ export async function POST(request: Request) {
     if (result.kind === "paid") {
       await finalizePaidCommande(commande.id, result.payment_ref);
       return NextResponse.json({ ok: true, redirect: `/commande/confirmee?c=${commande.id}` });
+    }
+    if (result.kind === "already_purchased") {
+      // Aucun code n'est émis ni affiché ici : le code déjà détenu est renvoyé
+      // à l'adresse de l'acheteur, seule à pouvoir le lire.
+      await payload.update({ collection: "commandes", id: commande.id, data: { statut: "echoue", payment_ref: result.payment_ref } });
+      await renvoyerCodeExistant(data.buyer_email, formation.niveau);
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "Ce module figure déjà parmi vos achats : votre code d'accès vient d'être renvoyé à votre adresse e-mail.",
+        },
+        { status: 409 },
+      );
     }
     // Redirection vers la page de paiement externe (CinetPay)
     await payload.update({

@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { accesAdministrateur, estAdministrateur, estAdmin } from "../access";
+import { limiterAuthentification } from "../limite-auth";
 
 /** Comptes du back-office (Secrétariat). Authentification native Payload. */
 export const Users: CollectionConfig = {
@@ -10,7 +11,14 @@ export const Users: CollectionConfig = {
     // Verrouillage après 5 échecs pendant 10 min (anti brute-force).
     maxLoginAttempts: 5,
     lockTime: 10 * 60 * 1000,
+    // Cookie de session marqué « Secure » dès que le site est servi en HTTPS
+    // (jamais envoyé en clair) ; Lax : l'admin reste utilisable depuis un lien.
+    cookies: {
+      secure: (process.env.NEXT_PUBLIC_SITE_URL ?? "").startsWith("https://"),
+      sameSite: "Lax",
+    },
   },
+  hooks: { beforeOperation: [limiterAuthentification] },
   access: {
     // Chacun voit sa propre fiche ; seul l'administrateur gère l'ensemble des comptes.
     read: ({ req }) => {

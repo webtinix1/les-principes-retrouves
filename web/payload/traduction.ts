@@ -2,6 +2,7 @@ import type { CollectionSlug, GlobalSlug, Plugin } from "payload";
 import { translator, googleResolver, type TranslateResolver } from "@payload-enchants/translator";
 import { GLOBALS_CONTENU } from "./globals/contenu";
 import { LANGUE_DEFAUT } from "./localisation";
+import { estAdmin } from "./access";
 
 /**
  * Bouton « Traduire » du back-office (plugin @payload-enchants/translator).
@@ -93,6 +94,30 @@ function resolveurOpenAI(apiKey: string, model: string): TranslateResolver {
   };
 }
 
+/**
+ * Le point d'accès du plugin (/api/translator/translate) ne vérifie pas la
+ * session : on l'enveloppe pour le réserver aux comptes du back-office (sinon
+ * n'importe qui consommerait la clé de traduction et lirait des documents non
+ * publiés).
+ */
+function reserverAuBackOffice(plugin: Plugin): Plugin {
+  return async (config) => {
+    const sortie = await plugin(config);
+    return {
+      ...sortie,
+      endpoints: (sortie.endpoints ?? []).map((e) =>
+        e.path === "/translator/translate"
+          ? {
+              ...e,
+              handler: (req) =>
+                estAdmin(req) ? e.handler(req) : Response.json({ error: "Non autorisé." }, { status: 403 }),
+            }
+          : e,
+      ),
+    };
+  };
+}
+
 /** Plugins Payload à ajouter à la configuration : vide si aucune clé n'est configurée. */
 export function pluginTraduction(): Plugin[] {
   const resolvers: TranslateResolver[] = [];
@@ -103,10 +128,12 @@ export function pluginTraduction(): Plugin[] {
   if (resolvers.length === 0) return [];
 
   return [
-    translator({
-      collections: COLLECTIONS,
-      globals: [...GLOBALS_CONTENU.map((g) => g.slug as GlobalSlug), "recueils"],
-      resolvers: resolvers.map(protegerFrancais),
-    }),
+    reserverAuBackOffice(
+      translator({
+        collections: COLLECTIONS,
+        globals: [...GLOBALS_CONTENU.map((g) => g.slug as GlobalSlug), "recueils"],
+        resolvers: resolvers.map(protegerFrancais),
+      }),
+    ),
   ];
 }

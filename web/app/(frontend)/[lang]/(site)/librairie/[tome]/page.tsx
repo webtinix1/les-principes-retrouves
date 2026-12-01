@@ -2,7 +2,9 @@ import Link from "@/components/lien";
 import { notFound } from "next/navigation";
 import { getTextes, remplir } from "@/lib/contenu";
 import { formaterEuro, getOuvrage, imprimeOuvert } from "@/lib/librairie/donnees";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, pageMetadata, urlAbsolue } from "@/lib/seo";
+import { siteConfig } from "@/lib/site-config";
+import { urlLangue } from "@/lib/i18n";
 import { langueDe } from "@/lib/i18n-serveur";
 import "../librairie.css";
 
@@ -58,6 +60,26 @@ export default async function FicheOuvragePage({ params }: { params: Promise<{ l
 
   return (
     <section className="page fade" id="page-librairie">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Book",
+          name: ouvrage.titre_complet,
+          ...(ouvrage.sous_titre ? { alternativeHeadline: ouvrage.sous_titre } : {}),
+          author: { "@type": "Person", name: ouvrage.auteur },
+          inLanguage: "fr",
+          image: urlAbsolue(ouvrage.couverture.url),
+          url: urlLangue(siteConfig.url, langue, `/librairie/${ouvrage.tome}`),
+          offers: [
+            ...(ouvrage.numerique.prix
+              ? [{ "@type": "Offer", price: ouvrage.numerique.prix, priceCurrency: "EUR", availability: "https://schema.org/InStock" }]
+              : []),
+            ...(imprimeOk && ouvrage.imprime.prix
+              ? [{ "@type": "Offer", price: ouvrage.imprime.prix, priceCurrency: "EUR", availability: "https://schema.org/InStock" }]
+              : []),
+          ],
+        }}
+      />
       <div className="page-head">
         <div className="wrap">
           <div className="eyebrow">{remplir(t["fiche.surtitre"], { tome: ouvrage.etiquette })}</div>

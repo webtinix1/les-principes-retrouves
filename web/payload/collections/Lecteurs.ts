@@ -1,3 +1,4 @@
+import { celluleCsv } from "@/lib/csv";
 import type { CollectionConfig, PayloadRequest } from "payload";
 import {
   accesAdministrateur,
@@ -15,7 +16,7 @@ import { journaliser } from "@/lib/espace/securite";
 const texte = async (cle: string, valeurs?: Record<string, string | number>) =>
   (await import("@/lib/contenu")).getTexte(cle, valeurs);
 
-const csv = (v: unknown) => `"${(v === null || v === undefined ? "" : String(v)).replace(/"/g, '""')}"`;
+const csv = celluleCsv;
 
 /** Export CSV des comptes : réservé aux rôles habilités, chaque export est journalisé. */
 async function exporter(req: PayloadRequest): Promise<Response> {
@@ -113,6 +114,11 @@ export const Lecteurs: CollectionConfig = {
         if (operation === "update" && !estAdmin(req) && req.user) {
           delete data._verified;
           delete data.ressources_accessibles;
+          // Changer d'adresse sans la revérifier, ou réécrire la trace du
+          // consentement, n'est pas permis au lecteur par l'API REST.
+          delete data.email;
+          delete data.information_acceptee_le;
+          delete data.version_information;
         }
         return data;
       },

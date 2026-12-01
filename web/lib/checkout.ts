@@ -23,6 +23,12 @@ export async function finalizePaidCommande(
   });
   if (existant.docs[0]) return existant.docs[0];
 
+  // Seule une commande payante en attente de paiement peut être finalisée :
+  // jamais une demande de devis (Module III), une commande échouée ou remboursée.
+  if (commande.statut !== "en_attente") {
+    throw new Error(`Commande ${commande_id} au statut « ${commande.statut} » : finalisation refusée.`);
+  }
+
   const mod = await getModule(commande.module_id);
   const niveau = (mod?.niveau ?? "module_i") as CodeAcces["niveau"];
 
@@ -64,4 +70,38 @@ export async function finalizePaidCommande(
   });
 
   return created;
+}
+
+/**
+ * Renvoie par e-mail le code d'accès déjà détenu par cette adresse pour ce
+ * niveau (cas « déjà acheté » signalé par le prestataire). Rien n'est affiché à
+ * l'écran : seule la personne qui lit cette boîte obtient le code.
+ */
+export async function renvoyerCodeExistant(email: string, niveau: string | null | undefined): Promise<void> {
+  const payload = await payloadClient();
+  const { docs } = await payload.find({
+    collection: "codes-acces",
+    where: {
+      and: [
+        { email: { equals: email } },
+        ...(niveau ? [{ niveau: { equals: niveau } }] : []),
+        { revoked: { not_equals: true } },
+      ],
+    },
+    sort: "-createdAt",
+    limit: 1,
+    depth: 1,
+  });
+  const code = docs[0];
+  if (!code) return;
+  const commande = typeof code.commande === "object" && code.commande ? code.commande : null;
+  const titre = commande?.module_titre ?? "votre formation";
+  await sendMail({
+    to: code.email,
+    subject: `Votre code d'accès — ${titre}`,
+    text:
+      `Bonjour${commande?.buyer_nom ? ` ${commande.buyer_nom}` : ""},\n\n` +
+      `Rappel de votre code d'accès pour « ${titre} » : ${code.code}\n\n` +
+      `Institut de Brazzaville`,
+  });
 }

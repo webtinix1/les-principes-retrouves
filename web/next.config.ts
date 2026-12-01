@@ -35,6 +35,9 @@ const SECURITY_HEADERS = [
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
   },
+  // Isole la fenêtre du site des fenêtres ouvertes par d'autres origines.
+  // Compatible avec les paiements (redirections pleine page, pas de pop-up).
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
 const nextConfig: NextConfig = {
@@ -43,7 +46,20 @@ const nextConfig: NextConfig = {
   // Ne pas divulguer la stack applicative.
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
+    return [
+      { source: "/:path*", headers: SECURITY_HEADERS },
+      // Images de la charte (public/v16) : mises en cache un jour par le
+      // navigateur, puis revalidées (pas « immutable » : un fichier peut être
+      // remplacé sous le même nom).
+      {
+        source: "/v16/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
+    ];
+  },
+  async rewrites() {
+    // Les navigateurs et robots demandent /favicon.ico par défaut : on sert l'icône du site.
+    return [{ source: "/favicon.ico", destination: "/icon.png" }];
   },
 };
 

@@ -28,9 +28,16 @@ concurrency:
 
 jobs:
   production:
-    # Ne déploie que si la CI de main a réussi (ou lancement manuel depuis main).
+    # Ne déploie que si la CI d'un PUSH sur la branche main de CE dépôt a réussi
+    # (ou lancement manuel depuis main). Le dépôt étant public, une PR venant
+    # d'un fork dont la branche s'appelle aussi « main » déclenche elle aussi
+    # workflow_run : sans ces conditions, son code serait exécuté sur le serveur.
     if: >-
-      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+      (github.event_name == 'workflow_run'
+        && github.event.workflow_run.conclusion == 'success'
+        && github.event.workflow_run.event == 'push'
+        && github.event.workflow_run.head_branch == 'main'
+        && github.event.workflow_run.head_repository.full_name == github.repository)
       || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -42,9 +49,12 @@ jobs:
       COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
 
     steps:
+      # Le script de déploiement est toujours lu sur main, jamais sur le commit
+      # testé : le commit n'est transmis au serveur que comme identifiant, et le
+      # serveur vérifie lui-même qu'il appartient à l'historique de main.
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.COMMIT }}
+          ref: main
 
       - name: Secrets de déploiement
         env:

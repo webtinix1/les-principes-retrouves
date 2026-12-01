@@ -25,8 +25,9 @@ export async function generateMetadata({
   return pageMetadata({
     title: await getTexte("site_interface.commander.seo.titre", { module: formation?.titre ?? "" }, langue),
     description: await getTexte("site_interface.commander.seo.description", undefined, langue),
-    path: "/commander",
+    path: `/commander/${moduleId}`,
     langue,
+    prive: true,
   });
 }
 

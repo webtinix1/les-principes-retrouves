@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "crypto";
 import { revaliderChemins, revaliderSite } from "@/payload/revalidation";
 import { CHEMINS_EDITABLES } from "@/content/blocs";
 import { payloadClient } from "@/lib/payload";
@@ -28,7 +29,9 @@ export async function POST(request: Request) {
   }
 
   const fourni = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
-  if (fourni !== attendu) {
+  const a = Buffer.from(fourni ?? "");
+  const b = Buffer.from(attendu);
+  if (a.length !== b.length || !timingSafeEqual(a, b)) {
     return Response.json({ erreur: "Non autorisé." }, { status: 401 });
   }
 

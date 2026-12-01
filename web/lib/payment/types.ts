@@ -20,7 +20,11 @@ export type CheckoutResult =
   | { kind: "paid"; payment_ref: string }
   // Redirection vers une page de paiement externe (CinetPay) ; la confirmation
   // arrive plus tard via le webhook.
-  | { kind: "redirect"; url: string; payment_ref: string };
+  | { kind: "redirect"; url: string; payment_ref: string }
+  // Le prestataire indique que cet acheteur possède déjà le produit : aucun
+  // nouveau code n'est émis ni affiché (l'adresse e-mail seule ne prouve pas
+  // l'identité) ; le code existant est renvoyé à cette adresse.
+  | { kind: "already_purchased"; payment_ref: string };
 
 export interface PaymentProvider {
   readonly id: string;
