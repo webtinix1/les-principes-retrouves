@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { payloadClient } from "@/lib/payload";
-import { sendMail } from "@/lib/email";
+import { adresseNotifications, sendMail } from "@/lib/email";
 import { getReglages } from "@/lib/librairie/donnees";
 import { clientIp, rateLimit, reponse429 } from "@/lib/rate-limit";
 
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
   });
 
   const dest =
-    (await getReglages()).email_notification || process.env.LIBRAIRIE_AUTEUR_EMAIL || process.env.CONTACT_INBOX_EMAIL || "";
+    (await getReglages()).email_notification || process.env.LIBRAIRIE_AUTEUR_EMAIL || (await adresseNotifications()) || "";
   if (dest) {
     await sendMail({
       to: dest,

@@ -1,4 +1,6 @@
-import type { EmailAdapter, SendEmailOptions } from "payload";
+import type { EmailAdapter, Payload, SendEmailOptions } from "payload";
+import nodemailer, { type Transporter } from "nodemailer";
+import { lireConfigSmtp, type ConfigSmtp } from "./globals/reglages-email";
 
 /**
  * Adaptateur e-mail Payload → API Resend (même compte que le formulaire de
@@ -71,23 +73,91 @@ export function emailResend(): EmailAdapter | undefined {
   });
 }
 
-/**
- * Adaptateur choisi par EMAIL_TRANSPORT :
- *  - « resend »  : envoi réel (RESEND_API_KEY et RESEND_FROM requis) ;
- *  - « fichier » : écrit chaque message dans .dev-emails/ (tests ; refusé en production) ;
- *  - « console » : affiche le message dans les logs du serveur (défaut local).
- * Sans EMAIL_TRANSPORT : Resend s'il est configuré, sinon la console.
- */
-export function emailAdapter(): EmailAdapter {
-  const mode = (process.env.EMAIL_TRANSPORT || "").toLowerCase();
-  const resend = emailResend();
-  if (mode === "resend" || (!mode && resend)) {
-    if (resend) return resend;
-    console.warn("[e-mail] EMAIL_TRANSPORT=resend sans RESEND_API_KEY / RESEND_FROM : repli sur la console.");
+/** Transporteurs SMTP réutilisés tant que les réglages ne changent pas. */
+const transporteurs = new Map<string, Transporter>();
+
+function transporteur(c: ConfigSmtp): Transporter {
+  const cleCache = `${c.majLe}|${c.hote}|${c.port}|${c.securite}|${c.utilisateur}`;
+  let t = transporteurs.get(cleCache);
+  if (!t) {
+    transporteurs.clear();
+    t = nodemailer.createTransport({
+      host: c.hote,
+      port: c.port,
+      secure: c.securite === "ssl",
+      requireTLS: c.securite === "starttls",
+      auth: c.utilisateur ? { user: c.utilisateur, pass: c.motDePasse } : undefined,
+      connectionTimeout: 15_000,
+      greetingTimeout: 15_000,
+      socketTimeout: 30_000,
+    });
+    transporteurs.set(cleCache, t);
   }
+  return t;
+}
+
+/** Envoi par le serveur SMTP saisi dans le back-office (Réglages › Réglages e-mail). */
+async function envoyerSmtp(c: ConfigSmtp, message: SendEmailOptions) {
+  return transporteur(c).sendMail({
+    from: { name: c.expediteurNom, address: c.expediteurAdresse },
+    to: message.to as never,
+    cc: message.cc as never,
+    bcc: message.bcc as never,
+    replyTo: (message.replyTo as never) ?? c.repondreA ?? undefined,
+    subject: message.subject,
+    text: typeof message.text === "string" ? message.text : undefined,
+    html: typeof message.html === "string" ? message.html : undefined,
+  });
+}
+
+function modeTransport() {
+  const mode = (process.env.EMAIL_TRANSPORT || "").toLowerCase();
   // En production, seulement sur autorisation explicite (CI : build de production testé de bout en bout).
   const parFichier =
     mode === "fichier" && (process.env.NODE_ENV !== "production" || process.env.EMAIL_FICHIER_EN_PRODUCTION === "oui");
+  return { mode, parFichier };
+}
+
+/**
+ * Vrai si un envoi réel est possible : réglages SMTP du back-office actifs,
+ * Resend configuré, ou mode fichier (tests). Sinon les e-mails ne partent pas.
+ */
+export async function envoiEmailConfigure(payload: Payload): Promise<boolean> {
+  const { parFichier } = modeTransport();
+  if (parFichier || emailResend()) return true;
+  return (await lireConfigSmtp(payload)) !== null;
+}
+
+/**
+ * Adaptateur des e-mails, par ordre de priorité :
+ *  1. EMAIL_TRANSPORT=fichier : écrit chaque message dans .dev-emails/ (tests ; refusé en production) ;
+ *  2. le serveur SMTP saisi dans le back-office (Réglages › Réglages e-mail), s'il est activé ;
+ *  3. Resend (RESEND_API_KEY et RESEND_FROM), configuration technique historique ;
+ *  4. sinon la console (le message est seulement écrit dans les journaux du serveur).
+ */
+export function emailAdapter(): EmailAdapter {
+  const { parFichier } = modeTransport();
+  const resend = emailResend();
+  return (args) => {
+    const console_ = journal(parFichier)(args);
+    const viaResend = resend?.(args);
+    return {
+      name: "les-principes-retrouves",
+      defaultFromAddress: "contact@lesprincipesretrouves.com",
+      defaultFromName: "Les Principes Retrouvés",
+      async sendEmail(message) {
+        if (parFichier) return console_.sendEmail(message);
+        const config = await lireConfigSmtp(args.payload);
+        if (config) return envoyerSmtp(config, message);
+        if (viaResend) return viaResend.sendEmail(message);
+        return console_.sendEmail(message);
+      },
+    };
+  };
+}
+
+/** Écriture du message dans les journaux (et dans .dev-emails/ en mode fichier). */
+function journal(parFichier: boolean): EmailAdapter {
   return () => ({
     name: parFichier ? "fichier" : "console",
     defaultFromAddress: "contact@lesprincipesretrouves.com",

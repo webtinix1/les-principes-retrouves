@@ -1,7 +1,7 @@
 import { randomBytes } from "crypto";
 import type { Payload } from "payload";
 import { payloadClient } from "@/lib/payload";
-import { sendMail } from "@/lib/email";
+import { adresseNotifications, sendMail } from "@/lib/email";
 import { siteConfig } from "@/lib/site-config";
 import { getTexte } from "@/lib/contenu";
 import type { CommandeOuvrage } from "@/payload-types";
@@ -267,7 +267,7 @@ export async function actualiserPaiement(commandeId: string): Promise<void> {
 
 async function destinataireAuteur(): Promise<string> {
   const r = await getReglages();
-  return r.email_notification || process.env.LIBRAIRIE_AUTEUR_EMAIL || process.env.CONTACT_INBOX_EMAIL || "";
+  return r.email_notification || process.env.LIBRAIRIE_AUTEUR_EMAIL || (await adresseNotifications()) || "";
 }
 
 function journaliser(quoi: string, resultat: "sent" | "skipped" | "error") {

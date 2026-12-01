@@ -5,7 +5,7 @@ import { Button, useDocumentInfo } from "@payloadcms/ui";
 
 const MESSAGES: Record<string, string> = {
   sent: "Code renvoyé par e-mail.",
-  skipped: "E-mail non configuré (RESEND_API_KEY / RESEND_FROM) : rien n'a été envoyé.",
+  skipped: "E-mail non configuré (Réglages › Réglages e-mail) : rien n'a été envoyé.",
   error: "Échec de l'envoi de l'e-mail.",
 };
 

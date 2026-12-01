@@ -24,6 +24,7 @@ import { Ouvrages, Acheteurs, CommandesOuvrages, PaiementsOuvrages, VentesNumeri
 import { Recueils } from "./payload/globals/recueils";
 import { TextesLecture } from "./payload/collections/TextesLecture";
 import { Articles, Medias } from "./payload/collections/Blog";
+import { ReglagesEmail } from "./payload/globals/reglages-email";
 import { editeurProse } from "./payload/editeur";
 import { LOCALISATION, traduisible } from "./payload/localisation";
 import { pluginTraduction } from "./payload/traduction";
@@ -83,7 +84,7 @@ export default buildConfig({
     PropositionsCollaboration,
     JournalSecurite,
   ],
-  globals: [...GLOBALS_CONTENU.map(traduisible), VenteOuvrages, LibrairieReglages, traduisible(Recueils)],
+  globals: [...GLOBALS_CONTENU.map(traduisible), VenteOuvrages, LibrairieReglages, traduisible(Recueils), ReglagesEmail],
   // Trois langues : français (référence), anglais, espagnol.
   localization: LOCALISATION,
   // Bouton « Traduire » : actif seulement si OPENAI_API_KEY ou GOOGLE_TRANSLATE_API_KEY est définie.
