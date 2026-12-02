@@ -136,7 +136,8 @@ export interface Config {
   db: {
     defaultIDType: string;
   };
-  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('fr' | 'en' | 'es') | ('fr' | 'en' | 'es')[];
+  fallbackLocale:
+    ('false' | 'none' | 'null') | false | null | ('fr' | 'en' | 'es' | 'pt') | ('fr' | 'en' | 'es' | 'pt')[];
   globals: {
     'contenu-fronton': ContenuFronton;
     'contenu-accueil': ContenuAccueil;
@@ -207,7 +208,7 @@ export interface Config {
     recueils: RecueilsSelect<false> | RecueilsSelect<true>;
     'reglages-email': ReglagesEmailSelect<false> | ReglagesEmailSelect<true>;
   };
-  locale: 'fr' | 'en' | 'es';
+  locale: 'fr' | 'en' | 'es' | 'pt';
   widgets: {
     collections: CollectionsWidget;
   };
