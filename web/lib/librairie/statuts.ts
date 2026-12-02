@@ -1,13 +1,16 @@
+import type { Langue } from "@/payload/localisation";
+
 /** Libellés des valeurs d'enum de la librairie (la valeur en base reste la référence). */
 
 export const TOMES = { "tome-i": "Tome I", "tome-ii": "Tome II" } as const;
 export type TomeId = keyof typeof TOMES;
 
 /** Libellé d'un tome dans chaque langue du site. */
-export const TOMES_PAR_LANGUE: Record<"fr" | "en" | "es", Record<TomeId, string>> = {
+export const TOMES_PAR_LANGUE: Record<Langue, Record<TomeId, string>> = {
   fr: TOMES,
   en: { "tome-i": "Volume I", "tome-ii": "Volume II" },
   es: { "tome-i": "Tomo I", "tome-ii": "Tomo II" },
+  pt: { "tome-i": "Tomo I", "tome-ii": "Tomo II" },
 };
 
 /** Tome désigné par un libellé, quelle qu'en soit la langue (« Tome I », « Volume I »…). */

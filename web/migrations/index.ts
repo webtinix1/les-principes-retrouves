@@ -17,6 +17,8 @@ import * as migration_20261130_183000_articles_exemple_trilingue from './2026113
 import * as migration_20261130_215733_reglages_email from './20261130_215733_reglages_email';
 import * as migration_20261201_210000_traductions_en_es from './20261201_210000_traductions_en_es';
 import * as migration_20261201_230000_traductions_copies_fr from './20261201_230000_traductions_copies_fr';
+import * as migration_20261202_074331_langue_portugais from './20261202_074331_langue_portugais';
+import * as migration_20261202_080000_traductions_pt from './20261202_080000_traductions_pt';
 
 export const migrations = [
   {
@@ -102,7 +104,7 @@ export const migrations = [
   {
     up: migration_20261130_215733_reglages_email.up,
     down: migration_20261130_215733_reglages_email.down,
-    name: '20261130_215733_reglages_email'
+    name: '20261130_215733_reglages_email',
   },
   {
     up: migration_20261201_210000_traductions_en_es.up,
@@ -113,5 +115,15 @@ export const migrations = [
     up: migration_20261201_230000_traductions_copies_fr.up,
     down: migration_20261201_230000_traductions_copies_fr.down,
     name: '20261201_230000_traductions_copies_fr',
+  },
+  {
+    up: migration_20261202_074331_langue_portugais.up,
+    down: migration_20261202_074331_langue_portugais.down,
+    name: '20261202_074331_langue_portugais'
+  },
+  {
+    up: migration_20261202_080000_traductions_pt.up,
+    down: migration_20261202_080000_traductions_pt.down,
+    name: '20261202_080000_traductions_pt',
   },
 ];
