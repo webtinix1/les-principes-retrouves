@@ -88,6 +88,18 @@ services:
       - "traefik.http.middlewares.admin-${TRAEFIK_CONFIG_NAME}-auth.basicauth.users=${ADMIN_BASIC_AUTH}"
       - "traefik.http.routers.admin-${TRAEFIK_CONFIG_NAME}.middlewares=admin-${TRAEFIK_CONFIG_NAME}-auth,site-${TRAEFIK_CONFIG_NAME}-secure"
 
+      # www.<SITE_HOST> → <SITE_HOST> : redirection permanente (301), chemin conservé.
+      # SITE_HOST doit donc être le domaine racine (sans « www. ») ; DNS : CNAME www → racine.
+      # « $$ » : échappement Compose, Traefik reçoit « ${1} ».
+      - "traefik.http.routers.www-${TRAEFIK_CONFIG_NAME}.rule=Host(`www.${SITE_HOST}`)"
+      - "traefik.http.routers.www-${TRAEFIK_CONFIG_NAME}.entrypoints=websecure"
+      - "traefik.http.routers.www-${TRAEFIK_CONFIG_NAME}.tls.certresolver=le"
+      - "traefik.http.routers.www-${TRAEFIK_CONFIG_NAME}.service=site-${TRAEFIK_CONFIG_NAME}"
+      - "traefik.http.middlewares.www-${TRAEFIK_CONFIG_NAME}-redirect.redirectregex.regex=^https?://www\\.(.*)"
+      - "traefik.http.middlewares.www-${TRAEFIK_CONFIG_NAME}-redirect.redirectregex.replacement=https://$${1}"
+      - "traefik.http.middlewares.www-${TRAEFIK_CONFIG_NAME}-redirect.redirectregex.permanent=true"
+      - "traefik.http.routers.www-${TRAEFIK_CONFIG_NAME}.middlewares=www-${TRAEFIK_CONFIG_NAME}-redirect"
+
   # PostgreSQL — base du back-office Payload. Jamais exposé à Traefik.
   db:
     image: postgres:17-alpine

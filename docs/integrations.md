@@ -35,8 +35,8 @@
 - Alternatives écartées pour ce projet : Vercel / Netlify / GitHub Pages (le client héberge tout en Docker).
 
 ### Nom de domaine
-- **Cible probable** : `lesprincipesretrouves.com`.
-- **Statut** : non acheté. À acquérir + relier à l'hébergeur (DNS).
+- **Domaine** : `lesprincipesretrouves.com` (acquis, DNS chez Hostinger) ; `www` redirigé en 301 vers la racine par Traefik.
+- **Bascule** : DNS racine + `www` vers le serveur, puis `SITE_HOST` et `NEXT_PUBLIC_SITE_URL` du `.env` serveur, puis redéploiement. Mettre à jour les URL de webhook (Chariow), le domaine Resend et les noms autorisés Turnstile.
 
 ### Versionnement
 - **GitHub** : dépôt `webtinix1/les-principes-retrouves`. CI sur chaque PR et sur `main`

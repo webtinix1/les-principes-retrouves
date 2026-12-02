@@ -42,7 +42,7 @@ Deux éléments ne sont **pas encore disponibles** ; on construit toute la plomb
 | **PDF intégraux** (WP-01/02/03, Guide Technique, Arrêt Pilote) | Métadonnées déjà saisies (`content/resources.json` : titre, classification, volume, niveau d'accès) ; fichier `pdf/placeholder.pdf` + flag `is_available:false` → la route de téléchargement répond « bientôt disponible » proprement | Déposer les vrais PDF + passer `is_available:true` |
 | **Compte marchand CinetPay** (clés API, site id) | Abstraction `PaymentProvider` + `MockProvider` qui simule un paiement réussi → émet un code d'accès. Tout le tunnel (checkout → webhook → code → déblocage) est **testable de bout en bout** sans clés | Implémenter `CinetPayProvider`, renseigner les `.env` serveur |
 
-- Autres `[⏸]` en attente client : **domaine** `lesprincipesretrouves.cg`, **boîte mail** de réception,
+- Autres `[⏸]` en attente client : **boîte mail** de réception,
   **CGV / contrats de formation** (droit OHADA), textes doctrinaux manquants (`<!-- PLACEHOLDER -->`).
 
 ---
@@ -126,7 +126,7 @@ Deux éléments ne sont **pas encore disponibles** ; on construit toute la plomb
 - [x] Sécurité : aucun secret en dépôt (scan OK), `.env` serveur, vérifs côté serveur systématiques, hash admin retiré de `.env.example`.
 - [x] **Audit Lighthouse mobile** : SEO/Accessibilité/Best-practices ~**100** ; perf accueil 72→**83**, concepts **91**, laboratoire **86** ; CLS 0.
       Reste optimisable : LCP de l'accueil (police Playfair sous 4G simulée).
-- [ ] `[⏸]` Domaine `lesprincipesretrouves.cg` + DNS (tâche client ; actuellement sur le sous-domaine webtinix.com, HTTPS/HSTS OK).
+- [ ] Domaine `lesprincipesretrouves.com` (acquis) : DNS racine + `www` → `144.91.104.137`, puis `SITE_HOST` / `NEXT_PUBLIC_SITE_URL` du `.env` serveur et redéploiement. `www` redirigé en 301 par Traefik ; l'ancien sous-domaine webtinix.com est coupé (pas de redirection).
 - [x] Durcissement image : `apk upgrade` (patch CVE OS), retrait Playwright/ESLint de l'image, compose `no-new-privileges` + `cap_drop: ALL`.
 - [x] **QA parcours d'achat** validée de bout en bout (Playwright UI, prod) : commande → code → back-office → déblocage → téléchargement PDF.
 - [ ] (Optionnel, différé) Analytics RGPD (Plausible/Matomo), préparation i18n FR/EN.
