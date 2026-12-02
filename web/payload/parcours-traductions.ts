@@ -196,12 +196,13 @@ function sansSysteme(d: unknown): Record<string, unknown> {
  * Remplit l'anglais et l'espagnol de tous les contenus traduisibles à partir
  * des dictionnaires « texte français → traduction » (voir `remplir`).
  */
-export async function appliquerTraductions(payload: Payload, DICOS: Record<"en" | "es", Record<string, string>>): Promise<void> {
+export async function appliquerTraductions(payload: Payload, DICOS: Partial<Record<"en" | "es" | "pt", Record<string, string>>>): Promise<void> {
   const { globals, collections } = cibles(payload)
-  const bilan = { en: { remplis: 0, manquants: 0, erreurs: 0 }, es: { remplis: 0, manquants: 0, erreurs: 0 } }
+  const langues = Object.keys(DICOS) as (keyof typeof DICOS)[]
+  const bilan = Object.fromEntries(langues.map((l) => [l, { remplis: 0, manquants: 0, erreurs: 0 }])) as Record<string, { remplis: number; manquants: number; erreurs: number }>
 
-  for (const langue of ['en', 'es'] as const) {
-    const dico = DICOS[langue]
+  for (const langue of langues) {
+    const dico = DICOS[langue] ?? {}
     const b = bilan[langue]
 
     for (const g of globals) {

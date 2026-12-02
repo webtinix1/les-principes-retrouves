@@ -5,7 +5,7 @@ import type { CollectionConfig, Field, GlobalConfig } from "payload";
  * Le français est la langue par défaut ; un texte non traduit s'affiche en
  * français (repli), jamais vide.
  */
-export const LANGUES = ["fr", "en", "es"] as const;
+export const LANGUES = ["fr", "en", "es", "pt"] as const;
 export type Langue = (typeof LANGUES)[number];
 export const LANGUE_DEFAUT: Langue = "fr";
 
@@ -14,6 +14,7 @@ export const LOCALISATION = {
     { code: "fr", label: "Français" },
     { code: "en", label: "English" },
     { code: "es", label: "Español" },
+    { code: "pt", label: "Português" },
   ],
   defaultLocale: LANGUE_DEFAUT,
   fallback: true,

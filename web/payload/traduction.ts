@@ -31,7 +31,7 @@ const COLLECTIONS: CollectionSlug[] = [
   "ouvrages",
 ];
 
-const NOMS_LANGUES: Record<string, string> = { fr: "French", en: "English", es: "Spanish" };
+const NOMS_LANGUES: Record<string, string> = { fr: "French", en: "English", es: "Spanish", pt: "European Portuguese" };
 
 /** Jamais de traduction vers le français : la version française n'est pas touchée. */
 function protegerFrancais(resolveur: TranslateResolver): TranslateResolver {

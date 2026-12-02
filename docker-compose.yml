@@ -50,7 +50,7 @@ services:
       TRADUCTION_MODELE: ${TRADUCTION_MODELE:-}
       GOOGLE_TRANSLATE_API_KEY: ${GOOGLE_TRANSLATE_API_KEY:-}
       # Langues proposées à Google (les autres restent servies, en noindex). « fr » seul pour retirer EN/ES de Google.
-      LANGUES_INDEXEES: ${LANGUES_INDEXEES:-fr,en,es}
+      LANGUES_INDEXEES: ${LANGUES_INDEXEES:-fr,en,es,pt}
       CHARIOW_PULSE_SECRET: ${CHARIOW_PULSE_SECRET:-}
     volumes:
       # PDF intégraux téléversés depuis le back-office (/app/data/documents)

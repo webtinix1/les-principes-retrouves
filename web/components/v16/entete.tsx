@@ -5,7 +5,7 @@ import { NavigationV16 } from "@/components/v16/navigation";
 import { SelecteurLangue } from "@/components/v16/selecteur-langue";
 
 /** Entrée « Librairie » du menu (sans bloc éditable dédié) : libellé par langue. */
-const LIBELLE_LIBRAIRIE = { fr: "Librairie", en: "Bookshop", es: "Librería" } as const;
+const LIBELLE_LIBRAIRIE = { fr: "Librairie", en: "Bookshop", es: "Librería", pt: "Livraria" } as const;
 
 /** En-tête du prototype V16 : filet doré, marque en losange, navigation, sélecteur de langue. */
 export async function EnteteV16() {
@@ -26,7 +26,7 @@ export async function EnteteV16() {
                 <div className="brand-sub">{t["v16.marque_devise"]}</div>
               </div>
             </Link>
-            <SelecteurLangue langue={langue} aria="Langue · Language · Idioma" />
+            <SelecteurLangue langue={langue} aria="Langue · Language · Idioma · Língua" />
           </div>
           <NavigationV16
             pages={pages.flatMap((p) => {

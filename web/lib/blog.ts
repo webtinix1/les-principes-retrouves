@@ -122,7 +122,7 @@ export const getArticle = cache(
     }, null),
 );
 
-const LOCALE_DATE: Record<Langue, string> = { fr: "fr-FR", en: "en-GB", es: "es-ES" };
+const LOCALE_DATE: Record<Langue, string> = { fr: "fr-FR", en: "en-GB", es: "es-ES", pt: "pt-PT" };
 
 /** « 27 novembre 2026 » / « 27 November 2026 » / « 27 de noviembre de 2026 ». */
 export function dateLongue(iso: string, langue: Langue = LANGUE_DEFAUT): string {

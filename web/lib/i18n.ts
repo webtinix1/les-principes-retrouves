@@ -23,13 +23,14 @@ export const LIBELLE_LANGUE: Record<Langue, { court: string; nom: string }> = {
   fr: { court: "FR", nom: "Français" },
   en: { court: "EN", nom: "English" },
   es: { court: "ES", nom: "Español" },
+  pt: { court: "PT", nom: "Português" },
 };
 
 /** Locale Intl de chaque langue (dates, nombres). */
-export const LOCALE_INTL: Record<Langue, string> = { fr: "fr-FR", en: "en-GB", es: "es-ES" };
+export const LOCALE_INTL: Record<Langue, string> = { fr: "fr-FR", en: "en-GB", es: "es-ES", pt: "pt-PT" };
 
 /** Locale Open Graph de chaque langue. */
-export const LOCALE_OG: Record<Langue, string> = { fr: "fr_FR", en: "en_GB", es: "es_ES" };
+export const LOCALE_OG: Record<Langue, string> = { fr: "fr_FR", en: "en_GB", es: "es_ES", pt: "pt_PT" };
 
 /** Date longue (« 27 novembre 2026 ») dans la langue donnée. */
 export function formaterDate(date: string | number | Date, langue: Langue, options?: Intl.DateTimeFormatOptions): string {
