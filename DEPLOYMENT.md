@@ -20,7 +20,9 @@ Application **Next.js** (`web/`) avec back-office **Payload CMS** sur `/admin` e
 1. Docker + Docker Compose.
 2. Traefik en place : entrypoint `websecure`, certresolver `le`, réseau externe
    `traefik-platform-network` (`docker network create traefik-platform-network` sinon).
-3. DNS de `SITE_HOST` pointant vers le serveur.
+3. DNS de `SITE_HOST` pointant vers le serveur, et `www.${SITE_HOST}` aussi (CNAME vers
+   la racine) : Traefik le redirige en 301 vers `https://${SITE_HOST}`. `SITE_HOST` est
+   donc le domaine racine, sans `www.`.
 
 ## Mise en route
 
@@ -153,6 +155,21 @@ Modification du schéma (collection, champ) : générer la migration en dévelop
 (`cd web && yarn migrate:create <nom>`) et la committer — elle s'applique au redémarrage.
 En mise à jour manuelle, aucun instantané n'est pris : faire un `pg_dump` avant (cf.
 « Sauvegardes ») si la mise à jour contient une migration.
+
+### Changer de domaine
+
+Le domaine vient du `.env` du serveur, que le déploiement automatique ne modifie jamais :
+
+1. DNS du nouveau domaine **et** de `www` vers le serveur ; attendre la propagation
+   (sinon Let's Encrypt échoue et le site n'a pas de certificat).
+2. Sur le serveur, dans le `.env` : `SITE_HOST=<domaine racine>` et
+   `NEXT_PUBLIC_SITE_URL=https://<domaine racine>`.
+3. Reconstruire : Actions → Déploiement → *Run workflow* (`NEXT_PUBLIC_SITE_URL` est figée
+   au build, un simple redémarrage ne suffit pas). Les administrateurs devront se reconnecter.
+4. Mettre à jour les services externes : URL de webhook Chariow, domaine Resend,
+   noms autorisés Turnstile, Google Search Console.
+
+L'ancien domaine n'est plus servi par Traefik dès l'étape 3.
 
 ## Sauvegardes
 
