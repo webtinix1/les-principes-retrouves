@@ -11,8 +11,10 @@ services:
       context: ./web
       dockerfile: Dockerfile
       args:
-        # Adresse publique figée au build (canonical, sitemap, robots).
-        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://lesprincipesretrouves.com}
+        # Adresse publique figée au build (canonical, sitemap, robots). Déduite de
+        # SITE_HOST pour rester identique à l'hôte servi par Traefik (sinon Payload
+        # refuse les sessions du back-office) : https://www.<SITE_HOST>.
+        NEXT_PUBLIC_SITE_URL: https://www.${SITE_HOST:?SITE_HOST manquant dans .env}
         NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
     image: ${COMPOSE_PROJECT_NAME:-principes-retrouves}-web
     restart: unless-stopped
@@ -34,7 +36,7 @@ services:
       # Premier compte administrateur (créé seulement si aucun compte n'existe)
       PAYLOAD_ADMIN_EMAIL: ${PAYLOAD_ADMIN_EMAIL:-}
       PAYLOAD_ADMIN_PASSWORD: ${PAYLOAD_ADMIN_PASSWORD:-}
-      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+      NEXT_PUBLIC_SITE_URL: https://www.${SITE_HOST}
       PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-mock}
       # Paiement Chariow (vides tant que non configuré)
       CHARIOW_API_KEY: ${CHARIOW_API_KEY:-}
@@ -65,7 +67,7 @@ services:
       - "traefik.docker.network=traefik-platform-network"
 
       # Router (nom unique par instance pour éviter les collisions)
-      - "traefik.http.routers.site-${TRAEFIK_CONFIG_NAME}.rule=Host(`${SITE_HOST}`)"
+      - "traefik.http.routers.site-${TRAEFIK_CONFIG_NAME}.rule=Host(`www.${SITE_HOST}`)"
       - "traefik.http.routers.site-${TRAEFIK_CONFIG_NAME}.entrypoints=websecure"
       - "traefik.http.routers.site-${TRAEFIK_CONFIG_NAME}.tls.certresolver=le"
       - "traefik.http.routers.site-${TRAEFIK_CONFIG_NAME}.service=site-${TRAEFIK_CONFIG_NAME}"
@@ -80,7 +82,7 @@ services:
       - "traefik.http.routers.site-${TRAEFIK_CONFIG_NAME}.middlewares=site-${TRAEFIK_CONFIG_NAME}-secure"
 
       # Back-office /admin : router prioritaire protégé par basic-auth
-      - "traefik.http.routers.admin-${TRAEFIK_CONFIG_NAME}.rule=Host(`${SITE_HOST}`) && PathPrefix(`/admin`)"
+      - "traefik.http.routers.admin-${TRAEFIK_CONFIG_NAME}.rule=Host(`www.${SITE_HOST}`) && PathPrefix(`/admin`)"
       - "traefik.http.routers.admin-${TRAEFIK_CONFIG_NAME}.entrypoints=websecure"
       - "traefik.http.routers.admin-${TRAEFIK_CONFIG_NAME}.tls.certresolver=le"
       - "traefik.http.routers.admin-${TRAEFIK_CONFIG_NAME}.service=site-${TRAEFIK_CONFIG_NAME}"
@@ -88,17 +90,18 @@ services:
       - "traefik.http.middlewares.admin-${TRAEFIK_CONFIG_NAME}-auth.basicauth.users=${ADMIN_BASIC_AUTH}"
       - "traefik.http.routers.admin-${TRAEFIK_CONFIG_NAME}.middlewares=admin-${TRAEFIK_CONFIG_NAME}-auth,site-${TRAEFIK_CONFIG_NAME}-secure"
 
-      # www.<SITE_HOST> → <SITE_HOST> : redirection permanente (301), chemin conservé.
-      # SITE_HOST doit donc être le domaine racine (sans « www. ») ; DNS : CNAME www → racine.
+      # <SITE_HOST> (domaine racine) → www.<SITE_HOST> : redirection permanente (301),
+      # chemin et paramètres conservés. SITE_HOST reste le domaine racine, sans « www. » ;
+      # DNS : la racine et www (CNAME) pointent vers le serveur.
       # « $$ » : échappement Compose, Traefik reçoit « ${1} ».
-      - "traefik.http.routers.www-${TRAEFIK_CONFIG_NAME}.rule=Host(`www.${SITE_HOST}`)"
-      - "traefik.http.routers.www-${TRAEFIK_CONFIG_NAME}.entrypoints=websecure"
-      - "traefik.http.routers.www-${TRAEFIK_CONFIG_NAME}.tls.certresolver=le"
-      - "traefik.http.routers.www-${TRAEFIK_CONFIG_NAME}.service=site-${TRAEFIK_CONFIG_NAME}"
-      - "traefik.http.middlewares.www-${TRAEFIK_CONFIG_NAME}-redirect.redirectregex.regex=^https?://www\\.(.*)"
-      - "traefik.http.middlewares.www-${TRAEFIK_CONFIG_NAME}-redirect.redirectregex.replacement=https://$${1}"
-      - "traefik.http.middlewares.www-${TRAEFIK_CONFIG_NAME}-redirect.redirectregex.permanent=true"
-      - "traefik.http.routers.www-${TRAEFIK_CONFIG_NAME}.middlewares=www-${TRAEFIK_CONFIG_NAME}-redirect"
+      - "traefik.http.routers.racine-${TRAEFIK_CONFIG_NAME}.rule=Host(`${SITE_HOST}`)"
+      - "traefik.http.routers.racine-${TRAEFIK_CONFIG_NAME}.entrypoints=websecure"
+      - "traefik.http.routers.racine-${TRAEFIK_CONFIG_NAME}.tls.certresolver=le"
+      - "traefik.http.routers.racine-${TRAEFIK_CONFIG_NAME}.service=site-${TRAEFIK_CONFIG_NAME}"
+      - "traefik.http.middlewares.racine-${TRAEFIK_CONFIG_NAME}-redirect.redirectregex.regex=^https?://[^/]+(.*)"
+      - "traefik.http.middlewares.racine-${TRAEFIK_CONFIG_NAME}-redirect.redirectregex.replacement=https://www.${SITE_HOST}$${1}"
+      - "traefik.http.middlewares.racine-${TRAEFIK_CONFIG_NAME}-redirect.redirectregex.permanent=true"
+      - "traefik.http.routers.racine-${TRAEFIK_CONFIG_NAME}.middlewares=racine-${TRAEFIK_CONFIG_NAME}-redirect"
 
   # PostgreSQL — base du back-office Payload. Jamais exposé à Traefik.
   db:

@@ -97,7 +97,7 @@
 
 ## C. Hypothèses & questions ouvertes à trancher avec le client
 
-- [x] Domaine définitif : `lesprincipesretrouves.com` (acquis, DNS chez Hostinger) ; `www` redirigé vers la racine.
+- [x] Domaine définitif : `lesprincipesretrouves.com` (acquis, DNS chez Hostinger) ; site servi sur `www`, la racine y est redirigée.
 - [ ] Hébergeur cible (Vercel / Netlify / OVH ?).
 - [ ] Les PDF (Working Paper, guides) seront-ils fournis avant ou après validation maquette ?
 - [ ] Header : duplication du markup ou injection JS d'un partial ? (défaut proposé : injection JS).

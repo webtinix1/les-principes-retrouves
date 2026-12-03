@@ -21,14 +21,14 @@ Application **Next.js** (`web/`) avec back-office **Payload CMS** sur `/admin` e
 2. Traefik en place : entrypoint `websecure`, certresolver `le`, réseau externe
    `traefik-platform-network` (`docker network create traefik-platform-network` sinon).
 3. DNS de `SITE_HOST` pointant vers le serveur, et `www.${SITE_HOST}` aussi (CNAME vers
-   la racine) : Traefik le redirige en 301 vers `https://${SITE_HOST}`. `SITE_HOST` est
-   donc le domaine racine, sans `www.`.
+   la racine). Le site est servi sur `https://www.${SITE_HOST}` ; Traefik redirige la
+   racine en 301 vers cette adresse. `SITE_HOST` est donc le domaine racine, sans `www.`.
 
 ## Mise en route
 
 ```bash
 cp .env.example .env
-# Renseigner : SITE_HOST, TRAEFIK_CONFIG_NAME, NEXT_PUBLIC_SITE_URL,
+# Renseigner : SITE_HOST, TRAEFIK_CONFIG_NAME,
 #   POSTGRES_USER / POSTGRES_PASSWORD / POSTGRES_DB,
 #   PAYLOAD_SECRET (openssl rand -hex 32),
 #   PAYLOAD_ADMIN_EMAIL / PAYLOAD_ADMIN_PASSWORD (premier compte),
@@ -43,9 +43,10 @@ Au démarrage, le conteneur `web` :
    ressources, textes des pages (jamais d'écrasement) ;
 3. revalide les pages prérendues au build, pour qu'elles servent le contenu de la base.
 
-Back-office : `https://${SITE_HOST}/admin`.
+Back-office : `https://www.${SITE_HOST}/admin`.
 
-> **`NEXT_PUBLIC_SITE_URL` doit être exactement l'URL publique** (`https://${SITE_HOST}`).
+> **`NEXT_PUBLIC_SITE_URL` est déduite de `SITE_HOST`** (`https://www.${SITE_HOST}`) par
+> `docker-compose.yml` : une valeur dans le `.env` est ignorée.
 > Payload n'accepte les sessions du back-office que depuis cette origine : avec une
 > autre valeur, la connexion semble fonctionner mais les enregistrements échouent.
 
@@ -162,8 +163,7 @@ Le domaine vient du `.env` du serveur, que le déploiement automatique ne modifi
 
 1. DNS du nouveau domaine **et** de `www` vers le serveur ; attendre la propagation
    (sinon Let's Encrypt échoue et le site n'a pas de certificat).
-2. Sur le serveur, dans le `.env` : `SITE_HOST=<domaine racine>` et
-   `NEXT_PUBLIC_SITE_URL=https://<domaine racine>`.
+2. Sur le serveur, dans le `.env` : `SITE_HOST=<domaine racine>` (sans `www.`).
 3. Reconstruire : Actions → Déploiement → *Run workflow* (`NEXT_PUBLIC_SITE_URL` est figée
    au build, un simple redémarrage ne suffit pas). Les administrateurs devront se reconnecter.
 4. Mettre à jour les services externes : URL de webhook Chariow, domaine Resend,
