@@ -12,7 +12,7 @@ RUN yarn install --frozen-lockfile
 # cf. le service `outils` du docker-compose.yml.
 FROM node:22-alpine AS builder
 # Adresse publique du site, figée au build (canonical, sitemap, robots, Open Graph).
-ARG NEXT_PUBLIC_SITE_URL=https://lesprincipesretrouves.com
+ARG NEXT_PUBLIC_SITE_URL=https://www.lesprincipesretrouves.com
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 # Clé publique Cloudflare Turnstile (anti-robots des formulaires), figée au build.
 # À fournir AVEC TURNSTILE_SECRET_KEY : l'une sans l'autre bloque les formulaires.

@@ -43,7 +43,7 @@ jobs:
     timeout-minutes: 30
     environment:
       name: production
-      url: ${{ vars.SITE_URL || 'https://lesprincipesretrouves.com' }}
+      url: ${{ vars.SITE_URL || 'https://www.lesprincipesretrouves.com' }}
     env:
       # Commit exact validé par la CI (workflow_run) ou pointé par main (manuel).
       COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
