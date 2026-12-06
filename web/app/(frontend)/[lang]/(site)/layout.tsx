@@ -4,6 +4,7 @@ import { PagesVoisines } from "@/components/v16/pages-voisines";
 import { PiedV16 } from "@/components/v16/pied";
 import { langueDe } from "@/lib/i18n-serveur";
 import { getNavigation } from "@/lib/navigation-textes";
+import { avecPagesAjoutees } from "@/lib/pages-ajoutees";
 
 /**
  * Gabarit de toutes les pages, Fronton compris, conforme au prototype maître
@@ -31,7 +32,11 @@ export default async function SiteLayout({
         {children}
       </main>
       <PagesVoisines
-        pages={pages.map((p) => ({ href: p.href, titre: p.label }))}
+        pages={avecPagesAjoutees(
+          pages.map((p) => ({ page_id: p.page_id, href: p.href, label: p.label })),
+          langue,
+          (p) => p,
+        ).map((p) => ({ href: p.href, titre: p.label }))}
         libelles={{
           aria: t["pagination.nav_aria"],
           precedente: t["pagination.precedente"],

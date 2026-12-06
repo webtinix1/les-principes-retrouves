@@ -1,6 +1,7 @@
 import { revalidatePath } from "next/cache";
 import { cheminsOuvrage } from "@/content/lectures";
 import { FOOTER_LINKS, NAV_PAGES } from "@/lib/navigation";
+import { PAGES_AJOUTEES } from "@/lib/pages-ajoutees";
 import { LANGUES } from "@/payload/localisation";
 
 /**
@@ -42,6 +43,7 @@ export function revaliderSite(): void {
   // revalidation de layout : on les nomme une à une.
   revaliderChemins([
     ...NAV_PAGES.map((p) => p.href),
+    ...PAGES_AJOUTEES.map((p) => p.href),
     ...FOOTER_LINKS.map((l) => l.href.split("#")[0]),
     ...cheminsOuvrage(),
   ]);

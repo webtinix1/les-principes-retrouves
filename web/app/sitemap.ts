@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { NAV_PAGES, FOOTER_LINKS } from "@/lib/navigation";
+import { PAGES_AJOUTEES } from "@/lib/pages-ajoutees";
 import { textesDe } from "@/content/lectures";
 import { getRecueils } from "@/lib/cms";
 import { getArticles } from "@/lib/blog";
@@ -19,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const h = p.href.split("#")[0];
     if (h.startsWith("/") && !PRIVEES.has(h)) routes.set(h, undefined);
   }
+  for (const p of PAGES_AJOUTEES) routes.set(p.href, undefined);
   // Textes en accès libre (lus dans le back-office) : sommaire de chaque tome, puis chaque texte.
   for (const recueil of await getRecueils(LANGUE_DEFAUT)) {
     routes.set(`/ouvrage/${recueil.tome}`, undefined);

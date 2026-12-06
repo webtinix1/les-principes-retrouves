@@ -1,6 +1,7 @@
 import Link from "@/components/lien";
 import { getNavigation } from "@/lib/navigation-textes";
 import { langueCourante } from "@/lib/i18n-serveur";
+import { avecPagesAjoutees } from "@/lib/pages-ajoutees";
 import { NavigationV16 } from "@/components/v16/navigation";
 import { SelecteurLangue } from "@/components/v16/selecteur-langue";
 
@@ -29,7 +30,7 @@ export async function EnteteV16() {
             <SelecteurLangue langue={langue} aria="Langue · Language · Idioma · Língua" />
           </div>
           <NavigationV16
-            pages={pages.flatMap((p) => {
+            pages={avecPagesAjoutees(pages.flatMap((p) => {
               const lien = { page_id: p.page_id, label: p.label, href: p.href };
               // Entrées hors de l'ordre de lecture des pages : la librairie suit
               // « Ouvrages », le blog précède « Espace utilisateurs ».
@@ -38,7 +39,7 @@ export async function EnteteV16() {
               if (p.page_id === "utilisateurs")
                 return [{ page_id: "blog", label: t["menu.blog"] || "Blog", href: "/blog" }, lien];
               return [lien];
-            })}
+            }), langue, (p) => p)}
             menu={t["v16.menu"]}
             aria={t["entete.nav_aria"]}
           />
