@@ -5,6 +5,7 @@ import { CarteArticle } from "@/components/blog/carte-article";
 import "@/components/blog/blog.css";
 import { pageMetadata, JsonLd, organizationJsonLd, siteWebJsonLd } from "@/lib/seo";
 import { langueDe } from "@/lib/i18n-serveur";
+import { VitrineFronton, CampagneFronton } from "@/components/fronton/sections-v74";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -56,6 +57,9 @@ export default async function Fronton({ params }: Props) {
             height={986}
           />
         </a>
+        <div className="v27-threshold-action">
+          <Link href="/seuil">Franchir le Seuil <span aria-hidden="true">↓</span></Link>
+        </div>
         <div aria-label={t["thebes_aria"]} className="thebes-river" role="img">
           <div className="thebes-river-title">{t["thebes_titre"]}</div>
         </div>
@@ -71,6 +75,8 @@ export default async function Fronton({ params }: Props) {
           />
         </div>
       </div>
+      <VitrineFronton />
+      <CampagneFronton />
       {une.length > 0 && (
         <section className="fronton-blog" aria-labelledby="fronton-blog-titre">
           <div className="wrap">
