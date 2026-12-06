@@ -79,7 +79,7 @@ test("article publié : blog, page de l'article et Fronton ; brouillon invisible
   expect(article.slug).toBe(`recette-du-blog-${suffixe}`);
 
   await page.goto(`${BASE}/blog`);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Le blog");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Le Blog");
   await expect(page.getByRole("link", { name: PUBLIE, exact: true })).toBeVisible();
   await expect(page.getByText(BROUILLON)).toHaveCount(0);
 

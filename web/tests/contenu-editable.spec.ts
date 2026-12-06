@@ -52,7 +52,7 @@ test("le back-office modifie un bloc, le publie, puis revient au texte d'origine
   // Texte d'origine, tel que servi au visiteur.
   await page.goto(`${BASE}/manifeste`);
   const htmlOrigine = await page.locator(`[data-bloc="${CLE}"]`).innerHTML();
-  expect(htmlOrigine).toContain("Les Principes Retrouvés constituent une rupture");
+  expect(htmlOrigine).toContain("une généalogie historique particulière a pu être érigée");
   expect(htmlOrigine).not.toContain(PHRASE);
 
   await connexion(page);
@@ -62,7 +62,7 @@ test("le back-office modifie un bloc, le publie, puis revient au texte d'origine
   await page.goto(PAGE_ADMIN);
   await expect(editeur(page)).toBeVisible();
   const amorce = (await editeur(page).innerText()).trim();
-  expect(amorce === "" || amorce.includes("Les Principes Retrouvés constituent une rupture")).toBe(true);
+  expect(amorce === "" || amorce.includes("une généalogie historique particulière a pu être érigée")).toBe(true);
 
   // Ajout d'une phrase en fin de bloc, puis enregistrement.
   await editeur(page).click();
