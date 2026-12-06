@@ -321,3 +321,9 @@
 #page-fronton .v73-deep-links{gap:.45rem .8rem;font-size:.82rem}
 }/* Panorama de la Nouvelle Thèbes : hauteur suffisante sur téléphone pour reconnaître l’image. */
 @media(max-width:650px){#page-fronton .thebes-river{height:clamp(112px,32vw,150px)}}
+/* Bouton « Franchir le Seuil » sous la pyramide (maquette V74). */
+#page-fronton .v27-threshold-action,.v27-threshold-action{display:flex;justify-content:center;padding:22px 18px 28px}
+.v27-threshold-action a{display:inline-flex;align-items:center;gap:12px;padding:12px 23px;border:1px solid #D4AF37;background:transparent;color:#F0DFAE;font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s ease}
+.v27-threshold-action a:hover{background:#D4AF37;color:#0B2A4A;transform:translateY(-1px)}
+@media(max-width:650px){.v27-threshold-action{padding:17px 12px 22px}.v27-threshold-action a{width:100%;justify-content:center;padding:13px 12px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.v27-threshold-action a{transition:none}}

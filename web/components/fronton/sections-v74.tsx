@@ -6,8 +6,8 @@ import "./fronton-v74.css";
  * diptyque fondateur, puis la campagne (Manifeste → Transmission).
  *
  * Texte en français, en JSX : les autres langues affichent le français pour
- * l’instant. Les renvois vers les pages non encore publiées (déclin, Kongo–Kemet,
- * seuil Maât–Σ) et vers le fascicule PDF sont volontairement omis.
+ * l’instant. Les renvois vers les pages déclin, Kongo–Kemet et seuil Maât–Σ sont en place ;
+ * ceux vers le fascicule PDF restent volontairement omis.
  */
 export function VitrineFronton() {
   return (
@@ -68,7 +68,7 @@ export function CampagneFronton() {
     <p>« Toute réalité intelligible comporte deux pôles corrélatifs (interne/externe, endogène/exogène, principe/fait), dont la saisie conjointe est nécessaire à la compréhension. »</p>
     </article>
     </div>
-    </section><nav aria-label="Développements intérieurs correspondants" className="v73-deep-links"><Link href="/concepts">Voir les concepts</Link></nav></section><section className="campaign-sequence" id="sequence-06">
+    </section><nav aria-label="Développements intérieurs correspondants" className="v73-deep-links"><Link href="/seuil">Approfondir Maât–Σ</Link><Link href="/concepts">Voir les concepts</Link></nav></section><section className="campaign-sequence" id="sequence-06">
     <div className="sequence-kicker"><span className="sequence-number">03</span> Le principe méthodologique</div>
     <h2>LA MÉTHODE M — LE PRINCIPE DE NON-PERTE</h2>
     <p className="sequence-subtitle">Aucun principe n’est jamais perdu.</p>
@@ -79,7 +79,7 @@ export function CampagneFronton() {
     <nav aria-label="Développements intérieurs correspondants" className="v73-deep-links"><Link href="/note-epistemologique">Développer la Méthode M</Link><Link href="/concepts">Explorer les concepts</Link></nav></section><section className="campaign-sequence v62-sequence" id="v62-maat-functional-sequence"><div className="sequence-kicker"><span className="sequence-number">04</span> Le déploiement fonctionnel</div><h2>LA CHAÎNE FONCTIONNELLE DE MAÂT ET SA DYNAMIQUE OPPOSÉE : ISFET</h2><p className="sequence-subtitle">De la dégradation de l’ordre à sa restauration.</p><p>La matrice distingue deux dynamiques complémentaires : le processus de dégradation de l’ordre et la chaîne fonctionnelle de sa restauration. Isfet désigne ici le terme de la dynamique de désordre ; il constitue le vis-à-vis de Maât dans cette présentation.</p><div className="grid maat-functional-pair">
     <article className="card"><div className="tag">DYNAMIQUE DE DÉGRADATION — ISFET</div><h4>De l’atteinte à la désorganisation</h4><div className="equation">Injustice → Incorrection → Dysfonctionnement → Désordre → Isfet</div><p>Cette séquence décrit l’enchaînement par lequel l’atteinte à l’ordre se prolonge en défaut de correction, puis en dysfonctionnement et en désordre.</p></article>
     <article className="card"><div className="tag">CHAÎNE FONCTIONNELLE — MAÂT</div><h4>De la mise en œuvre à la restauration</h4><div className="equation">Maât → Ir Maât → Oupet → Serekh → Restauration de l’ordre</div><ul><li><strong>Maât :</strong> principe constitutif de l’ordre juste, de la vérité, de la rectitude et de la cohérence.</li><li><strong>Ir Maât :</strong> mise en pratique du principe.</li><li><strong>Oupet :</strong> mission ou charge fonctionnelle à laquelle se rattache une responsabilité.</li><li><strong>Serekh :</strong> fonction de prise en charge du tort et de redressement en vue de restaurer l’ordre atteint.</li></ul></article>
-    </div></section><section className="campaign-sequence v63-restored-panel" id="v63-crgi-panel"><section aria-labelledby="v31-crgi-title" className="v31-plan v31-plan-genetique">
+    </div><nav aria-label="Développements intérieurs correspondants" className="v73-deep-links"><Link href="/seuil">Lire le développement sur Maât</Link></nav></section><section className="campaign-sequence v63-restored-panel" id="v63-crgi-panel"><section aria-labelledby="v31-crgi-title" className="v31-plan v31-plan-genetique">
     <p className="v31-plan-kicker">II — PLAN GÉNÉTIQUE</p>
     <h3 className="v25-fronton-chain-title" id="v31-crgi-title">La Chaîne Reconstructive de la Genèse de l’Intelligibilité</h3>
     <p className="v31-plan-subtitle">Cycle de Reconstitution Génétique de l’Intelligibilité (CRGI)</p>
@@ -100,14 +100,14 @@ export function CampagneFronton() {
     <p>Les systèmes contemporains peuvent gagner en complexité opératoire tout en perdant en intelligibilité structurelle. La différenciation peut alors se prolonger en segmentation, favoriser la fragmentation, compromettre les articulations et conduire à une perte progressive de l’intelligibilité commune, jusqu’à la désorientation et à une possible décomposition ou dégradation organique.</p>
     <p>L’inertie et l’involution constituent des dynamiques associées à ce processus.</p>
     <p>Ce diagnostic n’énonce pas une fatalité. Il appelle une remontée vers les principes.</p>
-    <div className="campaign-actions"></div>
-    </section><section className="campaign-sequence" id="sequence-04">
+    <div className="campaign-actions"><Link className="btn" href="/declin">Explorer le diagnostic</Link></div>
+    <nav aria-label="Développements intérieurs correspondants" className="v73-deep-links"><Link href="/declin">Consulter le diagnostic développé</Link></nav></section><section className="campaign-sequence" id="sequence-04">
     <div className="sequence-kicker"><span className="sequence-number">06</span> La réponse principielle</div>
     <h2>MAÂT — LA RECONSTRUCTION DES PRINCIPES</h2>
     <p className="sequence-subtitle">Retrouver le principe d’intelligibilité derrière la diversité des manifestations.</p>
     <p>Maât est mobilisée comme principe d’intelligibilité et de reconstruction. Elle fournit le point d’appui à partir duquel la pensée peut rechercher la rectitude des relations, la cohérence des articulations et les conditions qui rendent un ensemble intelligible.</p>
     <p>Il ne s’agit ni de réduire Maât à une référence décorative, ni de projeter rétrospectivement sur les sources anciennes les catégories contemporaines de l’épistémologie. Le travail consiste à reconstruire avec prudence la portée principielle de cet héritage.</p>
-    </section><section className="campaign-sequence" id="sequence-05">
+    <nav aria-label="Développements intérieurs correspondants" className="v73-deep-links"><Link href="/seuil">Approfondir le fondement principiel</Link></nav></section><section className="campaign-sequence" id="sequence-05">
     <div className="sequence-kicker"><span className="sequence-number">07</span> La matrice</div>
     <h2>Σ — FORMALISER L’ARCHITECTURE DE L’INTELLIGIBILITÉ</h2>
     <p className="sequence-subtitle">Une unité structurelle qui intègre les différences sans les abolir.</p>
@@ -139,7 +139,7 @@ export function CampagneFronton() {
     <p className="v31-plan-subtitle">Mouvement reconstructif : K → M → K′ → Σ</p>
     </section><p className="v25-fronton-chain">Manifestation → Référentiel → Mesure de cohérence → Structure génératrice</p>
     <p className="v25-fronton-question">Qui fixe les frontières du mesurable ?</p>
-    </div><nav aria-label="Développements intérieurs correspondants" className="v73-deep-links"><Link href="/note-epistemologique">Lire la Note épistémologique</Link></nav></section><section className="campaign-sequence" id="sequence-08">
+    </div><nav aria-label="Développements intérieurs correspondants" className="v73-deep-links"><Link href="/note-epistemologique">Lire la Note épistémologique</Link><Link href="/kongo-kemet">Examiner le chantier Kongo–Kemet</Link></nav></section><section className="campaign-sequence" id="sequence-08">
     <div className="sequence-kicker"><span className="sequence-number">09</span> Le diptyque</div>
     <h2>LES OUVRAGES FONDATEURS</h2>
     <p className="sequence-subtitle">Un diptyque : fonder théoriquement, puis éprouver juridiquement.</p>
@@ -167,8 +167,8 @@ export function CampagneFronton() {
     <p>Cette ambition appelle l’étude des structures, des invariants éventuels, des traces, des chronologies et des trajectoires. Elle ne confond ni ressemblance et filiation, ni convergence et transmission, ni hypothèse et résultat établi.</p>
     <p>Il s’agit d’instruire une proposition de recherche ambitieuse, par la constitution de corpus et la confrontation des données.</p>
     <p>Depuis les profondeurs civilisationnelles de l’espace Kongo — Construire. Éprouver. Transmettre.</p>
-    <div className="campaign-actions"></div>
-    </section><section className="campaign-sequence" id="sequence-10">
+    <div className="campaign-actions"><Link className="btn" href="/kongo-kemet">Explorer le programme Kongo–Kemet</Link></div>
+    <nav aria-label="Développements intérieurs correspondants" className="v73-deep-links"><Link href="/kongo-kemet">Consulter le programme historique et comparatif</Link></nav></section><section className="campaign-sequence" id="sequence-10">
     <div className="sequence-kicker"><span className="sequence-number">11</span> La transmission</div>
     <h2>TRANSMETTRE LA CAPACITÉ DE RECONSTRUIRE</h2>
     <p>La transmission ne consiste pas uniquement à transmettre des livres, des résultats ou des formules. Elle consiste à transmettre la capacité de remonter aux principes, de reconstruire les médiations, de mettre les hypothèses à l’épreuve et de produire une intelligibilité nouvelle.</p>
