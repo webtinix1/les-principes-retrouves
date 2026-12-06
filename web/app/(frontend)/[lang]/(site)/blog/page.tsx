@@ -1,3 +1,4 @@
+import Link from "@/components/lien";
 import { getTextes } from "@/lib/contenu";
 import { getArticles } from "@/lib/blog";
 import { pageMetadata } from "@/lib/seo";
@@ -30,6 +31,8 @@ export default async function BlogPage({ params }: Props) {
       </div>
       <div className="content">
         <div className="wrap">
+          <div className="band">{t["index.regle"]}</div>
+          <h2 className="titre-h3">{t["index.articles_titre"]}</h2>
           {articles.length === 0 ? (
             <p className="blog-vide">{t["index.vide"]}</p>
           ) : (
@@ -39,6 +42,9 @@ export default async function BlogPage({ params }: Props) {
               ))}
             </div>
           )}
+          <p>
+            {t["index.carnet_avant"]} <Link href="/carnet">{t["index.carnet_lien"]}</Link>.
+          </p>
         </div>
       </div>
     </section>

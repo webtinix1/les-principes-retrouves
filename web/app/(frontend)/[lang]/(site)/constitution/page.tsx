@@ -44,19 +44,8 @@ export default async function Constitution({ params }: Props) {
           <p className="note">{t["introduction.note"]}</p>
           <h3>{t["degradation.titre"]}</h3>
           <BlocV16 cle="constitution.degradation.corps">
-            <p>
-              La recherche diagnostique une dynamique de dégradation organique ou sociale lorsque la différenciation cesse
-              de reconstruire l’unité : spécialisation, segmentation, fragmentation, désarticulation, perte de
-              l’intelligibilité commune, désorientation et décomposition. Les conséquences ultimes de cette cascade
-              entropique peuvent être le chaos — Isfet. Elle ne concerne pas seulement la connaissance : elle peut
-              affecter l’organisation de la Cité et toute organisation structurelle.
-            </p>
-            <p>
-              Le diagnostic a une portée prévisionnelle : il identifie une dynamique et ses conséquences possibles afin de
-              rendre perceptibles les conditions d’une correction. Il ne présente pas le chaos comme une fatalité déjà
-              accomplie. La reconnaissance de l’écart ouvre la possibilité d’une restauration avant que la
-              désorganisation et le chaos ne se consolident.
-            </p>
+            <p>La recherche reconnaît une dynamique de décomposition organique susceptible de se développer lorsque la spécialisation conduit à la segmentation, puis à la fragmentation, à la désarticulation, à la perte de l’intelligibilité commune, à la désorientation et à la décomposition. Cette cascade entropique ne concerne pas seulement la connaissance : elle peut également affecter l’organisation de la Cité et, plus généralement, toute organisation structurelle.</p>
+            <p>Cette dynamique n’est pas posée comme une fatalité. La reconnaissance de l’écart ouvre la possibilité d’une correction avant que la cascade n’atteigne son terme.</p>
           </BlocV16>
         </div>
       </div>

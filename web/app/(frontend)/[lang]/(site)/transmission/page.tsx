@@ -46,6 +46,7 @@ export default async function TransmissionPage({ params }: Props) {
 
           <h2 className="titre-h3">{t["v16_bibliotheques.titre"]}</h2>
           <GrilleCartes cartes={bibliotheques} />
+          <div className="band">{t["v16_etat.texte"]}</div>
 
           <h2 className="titre-h3">{t["v16_rencontre.titre"]}</h2>
           <p>{t["v16_rencontre.p1"]}</p>

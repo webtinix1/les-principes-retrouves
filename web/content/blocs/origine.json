@@ -347,7 +347,7 @@
   "texte": "Découvrir l’architecture de la Science Métamoderne"
  },
  "accueil.diptyque_fondateur.titre": {
-  "texte": "Le diptyque fondateur : de Maât à la reconstruction du droit"
+  "texte": "Deux tomes, une articulation : fonder et éprouver"
  },
  "accueil.transmission.titre": {
   "texte": "Transmettre à l’Afrique et au monde la capacité de reconstruire"
@@ -578,7 +578,7 @@
         "format": 0,
         "mode": "normal",
         "style": "",
-        "text": "Les Principes Retrouvés constituent une rupture épistémologique contre l’occidentalisation exclusive du savoir. Ni l’Occident ni la science contemporaine ne constituent l’origine absolue de l’intelligibilité. La question n’est pas de récuser les sciences modernes, mais de contester le monopole qui érigerait une trajectoire historique particulière en mesure exclusive de l’universel.",
+        "text": "La crise contemporaine de la connaissance ne tient pas seulement à l’insuffisance de nos savoirs, mais à une cécité structurelle provoquée par l’européanisation exclusive de la pensée scientifique. En confondant la formalisation technique de ses résultats avec l’origine même de l’intelligibilité, une généalogie historique particulière a pu être érigée en mesure unique de l’universel.",
         "type": "text",
         "version": 1
        }
@@ -599,7 +599,7 @@
     "version": 1
    }
   },
-  "html": "<p>Les Principes Retrouvés constituent une rupture épistémologique contre l’occidentalisation exclusive du savoir. Ni l’Occident ni la science contemporaine ne constituent l’origine absolue de l’intelligibilité. La question n’est pas de récuser les sciences modernes, mais de contester le monopole qui érigerait une trajectoire historique particulière en mesure exclusive de l’universel.</p>"
+  "html": "<p>La crise contemporaine de la connaissance ne tient pas seulement à l’insuffisance de nos savoirs, mais à une cécité structurelle provoquée par l’européanisation exclusive de la pensée scientifique. En confondant la formalisation technique de ses résultats avec l’origine même de l’intelligibilité, une généalogie historique particulière a pu être érigée en mesure unique de l’universel.</p>"
  },
  "manifeste.declin.titre": {
   "texte": "Le diagnostic : la différenciation qui mène au déclin"
@@ -659,7 +659,7 @@
   "html": "<p>Lorsque la spécialisation ne s’accompagne plus d’une reconstruction des relations, la fragmentation peut devenir désarticulation, puis perte de l’intelligibilité commune. Les Principes Retrouvés diagnostiquent cette dynamique de dégradation organique ou sociale : spécialisation → segmentation → fragmentation → désarticulation → désorientation → décomposition, dont les conséquences ultimes peuvent être le chaos — Isfet.</p><p>Ce diagnostic porte sur une dynamique et ses conséquences possibles ; il ne présente pas le chaos comme une fatalité déjà accomplie. Il appelle à reconnaître les écarts et à rechercher les conditions de correction avant leur consolidation.</p>"
  },
  "manifeste.formalisation.titre": {
-  "texte": "La formalisation n’est pas l’origine de l’intelligibilité"
+  "texte": "La genèse de la connaissance : fond, symbole et forme"
  },
  "manifeste.formalisation.intro": {
   "lexical": {
@@ -672,7 +672,7 @@
         "format": 0,
         "mode": "normal",
         "style": "",
-        "text": "La formalisation est le terme d’une genèse articulée, non son origine absolue. Sa possibilité présuppose des opérations antérieures :",
+        "text": "La connaissance ne naît ni du fait brut ni de la formalisation seule. La genèse doit être restituée dans son mouvement propre :",
         "type": "text",
         "version": 1
        }
@@ -693,7 +693,7 @@
     "version": 1
    }
   },
-  "html": "<p>La formalisation est le terme d’une genèse articulée, non son origine absolue. Sa possibilité présuppose des opérations antérieures :</p>"
+  "html": "<p>La connaissance ne naît ni du fait brut ni de la formalisation seule. La genèse doit être restituée dans son mouvement propre :</p>"
  },
  "manifeste.formalisation.formule": {
   "texte": "Phénomène → Saisie de la relation → Interprétation → Détermination → Symbolisation → Formalisation"
@@ -709,7 +709,7 @@
         "format": 0,
         "mode": "normal",
         "style": "",
-        "text": "L’enfant voit avant de nommer, saisit avant de décrire, distingue avant de définir, reconnaît avant de formaliser. Voir → saisir → distinguer → reconnaître → nommer. Une équation exprime une relation ; elle ne crée pas l’ordre dont elle procède.",
+        "text": "La symbolisation n’est pas un ornement tardif : elle constitue un moment propre de la genèse de l’intelligibilité. Elle rend exprimables et comparables les relations reconnues. La formalisation intervient dans cette genèse ; elle ne saurait être confondue avec son origine absolue.",
         "type": "text",
         "version": 1
        }
@@ -730,7 +730,7 @@
     "version": 1
    }
   },
-  "html": "<p>L’enfant voit avant de nommer, saisit avant de décrire, distingue avant de définir, reconnaît avant de formaliser. Voir → saisir → distinguer → reconnaître → nommer. Une équation exprime une relation ; elle ne crée pas l’ordre dont elle procède.</p>"
+  "html": "<p>La symbolisation n’est pas un ornement tardif : elle constitue un moment propre de la genèse de l’intelligibilité. Elle rend exprimables et comparables les relations reconnues. La formalisation intervient dans cette genèse ; elle ne saurait être confondue avec son origine absolue.</p>"
  },
  "manifeste.ellipse.titre": {
   "texte": "L’ellipse méthodologique : le point aveugle"
@@ -847,7 +847,7 @@
   "html": "<p>Depuis Brazzaville, Les Principes Retrouvés entendent rechercher et formaliser les conditions communes d’intelligibilité, sans substituer un monopole à un autre ni réduire les sciences à un langage unique. L’universel n’a pas de centre géographique. Il doit se démontrer par la nécessité logique de sa structure.</p><p>La Science Métamoderne se veut une arme épistémologique contre l’occidentalisation du savoir : non contre une civilisation ni contre les sciences produites en Occident, mais contre le monopole qui érigerait une trajectoire particulière en mesure exclusive de l’universel.</p>"
  },
  "manifeste.maat.titre": {
-  "texte": "Maât : la matrice principielle de la reconstruction"
+  "texte": "Kemet, Maât et Σ"
  },
  "manifeste.maat.corps": {
   "lexical": {
@@ -860,7 +860,7 @@
         "format": 0,
         "mode": "normal",
         "style": "",
-        "text": "Kemet constitue le point de départ intellectuel majeur de cette recherche. Maât désigne le principe d’ordre juste, de vérité, de rectitude et de cohérence structurelle. Σ en constitue la formalisation structurelle contemporaine. Cette articulation n’est ni une simple référence culturelle ni une identité rétrospective entre les institutions anciennes et les catégories modernes : elle fonde une reconstruction théorique dont les sources et les médiations doivent être établies.",
+        "text": "Kemet constitue le point de départ intellectuel majeur de cette reconstruction. Maât est retenue comme principe d’intelligibilité au niveau principiel ; Σ en constitue la formalisation structurelle contemporaine. Leur articulation n’est ni une juxtaposition culturelle ni une identité entre une notion ancienne et une formule contemporaine : elle constitue le cœur de la reconstruction théorique.",
         "type": "text",
         "version": 1
        }
@@ -881,10 +881,10 @@
     "version": 1
    }
   },
-  "html": "<p>Kemet constitue le point de départ intellectuel majeur de cette recherche. Maât désigne le principe d’ordre juste, de vérité, de rectitude et de cohérence structurelle. Σ en constitue la formalisation structurelle contemporaine. Cette articulation n’est ni une simple référence culturelle ni une identité rétrospective entre les institutions anciennes et les catégories modernes : elle fonde une reconstruction théorique dont les sources et les médiations doivent être établies.</p>"
+  "html": "<p>Kemet constitue le point de départ intellectuel majeur de cette reconstruction. Maât est retenue comme principe d’intelligibilité au niveau principiel ; Σ en constitue la formalisation structurelle contemporaine. Leur articulation n’est ni une juxtaposition culturelle ni une identité entre une notion ancienne et une formule contemporaine : elle constitue le cœur de la reconstruction théorique.</p>"
  },
  "manifeste.metamoderne.titre": {
-  "texte": "La Science Métamoderne : réintégrer sans fusionner"
+  "texte": "Vers une Science Métamoderne"
  },
  "manifeste.metamoderne.intro": {
   "lexical": {
@@ -897,27 +897,7 @@
         "format": 0,
         "mode": "normal",
         "style": "",
-        "text": "La Science Métamoderne ne désigne pas une discipline supplémentaire. Elle travaille sur le réel à un niveau supérieur d’intelligibilité et prend en charge la pluralité des sciences, leurs objets, leurs méthodes, leurs résultats et leurs relations. Elle coordonne les connaissances différenciées et les réintègre dans une unité structurelle, sans fusionner les disciplines.",
-        "type": "text",
-        "version": 1
-       }
-      ],
-      "direction": null,
-      "format": "",
-      "indent": 0,
-      "type": "paragraph",
-      "version": 1,
-      "textFormat": 0,
-      "textStyle": ""
-     },
-     {
-      "children": [
-       {
-        "detail": 0,
-        "format": 0,
-        "mode": "normal",
-        "style": "",
-        "text": "Elle mobilise le Référentiel d’Intelligibilité (R), l’écart structurel Δ(R,K), le principe de Non-Perte et le mouvement reconstructif :",
+        "text": "L’Organon qui en découle vise à réintégrer les connaissances dans le Substratum Commun de leur intelligibilité. La Science Métamoderne ne fusionne pas les disciplines et ne se substitue pas à elles ; elle recherche les relations qui permettent de coordonner leurs résultats sans abolir leurs objets, leurs méthodes ni leurs exigences propres.",
         "type": "text",
         "version": 1
        }
@@ -938,7 +918,7 @@
     "version": 1
    }
   },
-  "html": "<p>La Science Métamoderne ne désigne pas une discipline supplémentaire. Elle travaille sur le réel à un niveau supérieur d’intelligibilité et prend en charge la pluralité des sciences, leurs objets, leurs méthodes, leurs résultats et leurs relations. Elle coordonne les connaissances différenciées et les réintègre dans une unité structurelle, sans fusionner les disciplines.</p><p>Elle mobilise le Référentiel d’Intelligibilité (R), l’écart structurel Δ(R,K), le principe de Non-Perte et le mouvement reconstructif :</p>"
+  "html": "<p>L’Organon qui en découle vise à réintégrer les connaissances dans le Substratum Commun de leur intelligibilité. La Science Métamoderne ne fusionne pas les disciplines et ne se substitue pas à elles ; elle recherche les relations qui permettent de coordonner leurs résultats sans abolir leurs objets, leurs méthodes ni leurs exigences propres.</p>"
  },
  "manifeste.metamoderne.formule": {
   "texte": "K → M → K′ → Σ"
@@ -1048,7 +1028,7 @@
         "format": 0,
         "mode": "normal",
         "style": "",
-        "text": "Les Principes Retrouvés ne demandent pas une adhésion préalable. Ils proposent une reconstruction de l’intelligibilité qui doit être discutée, confrontée aux sources et éprouvée. La force de la rupture ne dispense pas de démontrer les propositions qui la composent.",
+        "text": "Les Principes Retrouvés ne demandent pas une adhésion préalable. Ils proposent une reconstruction à examiner, discuter et éprouver.",
         "type": "text",
         "version": 1
        }
@@ -1069,7 +1049,7 @@
     "version": 1
    }
   },
-  "html": "<p>Les Principes Retrouvés ne demandent pas une adhésion préalable. Ils proposent une reconstruction de l’intelligibilité qui doit être discutée, confrontée aux sources et éprouvée. La force de la rupture ne dispense pas de démontrer les propositions qui la composent.</p>"
+  "html": "<p>Les Principes Retrouvés ne demandent pas une adhésion préalable. Ils proposent une reconstruction à examiner, discuter et éprouver.</p>"
  },
  "manifeste.universel.titre": {
   "texte": "Déplacer le lieu de formulation de l’universel"
@@ -1164,7 +1144,7 @@
   "texte": "Maât : principe d’intelligibilité, fondement de la reconstruction et horizon de cohérence."
  },
  "declaration.auteur": {
-  "texte": "Gaudéric MAMBOU, Juriste, Chercheur indépendant en épistémologie juridique"
+  "texte": "Gaudéric MAMBOU — Juriste, Chercheur indépendant en épistémologie juridique"
  },
  "declaration.embleme_alt": {
   "texte": "Emblème graphique de Maât : plume centrale dorée et ailes déployées sur fond bleu nuit."
@@ -1311,7 +1291,7 @@
         "format": 0,
         "mode": "normal",
         "style": "",
-        "text": "La pyramide de Maât–Σ exprime l’Architecture Préalable d’Intelligibilité. Elle ne doit être confondue ni avec le Cycle de Reconstitution Génétique de l’Intelligibilité, ni avec la Méthode M, qui intervient dans le mouvement reconstructif.",
+        "text": "La pyramide de Maât–Σ exprime l’Architecture Préalable d’Intelligibilité. Elle ne doit être confondue ni avec la Chaîne Reconstructive de la Genèse de l’Intelligibilité, ni avec la Méthode M, qui intervient dans le mouvement reconstructif.",
         "type": "text",
         "version": 1
        }
@@ -1332,7 +1312,7 @@
     "version": 1
    }
   },
-  "html": "<p>La pyramide de Maât–Σ exprime l’Architecture Préalable d’Intelligibilité. Elle ne doit être confondue ni avec le Cycle de Reconstitution Génétique de l’Intelligibilité, ni avec la Méthode M, qui intervient dans le mouvement reconstructif.</p>"
+  "html": "<p>La pyramide de Maât–Σ exprime l’Architecture Préalable d’Intelligibilité. Elle ne doit être confondue ni avec la Chaîne Reconstructive de la Genèse de l’Intelligibilité, ni avec la Méthode M, qui intervient dans le mouvement reconstructif.</p>"
  },
  "declaration.restauration.titre": {
   "texte": "3. Maât, ordre et restauration"
@@ -1845,7 +1825,7 @@
         "format": 0,
         "mode": "normal",
         "style": "",
-        "text": "La recherche diagnostique une dynamique de dégradation organique ou sociale lorsque la différenciation cesse de reconstruire l’unité : spécialisation, segmentation, fragmentation, désarticulation, perte de l’intelligibilité commune, désorientation et décomposition. Les conséquences ultimes de cette cascade entropique peuvent être le chaos — Isfet. Elle ne concerne pas seulement la connaissance : elle peut affecter l’organisation de la Cité et toute organisation structurelle.",
+        "text": "La recherche reconnaît une dynamique de décomposition organique susceptible de se développer lorsque la spécialisation conduit à la segmentation, puis à la fragmentation, à la désarticulation, à la perte de l’intelligibilité commune, à la désorientation et à la décomposition. Cette cascade entropique ne concerne pas seulement la connaissance : elle peut également affecter l’organisation de la Cité et, plus généralement, toute organisation structurelle.",
         "type": "text",
         "version": 1
        }
@@ -1865,7 +1845,7 @@
         "format": 0,
         "mode": "normal",
         "style": "",
-        "text": "Le diagnostic a une portée prévisionnelle : il identifie une dynamique et ses conséquences possibles afin de rendre perceptibles les conditions d’une correction. Il ne présente pas le chaos comme une fatalité déjà accomplie. La reconnaissance de l’écart ouvre la possibilité d’une restauration avant que la désorganisation et le chaos ne se consolident.",
+        "text": "Cette dynamique n’est pas posée comme une fatalité. La reconnaissance de l’écart ouvre la possibilité d’une correction avant que la cascade n’atteigne son terme.",
         "type": "text",
         "version": 1
        }
@@ -1886,7 +1866,7 @@
     "version": 1
    }
   },
-  "html": "<p>La recherche diagnostique une dynamique de dégradation organique ou sociale lorsque la différenciation cesse de reconstruire l’unité : spécialisation, segmentation, fragmentation, désarticulation, perte de l’intelligibilité commune, désorientation et décomposition. Les conséquences ultimes de cette cascade entropique peuvent être le chaos — Isfet. Elle ne concerne pas seulement la connaissance : elle peut affecter l’organisation de la Cité et toute organisation structurelle.</p><p>Le diagnostic a une portée prévisionnelle : il identifie une dynamique et ses conséquences possibles afin de rendre perceptibles les conditions d’une correction. Il ne présente pas le chaos comme une fatalité déjà accomplie. La reconnaissance de l’écart ouvre la possibilité d’une restauration avant que la désorganisation et le chaos ne se consolident.</p>"
+  "html": "<p>La recherche reconnaît une dynamique de décomposition organique susceptible de se développer lorsque la spécialisation conduit à la segmentation, puis à la fragmentation, à la désarticulation, à la perte de l’intelligibilité commune, à la désorientation et à la décomposition. Cette cascade entropique ne concerne pas seulement la connaissance : elle peut également affecter l’organisation de la Cité et, plus généralement, toute organisation structurelle.</p><p>Cette dynamique n’est pas posée comme une fatalité. La reconnaissance de l’écart ouvre la possibilité d’une correction avant que la cascade n’atteigne son terme.</p>"
  },
  "constitution.regles.titre": {
   "texte": "Règles de conduite de la recherche"
@@ -1975,13 +1955,13 @@
   "texte": "Institution et programme de recherche"
  },
  "institution.entete.titre": {
-  "texte": "Institut de Brazzaville — École de pensée"
+  "texte": "Institut de Brazzaville — École de pensée de Brazzaville"
  },
  "institution.entete.intro": {
   "texte": "Une infrastructure intellectuelle au service d’un programme de recherche consacré à l’intelligibilité."
  },
  "institution.entete.auteur": {
-  "texte": "Gaudéric MAMBOU, Juriste, Chercheur indépendant en épistémologie juridique"
+  "texte": "Gaudéric MAMBOU — Juriste, Chercheur indépendant en épistémologie juridique"
  },
  "institution.entete.embleme_alt": {
   "texte": "Emblème graphique de Maât : plume centrale dorée et ailes déployées sur fond bleu nuit."
@@ -2270,7 +2250,7 @@
         "format": 0,
         "mode": "normal",
         "style": "",
-        "text": "L’Organon désigne l’instrument intellectuel et méthodologique de cette reconstruction. L’École en organise la transmission, la discussion et la mise à l’épreuve. La Cité du Savoir en constitue le milieu documentaire et institutionnel ; la Nouvelle Thèbes en exprime l’horizon architectural.",
+        "text": "L’Organon désigne l’instrument intellectuel et méthodologique de cette reconstruction. L’École en organise la transmission, la discussion et la mise à l’épreuve. La Cité du Savoir — Nouvelle Thèbes en constitue la réalité documentaire, institutionnelle et architecturale.",
         "type": "text",
         "version": 1
        }
@@ -2311,7 +2291,7 @@
     "version": 1
    }
   },
-  "html": "<p>L’École de pensée de Brazzaville constitue un espace de recherche, de structuration et de transmission consacré à l’intelligibilité. Sa vocation première est de transmettre l’architecture qui permet de reconnaître, de relier et de reconstruire les savoirs ; elle ne se réduit pas à l’enseignement d’un corpus supplémentaire au sens classique.</p><p>L’Organon désigne l’instrument intellectuel et méthodologique de cette reconstruction. L’École en organise la transmission, la discussion et la mise à l’épreuve. La Cité du Savoir en constitue le milieu documentaire et institutionnel ; la Nouvelle Thèbes en exprime l’horizon architectural.</p><p>L’Institut, lorsqu’il est présenté comme infrastructure, organise les recherches, publications, archives, rencontres et transmissions. Il conserve et diffuse le corpus ; il ne crée pas la vérité des propositions et ne revendique aucun monopole de contrôle ou de certification.</p>"
+  "html": "<p>L’École de pensée de Brazzaville constitue un espace de recherche, de structuration et de transmission consacré à l’intelligibilité. Sa vocation première est de transmettre l’architecture qui permet de reconnaître, de relier et de reconstruire les savoirs ; elle ne se réduit pas à l’enseignement d’un corpus supplémentaire au sens classique.</p><p>L’Organon désigne l’instrument intellectuel et méthodologique de cette reconstruction. L’École en organise la transmission, la discussion et la mise à l’épreuve. La Cité du Savoir — Nouvelle Thèbes en constitue la réalité documentaire, institutionnelle et architecturale.</p><p>L’Institut, lorsqu’il est présenté comme infrastructure, organise les recherches, publications, archives, rencontres et transmissions. Il conserve et diffuse le corpus ; il ne crée pas la vérité des propositions et ne revendique aucun monopole de contrôle ou de certification.</p>"
  },
  "institution.corpus.titre": {
   "texte": "Corpus établi, programme et prospective"
@@ -2521,7 +2501,7 @@
   "html": "<p>Σ désigne l’unité structurelle principielle ; π₁, la différenciation ; π₂, la corrélation ; V, le Voile comme condition de manifestation ; F, le Filtrage comme sélection ; S, les manifestations ; K, le savoir constitué. Le Voile et le Filtrage ne sont pas interchangeables : le Voile conditionne la manifestation ; le Filtrage sélectionne et organise les éléments manifestés.</p>"
  },
  "note_epistemologique.crgi.titre": {
-  "texte": "3. Le CRGI : la genèse des opérations de connaissance"
+  "texte": "3. La Chaîne reconstructive : la genèse des opérations de connaissance"
  },
  "note_epistemologique.crgi.intro": {
   "lexical": {
@@ -2534,7 +2514,7 @@
         "format": 0,
         "mode": "normal",
         "style": "",
-        "text": "La pyramide expose l’Architecture Préalable. Le Cycle de Reconstitution Génétique de l’Intelligibilité (CRGI) remplit une autre fonction : il restitue les opérations par lesquelles une connaissance se constitue.",
+        "text": "La pyramide expose l’Architecture Préalable. La Chaîne Reconstructive de la Genèse de l’Intelligibilité remplit une autre fonction : il restitue les opérations par lesquelles une connaissance se constitue.",
         "type": "text",
         "version": 1
        }
@@ -2555,7 +2535,7 @@
     "version": 1
    }
   },
-  "html": "<p>La pyramide expose l’Architecture Préalable. Le Cycle de Reconstitution Génétique de l’Intelligibilité (CRGI) remplit une autre fonction : il restitue les opérations par lesquelles une connaissance se constitue.</p>"
+  "html": "<p>La pyramide expose l’Architecture Préalable. La Chaîne Reconstructive de la Genèse de l’Intelligibilité remplit une autre fonction : il restitue les opérations par lesquelles une connaissance se constitue.</p>"
  },
  "note_epistemologique.crgi.formule": {
   "texte": "Phénomène → Saisie de la relation → Interprétation → Détermination → Symbolisation → Formalisation"
@@ -3516,10 +3496,10 @@
   "texte": "Concepts et vocabulaire de recherche"
  },
  "concepts.v16_tete.intro": {
-  "texte": "Les notions qui structurent la reconstruction de l’intelligibilité et son application dans le champ juridique."
+  "texte": "Une carte de pensée, non un simple glossaire : dix ensembles articulés pour retrouver les principes, les opérations et les conditions de l’intelligibilité."
  },
  "concepts.v16_ouverture.chapeau": {
-  "texte": "Le vocabulaire des Principes Retrouvés constitue une infrastructure de recherche. Les concepts ne sont pas des slogans interchangeables : chacun occupe une place déterminée, répond à une fonction et doit être lu dans son rapport aux autres notions."
+  "texte": "Les notions qui structurent Les Principes Retrouvés sont présentées selon leur fonction et leur statut : concepts constitués, concepts en formalisation et programmes de recherche."
  },
  "concepts.v16_plans.titre": {
   "texte": "Trois plans à ne jamais confondre"
@@ -3870,10 +3850,10 @@
   "texte": "Une trajectoire institutionnelle, documentaire et architecturale pour la conservation et la transmission des savoirs."
  },
  "transmission.v16_ouverture.chapeau": {
-  "texte": "La transmission des Principes Retrouvés s’appuie d’abord sur les deux ouvrages. Elle s’inscrit ensuite dans un horizon plus vaste : Organon → École de pensée de Brazzaville → Cité du Savoir → Nouvelle Thèbes."
+  "texte": "La transmission des Principes Retrouvés s’appuie d’abord sur les deux ouvrages. Elle s’inscrit ensuite dans un horizon plus vaste : Organon → École de pensée de Brazzaville → Cité du Savoir (Nouvelle Thèbes)."
  },
  "transmission.v16_ouverture.sequence": {
-  "texte": "Organon → École de pensée de Brazzaville → Cité du Savoir → Nouvelle Thèbes"
+  "texte": "Organon → École de pensée de Brazzaville → Cité du Savoir (Nouvelle Thèbes)"
  },
  "transmission.v16_supports.titre": {
   "texte": "Les supports de transmission"
@@ -3882,7 +3862,7 @@
   "texte": "La Nouvelle Thèbes — Cité du Savoir"
  },
  "transmission.v16_thebes.texte": {
-  "texte": "La Nouvelle Thèbes est pensée comme une Cité du Savoir organisée autour d’un plan directeur, du Sanctuaire des Principes, de ses espaces institutionnels et scientifiques, ainsi que d’un Atlas de dix planches. Son architecture articule les lieux de recherche, de réflexion, de transmission et de conservation."
+  "texte": "La Nouvelle Thèbes n’est pas une simple image décorative. Les registres architectoniques identifient un plan directeur, des vues maîtresses, l’architecture intérieure du Sanctuaire des Principes et un Atlas de dix planches. La restitution doit reprendre les artefacts existants et respecter les décisions architecturales gelées ; elle ne doit pas inventer de bâtiments ou de quartiers."
  },
  "transmission.v16_bibliotheques.titre": {
   "texte": "Deux bibliothèques distinctes"
@@ -3939,10 +3919,10 @@
   "texte": "De l’Organon à la Nouvelle Thèbes"
  },
  "transmission.v16_horizon.p1": {
-  "texte": "Organon → École de pensée de Brazzaville → Cité du Savoir → Nouvelle Thèbes. Cette relation décrit un prolongement intellectuel, institutionnel, documentaire et architectural ; elle ne doit pas être réduite à une simple succession décorative."
+  "texte": "Organon → École de pensée de Brazzaville → Cité du Savoir (Nouvelle Thèbes). Cette relation décrit un prolongement intellectuel, institutionnel, documentaire et architectural ; elle ne doit pas être réduite à une simple succession décorative."
  },
  "transmission.v16_horizon.p2": {
-  "texte": "L’Atlas de la Nouvelle Thèbes rassemble dix planches consacrées aux grandes composantes de la cité, du plan directeur aux espaces institutionnels, scientifiques et de transmission, jusqu’à la Bibliothèque générale des œuvres et archives."
+  "texte": "L’Atlas de dix planches est identifié dans les registres. Ses visuels et raccordements publics doivent être vérifiés à partir des fichiers maîtres et des décisions architecturales gelées. L’existence architecturale et l’activation technique sont deux états distincts."
  },
  "transmission.v16_horizon.p3": {
   "texte": "La Bibliothèque générale des œuvres et archives et la Bibliothèque des Civilisations sont deux composantes distinctes. Le Laboratoire n’est pas une bibliothèque. Aucun fonds, catalogue, bâtiment ou raccordement non vérifié ne doit être inventé."
@@ -6265,5 +6245,587 @@
  },
  "site_lecture.acquerir.paiement": {
   "texte": "Paiement sécurisé via Chariow"
+ },
+ "manifeste.genealogie.corps": {
+  "lexical": {
+   "root": {
+    "children": [
+     {
+      "children": [
+       {
+        "detail": 0,
+        "format": 0,
+        "mode": "normal",
+        "style": "",
+        "text": "Une tradition scientifique peut avoir développé des instruments puissants de formalisation, de calcul, de vérification et de transmission. Cette puissance ne lui confère pas pour autant le monopole des conditions qui rendent la connaissance possible. L’histoire de la formalisation d’un savoir ne saurait épuiser l’histoire de sa genèse intellectuelle.",
+        "type": "text",
+        "version": 1
+       }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "type": "paragraph",
+      "version": 1,
+      "textFormat": 0,
+      "textStyle": ""
+     },
+     {
+      "children": [
+       {
+        "detail": 0,
+        "format": 0,
+        "mode": "normal",
+        "style": "",
+        "text": "L’européanisation et l’occidentalisation de la connaissance sont ici interrogées comme des processus historiques et institutionnels par lesquels une généalogie particulière a pu devenir la référence dominante de définition, de classement et de légitimation des savoirs. Le problème n’est pas l’existence d’une contribution européenne à la science ; il réside dans sa transformation en mesure exclusive de l’universel et dans la relégation d’autres matrices intellectuelles au rang de traditions secondaires, pré-scientifiques ou simplement culturelles.",
+        "type": "text",
+        "version": 1
+       }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "type": "paragraph",
+      "version": 1,
+      "textFormat": 0,
+      "textStyle": ""
+     }
+    ],
+    "direction": null,
+    "format": "",
+    "indent": 0,
+    "type": "root",
+    "version": 1
+   }
+  },
+  "html": "<p>Une tradition scientifique peut avoir développé des instruments puissants de formalisation, de calcul, de vérification et de transmission. Cette puissance ne lui confère pas pour autant le monopole des conditions qui rendent la connaissance possible. L’histoire de la formalisation d’un savoir ne saurait épuiser l’histoire de sa genèse intellectuelle.</p><p>L’européanisation et l’occidentalisation de la connaissance sont ici interrogées comme des processus historiques et institutionnels par lesquels une généalogie particulière a pu devenir la référence dominante de définition, de classement et de légitimation des savoirs. Le problème n’est pas l’existence d’une contribution européenne à la science ; il réside dans sa transformation en mesure exclusive de l’universel et dans la relégation d’autres matrices intellectuelles au rang de traditions secondaires, pré-scientifiques ou simplement culturelles.</p>"
+ },
+ "manifeste.decoloniser.corps": {
+  "lexical": {
+   "root": {
+    "children": [
+     {
+      "children": [
+       {
+        "detail": 0,
+        "format": 0,
+        "mode": "normal",
+        "style": "",
+        "text": "La décolonisation épistémologique ne consiste ni à rejeter les sciences modernes ni à substituer une hégémonie à une autre. Elle consiste à réexaminer les conditions historiques de reconnaissance du savoir, à rouvrir la question de ses généalogies et à restituer aux matrices intellectuelles minorées leur capacité à contribuer à la reconstruction de l’universel. Elle ne dispense aucune proposition de démonstration, de confrontation aux sources ni de critique.",
+        "type": "text",
+        "version": 1
+       }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "type": "paragraph",
+      "version": 1,
+      "textFormat": 0,
+      "textStyle": ""
+     }
+    ],
+    "direction": null,
+    "format": "",
+    "indent": 0,
+    "type": "root",
+    "version": 1
+   }
+  },
+  "html": "<p>La décolonisation épistémologique ne consiste ni à rejeter les sciences modernes ni à substituer une hégémonie à une autre. Elle consiste à réexaminer les conditions historiques de reconnaissance du savoir, à rouvrir la question de ses généalogies et à restituer aux matrices intellectuelles minorées leur capacité à contribuer à la reconstruction de l’universel. Elle ne dispense aucune proposition de démonstration, de confrontation aux sources ni de critique.</p>"
+ },
+ "manifeste.locus.corps": {
+  "lexical": {
+   "root": {
+    "children": [
+     {
+      "children": [
+       {
+        "detail": 0,
+        "format": 0,
+        "mode": "normal",
+        "style": "",
+        "text": "Élaborée depuis Brazzaville, cette recherche assume son lieu d’énonciation. Brazzaville n’est pas une revendication d’autorité géographique : c’est le point depuis lequel l’auteur engage une désadhérence réflexive à l’égard des routines conceptuelles et des mécanismes de légitimation hérités. Le déplacement du locus énonciatif rend possible une interrogation des catégories dominantes sans renoncer à l’exigence d’universalité ni à l’épreuve rationnelle.",
+        "type": "text",
+        "version": 1
+       }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "type": "paragraph",
+      "version": 1,
+      "textFormat": 0,
+      "textStyle": ""
+     }
+    ],
+    "direction": null,
+    "format": "",
+    "indent": 0,
+    "type": "root",
+    "version": 1
+   }
+  },
+  "html": "<p>Élaborée depuis Brazzaville, cette recherche assume son lieu d’énonciation. Brazzaville n’est pas une revendication d’autorité géographique : c’est le point depuis lequel l’auteur engage une désadhérence réflexive à l’égard des routines conceptuelles et des mécanismes de légitimation hérités. Le déplacement du locus énonciatif rend possible une interrogation des catégories dominantes sans renoncer à l’exigence d’universalité ni à l’épreuve rationnelle.</p>"
+ },
+ "manifeste.relativisme.corps": {
+  "lexical": {
+   "root": {
+    "children": [
+     {
+      "children": [
+       {
+        "detail": 0,
+        "format": 0,
+        "mode": "normal",
+        "style": "",
+        "text": "Décoloniser l’universel ne signifie pas renoncer à l’universel. La recherche ne soutient pas que chaque culture posséderait une vérité incommensurable, ni que toutes les constructions intellectuelles se vaudraient. Elle refuse le relativisme qui transforme la pluralité des traditions en fragmentation des vérités. Elle recherche les conditions d’une intelligibilité commune, ouverte à la discussion et à la vérification, sans confondre universalité et monopole historique.",
+        "type": "text",
+        "version": 1
+       }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "type": "paragraph",
+      "version": 1,
+      "textFormat": 0,
+      "textStyle": ""
+     }
+    ],
+    "direction": null,
+    "format": "",
+    "indent": 0,
+    "type": "root",
+    "version": 1
+   }
+  },
+  "html": "<p>Décoloniser l’universel ne signifie pas renoncer à l’universel. La recherche ne soutient pas que chaque culture posséderait une vérité incommensurable, ni que toutes les constructions intellectuelles se vaudraient. Elle refuse le relativisme qui transforme la pluralité des traditions en fragmentation des vérités. Elle recherche les conditions d’une intelligibilité commune, ouverte à la discussion et à la vérification, sans confondre universalité et monopole historique.</p>"
+ },
+ "accueil.v74_editorial.surtitre": {
+  "texte": "LES PRINCIPES RETROUVÉS — REPÈRES ET PARCOURS"
+ },
+ "accueil.v74_editorial.titre": {
+  "texte": "Retrouver les principes. Reconstruire l’intelligibilité."
+ },
+ "accueil.v74_editorial.chapeau": {
+  "texte": "Les Principes Retrouvés constituent une entreprise de reconstruction théorique et de recherche. Leur centre doctrinal est la matrice Maât–Σ : Maât comme principe d’intelligibilité, Σ comme formalisation contemporaine de son architecture. Le projet interroge les principes, les relations et les médiations qui rendent les savoirs intelligibles, sans confondre leurs objets ni leurs méthodes."
+ },
+ "accueil.v74_editorial.introduction": {
+  "texte": "Depuis Brazzaville, le chantier articule un corpus fondateur, une méthode de reconstruction, des applications juridiques et des programmes de recherche. Les repères ci-dessous proposent un parcours progressif, du principe aux espaces de mise à l’épreuve et de transmission."
+ },
+ "accueil.v74_editorial.statuts": {
+  "texte": "Repères de lecture : Corpus établi · Construction théorique · Programme de recherche · Recherche en cours · Perspective prospective"
+ },
+ "accueil.v74_blog.surtitre": {
+  "texte": "BLOG · PUBLICATIONS"
+ },
+ "accueil.v74_blog.titre": {
+  "texte": "Articles et analyses publiés"
+ },
+ "accueil.v74_blog.texte": {
+  "texte": "Le Blog accueille les articles achevés, les analyses éditoriales et les contributions retenues pour publication. Les notes de travail et pistes en cours relèvent du Carnet de recherche."
+ },
+ "accueil.v74_blog.vide": {
+  "texte": "Les premières publications du Blog seront présentées ici après validation éditoriale."
+ },
+ "accueil.v74_blog.bouton_blog": {
+  "texte": "Consulter le Blog"
+ },
+ "accueil.v74_blog.bouton_carnet": {
+  "texte": "Voir le Carnet de recherche"
+ },
+ "accueil.v74_une.surtitre": {
+  "texte": "À LA UNE — LE CENTRE DOCTRINAL"
+ },
+ "accueil.v74_une.etiquette": {
+  "texte": "MAÂT · Σ · MÉTHODE M"
+ },
+ "accueil.v74_une.titre": {
+  "texte": "Une architecture de l’intelligibilité, du principe aux savoirs"
+ },
+ "accueil.v74_une.p1": {
+  "texte": "Maât est le principe d’intelligibilité ; Σ en formalise l’architecture contemporaine. La matrice Maât–Σ constitue le centre doctrinal du projet : elle permet de penser l’unité structurelle sans abolir la diversité des déterminations."
+ },
+ "accueil.v74_une.p2": {
+  "texte": "La différenciation (π₁) rend les déterminations discernables ; la corrélation (π₂) reconstruit les rapports qui les articulent. L’enjeu n’est pas de fusionner les domaines du savoir, mais de rendre leurs relations intelligibles tout en respectant leurs exigences propres."
+ },
+ "accueil.v74_une.bouton": {
+  "texte": "Entrer dans le Manifeste"
+ },
+ "accueil.v74_une.citation_etiquette": {
+  "texte": "PRINCIPE DIRECTEUR"
+ },
+ "accueil.v74_une.citation": {
+  "texte": "« Aucun principe n’est jamais perdu. »"
+ },
+ "accueil.v74_une.citation_note": {
+  "texte": "La Non-Perte comme orientation principielle et méthodologique."
+ },
+ "accueil.v74_articles.surtitre": {
+  "texte": "ARTICLES ET CHANTIERS DE RÉFLEXION"
+ },
+ "accueil.v74_articles.titre": {
+  "texte": "Entrer dans la pensée des Principes Retrouvés"
+ },
+ "accueil.v74_articles.chapeau": {
+  "texte": "Six articles introductifs présentent les principales articulations du programme. Ils orientent vers les espaces du site où chaque question est développée."
+ },
+ "accueil.v74_articles.a1_etiquette": {
+  "texte": "01 · FONDEMENT"
+ },
+ "accueil.v74_articles.a1_titre": {
+  "texte": "Maât : retrouver le principe d’intelligibilité"
+ },
+ "accueil.v74_articles.a1_texte": {
+  "texte": "Maât est mobilisée comme principe d’intelligibilité et de reconstruction. Le travail examine sa portée principielle et les conditions de sa formalisation contemporaine, sans la réduire à un emblème culturel."
+ },
+ "accueil.v74_articles.a1_lien": {
+  "texte": "Explorer le principe"
+ },
+ "accueil.v74_articles.a2_etiquette": {
+  "texte": "02 · FORMALISATION"
+ },
+ "accueil.v74_articles.a2_titre": {
+  "texte": "De Maât à Σ : penser l’unité sans abolir les différences"
+ },
+ "accueil.v74_articles.a2_texte": {
+  "texte": "La matrice Maât–Σ articule unité structurelle, différenciation (π₁) et corrélation (π₂). La différenciation rend les déterminations discernables ; la corrélation reconstruit les rapports qui les relient."
+ },
+ "accueil.v74_articles.a2_lien": {
+  "texte": "Explorer la matrice"
+ },
+ "accueil.v74_articles.a3_etiquette": {
+  "texte": "03 · GENÈSE"
+ },
+ "accueil.v74_articles.a3_titre": {
+  "texte": "La Chaîne Reconstructive de la Genèse de l’Intelligibilité"
+ },
+ "accueil.v74_articles.a3_texte": {
+  "texte": "Une connaissance peut conserver son résultat alors que sa genèse, ses médiations et ses opérations deviennent obscures. Ce chantier vise à restituer le chemin reconstructif qui rend la connaissance intelligible."
+ },
+ "accueil.v74_articles.a3_lien": {
+  "texte": "Suivre la chaîne reconstructive"
+ },
+ "accueil.v74_articles.a4_etiquette": {
+  "texte": "04 · MÉTHODE"
+ },
+ "accueil.v74_articles.a4_titre": {
+  "texte": "La Méthode M : le principe de Non-Perte"
+ },
+ "accueil.v74_articles.a4_texte": {
+  "texte": "« Aucun principe n’est jamais perdu. » La Méthode M oriente la recherche des principes et la reconstruction de leurs articulations. La Non-Perte n’est ni une récupération automatique de toute trace ni une promesse sans examen."
+ },
+ "accueil.v74_articles.a4_lien": {
+  "texte": "Explorer la Méthode M"
+ },
+ "accueil.v74_articles.a5_etiquette": {
+  "texte": "05 · MESURE ET CONNAISSANCE"
+ },
+ "accueil.v74_articles.a5_titre": {
+  "texte": "Science métamoderne : élargir l’examen du mesurable"
+ },
+ "accueil.v74_articles.a5_texte": {
+  "texte": "Ce chantier examine comment une grandeur peut être appréhendée au-delà de sa seule quantification et selon quelles conditions un référentiel explicite permet d’en apprécier la cohérence. Il distingue la mesure structurelle de la seule mesure instrumentale."
+ },
+ "accueil.v74_articles.a5_lien": {
+  "texte": "Lire l’axe métamoderne"
+ },
+ "accueil.v74_articles.a6_etiquette": {
+  "texte": "06 · DIAGNOSTIC"
+ },
+ "accueil.v74_articles.a6_titre": {
+  "texte": "Le déclin annoncé de l’Occident"
+ },
+ "accueil.v74_articles.a6_texte": {
+  "texte": "Un diagnostic des crises de fondements, de la différenciation non corrélée, de la fragmentation et de l’obscurcissement des médiations. Il interroge les conditions d’une reconstruction de l’intelligibilité."
+ },
+ "accueil.v74_articles.a6_lien": {
+  "texte": "Lire le diagnostic"
+ },
+ "accueil.v74_science.surtitre": {
+  "texte": "OUVERTURE SCIENTIFIQUE · TOME I"
+ },
+ "accueil.v74_science.titre": {
+  "texte": "La science ne commence ni par l’Occident, ni par la formalisation."
+ },
+ "accueil.v74_science.introduction": {
+  "texte": "Elle commence par l’interrogation des conditions du connaissable, du déterminable et du mesurable. La Science métamoderne ouvre ainsi un chantier sur les formes de mesure et les conditions de l’intelligibilité."
+ },
+ "accueil.v74_science.these": {
+  "texte": "Une grandeur n’est pas nécessairement une quantité."
+ },
+ "accueil.v74_science.precision": {
+  "texte": "Cette proposition interroge le monopole épistémique de la mesure instrumentale ; elle ne rejette ni l’expérimentation ni les sciences expérimentales."
+ },
+ "accueil.v74_science.question_repere": {
+  "texte": "LA QUESTION DIRECTRICE"
+ },
+ "accueil.v74_science.question_titre": {
+  "texte": "Qui fixe les frontières du mesurable ?"
+ },
+ "accueil.v74_science.question_texte": {
+  "texte": "Une grandeur non directement quantifiable est-elle nécessairement hors de portée de la mesure scientifique ? La proposition consiste à examiner les manifestations au regard d’un référentiel explicite, sans prétendre mesurer directement le principe lui-même."
+ },
+ "accueil.v74_science.chaine_repere": {
+  "texte": "REPÈRE DE LECTURE"
+ },
+ "accueil.v74_science.chaine_titre": {
+  "texte": "De la manifestation à la structure génératrice"
+ },
+ "accueil.v74_science.chaine": {
+  "texte": "Manifestation → Référentiel → Mesure de cohérence → Structure génératrice"
+ },
+ "accueil.v74_science.pied": {
+  "texte": "La Note épistémologique expose le développement complet : rupture métrologique, distinction entre grandeur et quantité, mesure structurelle, référentiel R, savoir disponible K, écart Δ(R,K) et processus reconstructif."
+ },
+ "accueil.v74_science.invitation": {
+  "texte": "Chercheurs, philosophes, épistémologues et scientifiques : vos analyses, objections et propositions sont les bienvenues."
+ },
+ "accueil.v74_science.bouton_note": {
+  "texte": "Consulter la Note épistémologique"
+ },
+ "accueil.v74_science.bouton_laboratoire": {
+  "texte": "Entrer au Laboratoire"
+ },
+ "accueil.v74_diptyque.surtitre": {
+  "texte": "LE CORPUS FONDATEUR"
+ },
+ "accueil.v74_diptyque.note": {
+  "texte": "Le Tome I constitue le fondement théorique ; le Tome II en éprouve la portée dans le champ juridique. Les deux ouvrages demeurent distincts par leur objet et leur fonction."
+ },
+ "accueil.v74_diptyque.fascicule_etiquette": {
+  "texte": "Publication autonome :"
+ },
+ "accueil.v74_diptyque.fascicule_texte": {
+  "texte": "Fascicule 01 — Kongo–Thèbes–Memphis–Alexandrie · consulter l’édition consolidée (PDF)"
+ },
+ "accueil.v74_portes.surtitre": {
+  "texte": "LES PORTES D’ENTRÉE"
+ },
+ "accueil.v74_portes.titre": {
+  "texte": "Un corpus, des espaces de recherche, une institution de transmission"
+ },
+ "accueil.v74_portes.p1_numero": {
+  "texte": "01"
+ },
+ "accueil.v74_portes.p1_titre": {
+  "texte": "Le Laboratoire"
+ },
+ "accueil.v74_portes.p1_texte": {
+  "texte": "Mettre les principes et les opérations de reconstruction à l’épreuve de problèmes déterminés, suivre les analyses et confronter les résultats."
+ },
+ "accueil.v74_portes.p1_lien": {
+  "texte": "Entrer au Laboratoire"
+ },
+ "accueil.v74_portes.p2_numero": {
+  "texte": "02"
+ },
+ "accueil.v74_portes.p2_titre": {
+  "texte": "Les Concepts"
+ },
+ "accueil.v74_portes.p2_texte": {
+  "texte": "Consulter les notions, distinctions et formalismes qui structurent la matrice Maât–Σ, la Méthode M et les programmes de recherche."
+ },
+ "accueil.v74_portes.p2_lien": {
+  "texte": "Consulter les Concepts"
+ },
+ "accueil.v74_portes.p3_numero": {
+  "texte": "03"
+ },
+ "accueil.v74_portes.p3_titre": {
+  "texte": "L’École de pensée de Brazzaville"
+ },
+ "accueil.v74_portes.p3_texte": {
+  "texte": "Découvrir le projet de structuration scientifique, de recherche autonome et de transmission porté depuis Brazzaville."
+ },
+ "accueil.v74_portes.p3_lien": {
+  "texte": "Découvrir l’École"
+ },
+ "accueil.v74_portes.p4_numero": {
+  "texte": "04"
+ },
+ "accueil.v74_portes.p4_titre": {
+  "texte": "La Nouvelle Thèbes — Cité du Savoir"
+ },
+ "accueil.v74_portes.p4_texte": {
+  "texte": "Explorer l’horizon institutionnel et architectural de transmission, dans son articulation avec l’Organon et l’École de pensée."
+ },
+ "accueil.v74_portes.p4_lien": {
+  "texte": "Explorer la Transmission"
+ },
+ "accueil.v74_portes.chaine_1": {
+  "texte": "ORGANON"
+ },
+ "accueil.v74_portes.chaine_2": {
+  "texte": "ÉCOLE DE PENSÉE DE BRAZZAVILLE"
+ },
+ "accueil.v74_portes.chaine_3": {
+  "texte": "CITÉ DU SAVOIR — NOUVELLE THÈBES"
+ },
+ "accueil.v74_kongo.surtitre": {
+  "texte": "LE LOCUS DE RECHERCHE"
+ },
+ "accueil.v74_kongo.titre": {
+  "texte": "Le XIVe siècle date un royaume. Il ne date pas la naissance de l’espace Kongo."
+ },
+ "accueil.v74_kongo.texte": {
+  "texte": "La formation politique du Royaume du Kongo, généralement située autour du XIVe siècle de notre ère, ne marque pas le commencement de l’histoire humaine et matérielle de cet espace. Le programme Kongo–Kemet explore une hypothèse de soubassement civilisationnel possible, sans présenter comme démontrée une filiation qui reste à instruire."
+ },
+ "accueil.v74_kongo.bouton": {
+  "texte": "Découvrir le programme Kongo–Kemet"
+ },
+ "accueil.v74_lieu.surtitre": {
+  "texte": "LE LIEU D’ÉNONCIATION"
+ },
+ "accueil.v74_lieu.titre": {
+  "texte": "Brazzaville : produire, depuis l’Afrique, une réflexion théorique autonome"
+ },
+ "accueil.v74_lieu.chapeau": {
+  "texte": "Brazzaville n’est ni un simple repère biographique ni un centre exclusif de l’universel. Le lieu manifeste la possibilité de formuler des questions fondamentales depuis un espace africain, de réexaminer les généalogies du savoir et de reconstruire de manière critique les conditions de l’universalité."
+ },
+ "accueil.v74_lieu.texte": {
+  "texte": "La portée de cette démarche tient au déplacement du lieu d’énonciation et à l’exigence de démonstration : l’universel ne se décrète pas, il se reconstruit et s’éprouve."
+ },
+ "accueil.v74_lieu.signature_nom": {
+  "texte": "Gaudéric MAMBOU"
+ },
+ "accueil.v74_lieu.signature_fonction": {
+  "texte": "Juriste, Chercheur indépendant en épistémologie juridique"
+ },
+ "accueil.v74_lieu.signature_lieu": {
+  "texte": "Brazzaville — République du Congo"
+ },
+ "manifeste.genealogie.titre": {
+  "texte": "La généalogie historique n’est pas l’origine de l’intelligibilité"
+ },
+ "manifeste.decoloniser.titre": {
+  "texte": "Décoloniser : remonter aux conditions de production du savoir"
+ },
+ "manifeste.locus.titre": {
+  "texte": "Brazzaville : un locus énonciatif"
+ },
+ "manifeste.relativisme.titre": {
+  "texte": "Le refus du relativisme"
+ },
+ "manifeste.formalisation.these": {
+  "texte": "Le fond précède la forme. Une équation exprime une relation ; elle ne crée pas, par sa seule écriture, le principe d’intelligibilité dont cette relation procède."
+ },
+ "manifeste.formalisation.complement": {
+  "texte": "Une équation peut déterminer avec rigueur une relation, organiser des variables et rendre explicite une structure. Elle demeure une forme de formalisation. Il faut donc distinguer le fond qui rend la relation intelligible, la symbolisation qui lui donne une expression structurée et la formalisation qui organise explicitement cette relation."
+ },
+ "manifeste.plans.titre": {
+  "texte": "Une genèse, une architecture, une reconstruction : trois plans distincts"
+ },
+ "manifeste.plans.ontologique_tag": {
+  "texte": "ARCHITECTURE ONTOLOGIQUE"
+ },
+ "manifeste.plans.ontologique_titre": {
+  "texte": "La pyramide Maât–Σ"
+ },
+ "manifeste.plans.ontologique_texte": {
+  "texte": "Elle exprime l’Architecture Préalable d’Intelligibilité et les rapports constitutifs de la manifestation et de la connaissance. Elle demeure le visuel canonique et ne doit pas être redessinée."
+ },
+ "manifeste.plans.genese_tag": {
+  "texte": "GENÈSE DES OPÉRATIONS"
+ },
+ "manifeste.plans.genese_titre": {
+  "texte": "La Chaîne reconstructive"
+ },
+ "manifeste.plans.genese_texte": {
+  "texte": "Il restitue les opérations par lesquelles une connaissance se constitue, de la saisie du phénomène à la formalisation. Il ne remplace pas la pyramide."
+ },
+ "manifeste.plans.reconstruction_tag": {
+  "texte": "RECONSTRUCTION"
+ },
+ "manifeste.plans.reconstruction_titre": {
+  "texte": "La Méthode M"
+ },
+ "manifeste.plans.reconstruction_texte": {
+  "texte": "Elle organise la remontée à partir du savoir constitué, selon le principe de Non-Perte, sans confondre reconstruction et genèse initiale."
+ },
+ "concepts.v74_rubriques.sommaire": {
+  "texte": "Parcourir les dix rubriques"
+ },
+ "ouvrage.extraits.titre": {
+  "texte": "Découvrir les ouvrages — extraits choisis"
+ },
+ "ouvrage.extraits.chapeau": {
+  "texte": "Les passages ci-dessous sont des extraits choisis dans les textes des ouvrages. Ils ont été délimités pour préserver une unité de lecture et donner à voir la démarche propre à chaque volume. Ils ne constituent ni les chapitres complets ni les textes intégraux."
+ },
+ "ouvrage.extraits.integralite": {
+  "texte": "Pour consulter l’intégralité des démonstrations, des chapitres et des conclusions, veuillez vous reporter aux éditions numériques complètes."
+ },
+ "ouvrage.extraits.bouton": {
+  "texte": "Consulter les modalités d’acquisition"
+ },
+ "blog.index.regle": {
+  "texte": "Règle éditoriale : le Blog accueille des textes sélectionnés, relus et validés pour publication. Les notes exploratoires, hypothèses de travail et matériaux non stabilisés demeurent dans le Carnet de recherche."
+ },
+ "blog.index.articles_titre": {
+  "texte": "Articles publiés"
+ },
+ "blog.index.carnet_avant": {
+  "texte": "Pour consulter les pistes, notes et chantiers de recherche en cours, accéder au"
+ },
+ "blog.index.carnet_lien": {
+  "texte": "Carnet de recherche"
+ },
+ "laboratoire.v16_chaine.titre": {
+  "texte": "La chaîne fonctionnelle de Maât et sa dynamique opposée : Isfet"
+ },
+ "laboratoire.v16_chaine.intro": {
+  "texte": "La matrice distingue deux dynamiques complémentaires : le processus de dégradation de l’ordre et la chaîne fonctionnelle de sa restauration. Isfet désigne ici le terme de la dynamique de désordre ; il constitue le vis-à-vis de Maât dans cette présentation."
+ },
+ "laboratoire.v16_chaine.degradation_tag": {
+  "texte": "DYNAMIQUE DE DÉGRADATION — ISFET"
+ },
+ "laboratoire.v16_chaine.degradation_titre": {
+  "texte": "De l’atteinte à la désorganisation"
+ },
+ "laboratoire.v16_chaine.degradation_sequence": {
+  "texte": "Injustice → Incorrection → Dysfonctionnement → Désordre → Isfet"
+ },
+ "laboratoire.v16_chaine.degradation_texte": {
+  "texte": "Cette séquence décrit l’enchaînement par lequel l’atteinte à l’ordre se prolonge en défaut de correction, puis en dysfonctionnement et en désordre."
+ },
+ "laboratoire.v16_chaine.fonction_tag": {
+  "texte": "CHAÎNE FONCTIONNELLE — MAÂT"
+ },
+ "laboratoire.v16_chaine.fonction_titre": {
+  "texte": "De la mise en œuvre à la restauration"
+ },
+ "laboratoire.v16_chaine.fonction_sequence": {
+  "texte": "Maât → Ir Maât → Oupet → Serekh → Restauration de l’ordre"
+ },
+ "laboratoire.v16_chaine.terme_1": {
+  "texte": "Maât :"
+ },
+ "laboratoire.v16_chaine.definition_1": {
+  "texte": "principe constitutif de l’ordre juste, de la vérité, de la rectitude et de la cohérence."
+ },
+ "laboratoire.v16_chaine.terme_2": {
+  "texte": "Ir Maât :"
+ },
+ "laboratoire.v16_chaine.definition_2": {
+  "texte": "mise en pratique du principe."
+ },
+ "laboratoire.v16_chaine.terme_3": {
+  "texte": "Oupet :"
+ },
+ "laboratoire.v16_chaine.definition_3": {
+  "texte": "mission ou charge fonctionnelle à laquelle se rattache une responsabilité."
+ },
+ "laboratoire.v16_chaine.terme_4": {
+  "texte": "Serekh :"
+ },
+ "laboratoire.v16_chaine.definition_4": {
+  "texte": "fonction de prise en charge du tort et de redressement en vue de restaurer l’ordre atteint."
+ },
+ "laboratoire.v16_chaine.note": {
+  "texte": "Cette matrice est historiquement kémitique ; sa formalisation opératoire et l’articulation de ces chaînes relèvent de la présente recherche. Elles ne reproduisent pas une théorie juridictionnelle antique sous cette forme."
+ },
+ "transmission.v16_etat.texte": {
+  "texte": "État de restitution : les dix planches de l’Atlas sont identifiées ; leurs visuels et raccordements publics doivent être vérifiés. Existence architecturale et activation technique ne sont pas la même chose."
  }
 }

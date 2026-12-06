@@ -53,6 +53,30 @@ export default async function LaboratoirePage({ params }: Props) {
           <p>{t["v16_s3.p2"]}</p>
           <GrilleCartes cartes={fondements} />
 
+          <h2 className="titre-h3">{t["v16_chaine.titre"]}</h2>
+          <p>{t["v16_chaine.intro"]}</p>
+          <div className="grid maat-functional-pair">
+            <article className="card">
+              <div className="tag">{t["v16_chaine.degradation_tag"]}</div>
+              <h4>{t["v16_chaine.degradation_titre"]}</h4>
+              <div className="equation">{t["v16_chaine.degradation_sequence"]}</div>
+              <p>{t["v16_chaine.degradation_texte"]}</p>
+            </article>
+            <article className="card">
+              <div className="tag">{t["v16_chaine.fonction_tag"]}</div>
+              <h4>{t["v16_chaine.fonction_titre"]}</h4>
+              <div className="equation">{t["v16_chaine.fonction_sequence"]}</div>
+              <ul>
+                {[1, 2, 3, 4].map((n) => (
+                  <li key={n}>
+                    <strong>{t[`v16_chaine.terme_${n}`]}</strong> {t[`v16_chaine.definition_${n}`]}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </div>
+          <p className="note">{t["v16_chaine.note"]}</p>
+
           <h2 className="titre-h3">{t["v16_s4.titre"]}</h2>
           <p>{t["v16_s4.p1"]}</p>
           <ul>

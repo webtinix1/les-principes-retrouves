@@ -128,22 +128,9 @@ export default async function Institution({ params }: Props) {
       <div className="major-section">
         <h2>{t["ecole.titre"]}</h2>
         <BlocV16 cle="institution.ecole.corps">
-          <p>
-            L’École de pensée de Brazzaville constitue un espace de recherche, de structuration et de transmission
-            consacré à l’intelligibilité. Sa vocation première est de transmettre l’architecture qui permet de reconnaître,
-            de relier et de reconstruire les savoirs ; elle ne se réduit pas à l’enseignement d’un corpus supplémentaire
-            au sens classique.
-          </p>
-          <p>
-            L’Organon désigne l’instrument intellectuel et méthodologique de cette reconstruction. L’École en organise la
-            transmission, la discussion et la mise à l’épreuve. La Cité du Savoir en constitue le milieu documentaire et
-            institutionnel ; la Nouvelle Thèbes en exprime l’horizon architectural.
-          </p>
-          <p>
-            L’Institut, lorsqu’il est présenté comme infrastructure, organise les recherches, publications, archives,
-            rencontres et transmissions. Il conserve et diffuse le corpus ; il ne crée pas la vérité des propositions et ne
-            revendique aucun monopole de contrôle ou de certification.
-          </p>
+          <p>L’École de pensée de Brazzaville constitue un espace de recherche, de structuration et de transmission consacré à l’intelligibilité. Sa vocation première est de transmettre l’architecture qui permet de reconnaître, de relier et de reconstruire les savoirs ; elle ne se réduit pas à l’enseignement d’un corpus supplémentaire au sens classique.</p>
+          <p>L’Organon désigne l’instrument intellectuel et méthodologique de cette reconstruction. L’École en organise la transmission, la discussion et la mise à l’épreuve. La Cité du Savoir — Nouvelle Thèbes en constitue la réalité documentaire, institutionnelle et architecturale.</p>
+          <p>L’Institut, lorsqu’il est présenté comme infrastructure, organise les recherches, publications, archives, rencontres et transmissions. Il conserve et diffuse le corpus ; il ne crée pas la vérité des propositions et ne revendique aucun monopole de contrôle ou de certification.</p>
         </BlocV16>
       </div>
       <div className="major-section">

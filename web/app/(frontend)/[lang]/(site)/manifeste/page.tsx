@@ -29,13 +29,83 @@ export default async function ManifestePage({ params }: Props) {
       <div className="content">
         <div className="wrap">
           <BlocProseV16 cle="manifeste.introduction" classeSurcharge="lead">
-            <p className="lead">
-              Les Principes Retrouvés constituent une rupture épistémologique contre l’occidentalisation exclusive du
-              savoir. Ni l’Occident ni la science contemporaine ne constituent l’origine absolue de l’intelligibilité.
-              La question n’est pas de récuser les sciences modernes, mais de contester le monopole qui érigerait une
-              trajectoire historique particulière en mesure exclusive de l’universel.
+            <p className="lead">La crise contemporaine de la connaissance ne tient pas seulement à l’insuffisance de nos savoirs, mais à une cécité structurelle provoquée par l’européanisation exclusive de la pensée scientifique. En confondant la formalisation technique de ses résultats avec l’origine même de l’intelligibilité, une généalogie historique particulière a pu être érigée en mesure unique de l’universel.</p>
+          </BlocProseV16>
+
+          <h2 className="titre-h3">{t["genealogie.titre"]}</h2>
+          <BlocProseV16 cle="manifeste.genealogie.corps">
+              <p>Une tradition scientifique peut avoir développé des instruments puissants de formalisation, de calcul, de vérification et de transmission. Cette puissance ne lui confère pas pour autant le monopole des conditions qui rendent la connaissance possible. L’histoire de la formalisation d’un savoir ne saurait épuiser l’histoire de sa genèse intellectuelle.</p>
+              <p>L’européanisation et l’occidentalisation de la connaissance sont ici interrogées comme des processus historiques et institutionnels par lesquels une généalogie particulière a pu devenir la référence dominante de définition, de classement et de légitimation des savoirs. Le problème n’est pas l’existence d’une contribution européenne à la science ; il réside dans sa transformation en mesure exclusive de l’universel et dans la relégation d’autres matrices intellectuelles au rang de traditions secondaires, pré-scientifiques ou simplement culturelles.</p>
+          </BlocProseV16>
+
+          <h2 className="titre-h3">{t["decoloniser.titre"]}</h2>
+          <BlocProseV16 cle="manifeste.decoloniser.corps">
+              <p>La décolonisation épistémologique ne consiste ni à rejeter les sciences modernes ni à substituer une hégémonie à une autre. Elle consiste à réexaminer les conditions historiques de reconnaissance du savoir, à rouvrir la question de ses généalogies et à restituer aux matrices intellectuelles minorées leur capacité à contribuer à la reconstruction de l’universel. Elle ne dispense aucune proposition de démonstration, de confrontation aux sources ni de critique.</p>
+          </BlocProseV16>
+
+          <h2 className="titre-h3">{t["locus.titre"]}</h2>
+          <BlocProseV16 cle="manifeste.locus.corps">
+              <p>Élaborée depuis Brazzaville, cette recherche assume son lieu d’énonciation. Brazzaville n’est pas une revendication d’autorité géographique : c’est le point depuis lequel l’auteur engage une désadhérence réflexive à l’égard des routines conceptuelles et des mécanismes de légitimation hérités. Le déplacement du locus énonciatif rend possible une interrogation des catégories dominantes sans renoncer à l’exigence d’universalité ni à l’épreuve rationnelle.</p>
+          </BlocProseV16>
+
+          <h2 className="titre-h3">{t["relativisme.titre"]}</h2>
+          <BlocProseV16 cle="manifeste.relativisme.corps">
+              <p>Décoloniser l’universel ne signifie pas renoncer à l’universel. La recherche ne soutient pas que chaque culture posséderait une vérité incommensurable, ni que toutes les constructions intellectuelles se vaudraient. Elle refuse le relativisme qui transforme la pluralité des traditions en fragmentation des vérités. Elle recherche les conditions d’une intelligibilité commune, ouverte à la discussion et à la vérification, sans confondre universalité et monopole historique.</p>
+          </BlocProseV16>
+
+          <h2 className="titre-h3">{t["formalisation.titre"]}</h2>
+          <BlocProseV16 cle="manifeste.formalisation.intro">
+            <p>La connaissance ne naît ni du fait brut ni de la formalisation seule. La genèse doit être restituée dans son mouvement propre :</p>
+          </BlocProseV16>
+          <div className="equation">{t["formalisation.formule"]}</div>
+          <BlocProseV16 cle="manifeste.formalisation.suite">
+            <p>La symbolisation n’est pas un ornement tardif : elle constitue un moment propre de la genèse de l’intelligibilité. Elle rend exprimables et comparables les relations reconnues. La formalisation intervient dans cette genèse ; elle ne saurait être confondue avec son origine absolue.</p>
+          </BlocProseV16>
+          <div className="thesis">{t["formalisation.these"]}</div>
+          <p>{t["formalisation.complement"]}</p>
+
+          <h2 className="titre-h3">{t["plans.titre"]}</h2>
+          <div className="grid">
+            <article className="card">
+              <div className="tag">{t["plans.ontologique_tag"]}</div>
+              <h3>{t["plans.ontologique_titre"]}</h3>
+              <p>{t["plans.ontologique_texte"]}</p>
+            </article>
+            <article className="card">
+              <div className="tag">{t["plans.genese_tag"]}</div>
+              <h3>{t["plans.genese_titre"]}</h3>
+              <p>{t["plans.genese_texte"]}</p>
+            </article>
+            <article className="card">
+              <div className="tag">{t["plans.reconstruction_tag"]}</div>
+              <h3>{t["plans.reconstruction_titre"]}</h3>
+              <p>{t["plans.reconstruction_texte"]}</p>
+            </article>
+          </div>
+
+          <h2 className="titre-h3">{t["maat.titre"]}</h2>
+          <BlocProseV16 cle="manifeste.maat.corps">
+            <p>Kemet constitue le point de départ intellectuel majeur de cette reconstruction. Maât est retenue comme principe d’intelligibilité au niveau principiel ; Σ en constitue la formalisation structurelle contemporaine. Leur articulation n’est ni une juxtaposition culturelle ni une identité entre une notion ancienne et une formule contemporaine : elle constitue le cœur de la reconstruction théorique.</p>
+          </BlocProseV16>
+
+          <h2 className="titre-h3">{t["metamoderne.titre"]}</h2>
+          <BlocProseV16 cle="manifeste.metamoderne.intro">
+            <p>L’Organon qui en découle vise à réintégrer les connaissances dans le Substratum Commun de leur intelligibilité. La Science Métamoderne ne fusionne pas les disciplines et ne se substitue pas à elles ; elle recherche les relations qui permettent de coordonner leurs résultats sans abolir leurs objets, leurs méthodes ni leurs exigences propres.</p>
+          </BlocProseV16>
+          <div className="equation">{t["metamoderne.formule"]}</div>
+          <BlocProseV16 cle="manifeste.metamoderne.suite">
+            <p>
+              La mesure structurelle porte sur la cohérence des manifestations relativement à un référentiel
+              explicite ; elle ne prétend pas mesurer directement le principe lui-même.
             </p>
           </BlocProseV16>
+
+          <h2 className="titre-h3">{t["examen.titre"]}</h2>
+          <div className="band">
+            <BlocProseV16 cle="manifeste.examen.corps">
+            <p>Les Principes Retrouvés ne demandent pas une adhésion préalable. Ils proposent une reconstruction à examiner, discuter et éprouver.</p>
+          </BlocProseV16>
+          </div>
 
           <h2 className="titre-h3">{t["declin.titre"]}</h2>
           <BlocProseV16 cle="manifeste.declin.corps">
@@ -50,22 +120,6 @@ export default async function ManifestePage({ params }: Props) {
               Ce diagnostic porte sur une dynamique et ses conséquences possibles ; il ne présente pas le chaos comme
               une fatalité déjà accomplie. Il appelle à reconnaître les écarts et à rechercher les conditions de
               correction avant leur consolidation.
-            </p>
-          </BlocProseV16>
-
-          <h2 className="titre-h3">{t["formalisation.titre"]}</h2>
-          <BlocProseV16 cle="manifeste.formalisation.intro">
-            <p>
-              La formalisation est le terme d’une genèse articulée, non son origine absolue. Sa possibilité présuppose
-              des opérations antérieures :
-            </p>
-          </BlocProseV16>
-          <div className="equation">{t["formalisation.formule"]}</div>
-          <BlocProseV16 cle="manifeste.formalisation.suite">
-            <p>
-              L’enfant voit avant de nommer, saisit avant de décrire, distingue avant de définir, reconnaît avant de
-              formaliser. Voir → saisir → distinguer → reconnaître → nommer. Une équation exprime une relation ; elle
-              ne crée pas l’ordre dont elle procède.
             </p>
           </BlocProseV16>
 
@@ -99,38 +153,6 @@ export default async function ManifestePage({ params }: Props) {
             </p>
           </BlocProseV16>
 
-          <h2 className="titre-h3">{t["maat.titre"]}</h2>
-          <BlocProseV16 cle="manifeste.maat.corps">
-            <p>
-              Kemet constitue le point de départ intellectuel majeur de cette recherche. Maât désigne le principe
-              d’ordre juste, de vérité, de rectitude et de cohérence structurelle. Σ en constitue la formalisation
-              structurelle contemporaine. Cette articulation n’est ni une simple référence culturelle ni une identité
-              rétrospective entre les institutions anciennes et les catégories modernes : elle fonde une
-              reconstruction théorique dont les sources et les médiations doivent être établies.
-            </p>
-          </BlocProseV16>
-
-          <h2 className="titre-h3">{t["metamoderne.titre"]}</h2>
-          <BlocProseV16 cle="manifeste.metamoderne.intro">
-            <p>
-              La Science Métamoderne ne désigne pas une discipline supplémentaire. Elle travaille sur le réel à un
-              niveau supérieur d’intelligibilité et prend en charge la pluralité des sciences, leurs objets, leurs
-              méthodes, leurs résultats et leurs relations. Elle coordonne les connaissances différenciées et les
-              réintègre dans une unité structurelle, sans fusionner les disciplines.
-            </p>
-            <p>
-              Elle mobilise le Référentiel d’Intelligibilité (R), l’écart structurel Δ(R,K), le principe de
-              Non-Perte et le mouvement reconstructif :
-            </p>
-          </BlocProseV16>
-          <div className="equation">{t["metamoderne.formule"]}</div>
-          <BlocProseV16 cle="manifeste.metamoderne.suite">
-            <p>
-              La mesure structurelle porte sur la cohérence des manifestations relativement à un référentiel
-              explicite ; elle ne prétend pas mesurer directement le principe lui-même.
-            </p>
-          </BlocProseV16>
-
           <h2 className="titre-h3">{t["proactivite.titre"]}</h2>
           <BlocProseV16 cle="manifeste.proactivite.corps">
             <p>
@@ -143,15 +165,6 @@ export default async function ManifestePage({ params }: Props) {
               La nécessité de répondre à une anomalie ne crée jamais, à elle seule, une compétence juridictionnelle.
               La proactivité judiciaire demeure encadrée par le droit applicable, le contradictoire, la motivation, la
               proportionnalité et la non-substitution.
-            </p>
-          </BlocProseV16>
-
-          <h2 className="titre-h3">{t["examen.titre"]}</h2>
-          <BlocProseV16 cle="manifeste.examen.corps">
-            <p>
-              Les Principes Retrouvés ne demandent pas une adhésion préalable. Ils proposent une reconstruction de
-              l’intelligibilité qui doit être discutée, confrontée aux sources et éprouvée. La force de la rupture ne
-              dispense pas de démontrer les propositions qui la composent.
             </p>
           </BlocProseV16>
         </div>

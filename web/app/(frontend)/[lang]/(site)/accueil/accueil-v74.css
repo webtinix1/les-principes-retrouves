@@ -1,0 +1,604 @@
+/* Accueil — sections de la maquette V74 (repères et parcours, blog, à la une,
+   articles, science métamoderne, corpus, portes d’entrée, Kongo–Kemet, lieu).
+   Règles reprises de la maquette ; variables propres à l’Accueil. */
+#page-accueil {
+  --maat-gold-line: #C18A12;
+  --maat-gold-soft: #E7C76A;
+  --maat-gold-strong: #A87500;
+  --maat-gray-muted: #626873;
+  --maat-gray-text: #4B5058;
+  --maat-ivory: #F7F5EF;
+  --maat-navy: #0B2A4A;
+  --maat-pale-pink: #F8E9EC;
+  --maat-pale-pink-2: #F4E1E5;
+  --v16-gold-light: #E7D49A;
+  --v16-gold: #D4AF37;
+  --v16-ink: #202B36;
+  --v16-ivory: #F7F5EF;
+  --v16-line: #DED9CC;
+  --v16-muted: #718096;
+  --v16-navy: #0B2A4A;
+  --v16-paper: #FCFBF8;
+  --v16-sans: Inter, "Segoe UI", Arial, sans-serif;
+  --v16-serif: Georgia, "Times New Roman", serif;
+  --v16-slate: #526170;
+  --v16-white: #FFFFFF;
+}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:25px 0}
+/* V8 — styles éditoriaux complémentaires ; identité graphique et pyramide canoniques conservées */
+.editorial-block, .major-section { margin: 2.2rem 0; padding: 1.4rem 1.6rem; border-left: 3px solid #D4AF37; background: rgba(11,42,74,.035); border-radius: 0 12px 12px 0; }
+.editorial-block h3, .major-section h2 { color:#0B2A4A; margin-top:0; }
+.editorial-block p, .major-section p { line-height:1.72; }
+.editorial-block ul { padding-left:1.35rem; }
+.editorial-block li { margin:.7rem 0; line-height:1.68; }
+/* Recomposition éditoriale Fronton / Accueil — V9 */
+.diptych-grid,.editorial-grid,.cartouche-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:26px 0}
+.diptych-card,.editorial-card,.cartouche{background:rgba(255,255,255,.045);border:1px solid rgba(212,175,55,.34);border-radius:12px;padding:24px}
+.diptych-card h3,.editorial-card h3,.cartouche h3{color:#f0d98d;margin:10px 0 12px}
+.diptych-role,.editorial-note{border-left:3px solid #D4AF37;padding:10px 14px;color:#e7d8ae}
+.institutional-chain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:26px 0;padding:20px;border:1px solid rgba(212,175,55,.5);border-radius:12px;background:rgba(11,42,74,.72);text-align:center}
+.institutional-chain span{font-weight:700;letter-spacing:.05em;color:#f0d98d}
+.institutional-chain b{color:#D4AF37}
+.home-editorial .lead,.home-place .lead{max-width:900px}
+.home-intro{max-width:900px;font-size:1.05rem;line-height:1.75}
+.feature-article{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:stretch;margin-top:20px}
+.feature-copy,.feature-quote{padding:28px;border-radius:14px;background:rgba(11,42,74,.72);border:1px solid rgba(212,175,55,.3)}
+.feature-quote{display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center;color:#f0d98d}
+.feature-quote span,.feature-quote small{color:#d6c79c}
+.feature-quote strong{font-family:Georgia,serif;font-size:1.8rem;line-height:1.35}
+.editorial-card{min-height:260px;display:flex;flex-direction:column;align-items:flex-start}
+.editorial-card p,.cartouche p{line-height:1.7;flex:1}
+.editorial-card .tag,.cartouche>span{color:#D4AF37;font-weight:700;letter-spacing:.08em}
+.text-link{border:0;background:none;color:#e8cb72;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:8px 0;cursor:pointer}
+.book-grid{margin-top:24px}
+.cartouche-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cartouche{display:flex;flex-direction:column;align-items:flex-start;min-height:260px}
+.home-chain{margin-top:30px}
+.home-kongo{background:rgba(11,42,74,.65);padding:50px 0;border-top:1px solid rgba(212,175,55,.25);border-bottom:1px solid rgba(212,175,55,.25)}
+.home-kongo h2{color:#f0d98d;max-width:900px}
+.home-kongo p{max-width:900px;line-height:1.8}
+.home-signature{margin-top:30px;padding-top:18px;border-top:1px solid rgba(212,175,55,.3);line-height:1.8}
+#page-accueil .home-editorial{padding-top:54px}
+/* Cartes : surfaces blanches, filets sobres, relief léger */
+main > .page:not(#page-fronton) .card,
+main > .page:not(#page-fronton) .editorial-card,
+main > .page:not(#page-fronton) .cartouche,
+main > .page:not(#page-fronton) .feature-article,
+main > .page:not(#page-fronton) .feature-quote {
+  background: var(--v16-paper);
+  border: 1px solid var(--v16-line);
+  border-radius: 9px;
+  box-shadow: 0 5px 18px rgba(11,42,74,.055);
+}
+main > .page:not(#page-fronton) .editorial-card,
+main > .page:not(#page-fronton) .cartouche {
+  padding: 26px;
+  border-top: 3px solid var(--v16-gold);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+main > .page:not(#page-fronton) .editorial-card:hover,
+main > .page:not(#page-fronton) .cartouche:hover,
+main > .page:not(#page-fronton) .card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(11,42,74,.10);
+}
+main > .page:not(#page-fronton) .editorial-card h3,
+main > .page:not(#page-fronton) .cartouche h3,
+main > .page:not(#page-fronton) .card h3 {
+  color: var(--v16-navy);
+}
+main > .page:not(#page-fronton) .editorial-card p,
+main > .page:not(#page-fronton) .cartouche p,
+main > .page:not(#page-fronton) .card p {
+  color: var(--v16-slate);
+}
+/* Accueil : véritable portail éditorial */
+#page-accueil .home-editorial {
+  background: var(--v16-navy);
+  color: #F7F5EF;
+  padding: clamp(44px, 6vw, 76px) 0;
+  border-bottom: 1px solid rgba(212,175,55,.6);
+}
+#page-accueil .home-editorial h2 {
+  color: var(--v16-gold-light);
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  max-width: 19ch;
+}
+#page-accueil .home-editorial p,
+#page-accueil .home-editorial .lead {
+  color: #F0F1F2;
+}
+#page-accueil .home-editorial .status-key {
+  color: var(--v16-gold-light);
+  border-top: 1px solid rgba(231,212,154,.38);
+  padding-top: 16px;
+  margin-top: 24px;
+}
+#page-accueil .home-featured {
+  background: #EEEAE0;
+}
+#page-accueil .feature-article {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(240px, .8fr);
+  overflow: hidden;
+  border-radius: 12px;
+}
+#page-accueil .feature-copy { padding: clamp(26px, 4vw, 46px); }
+#page-accueil .feature-copy h2 { font-size: clamp(1.7rem, 2.5vw, 2.25rem); }
+#page-accueil .feature-quote {
+  background: var(--v16-navy);
+  border: 0;
+  border-left: 1px solid var(--v16-gold);
+  border-radius: 0;
+  color: #F7F5EF;
+  padding: clamp(28px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#page-accueil .feature-quote span { color: var(--v16-gold); letter-spacing: .14em; font-size: .7rem; }
+#page-accueil .feature-quote strong {
+  color: var(--v16-gold-light);
+  font: 700 clamp(1.35rem, 2vw, 1.8rem)/1.4 var(--v16-serif);
+  margin: 18px 0;
+}
+#page-accueil .feature-quote small { color: #E9EDF1; line-height: 1.6; }
+#page-accueil .home-articles,
+#page-accueil .home-cartouches { padding-top: 56px; padding-bottom: 64px; }
+#page-accueil .editorial-grid,
+#page-accueil .cartouche-grid { gap: 20px; }
+#page-accueil .home-diptych,
+#page-accueil .home-kongo {
+  background: var(--v16-navy);
+  color: #F7F5EF;
+}
+#page-accueil .home-diptych h2,
+#page-accueil .home-kongo h2 { color: var(--v16-gold-light); }
+#page-accueil .home-diptych p,
+#page-accueil .home-kongo p { color: #E8EDF2; }
+#page-accueil .home-diptych .book-card {
+  background: #F9F7F2;
+  border: 1px solid rgba(212,175,55,.65);
+  padding: 28px;
+}
+#page-accueil .home-diptych .book-card h3 { color: var(--v16-navy); }
+#page-accueil .home-diptych .book-card p { color: var(--v16-slate); }
+#page-accueil .home-diptych .editorial-note { color: #E8EDF2; }
+#page-accueil .institutional-chain {
+  border: 1px solid rgba(212,175,55,.5);
+  border-radius: 8px;
+  padding: 18px;
+  color: var(--v16-gold-light);
+  background: rgba(255,255,255,.035);
+}
+main > .page:not(#page-fronton) .text-link,
+main > .page:not(#page-fronton) a.text-link {
+  color: #8A6814;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+/* V21 — mise en relief éditoriale de la Science métamoderne sur l'Accueil */
+#page-accueil .home-metamoderne{
+  position:relative;
+  padding:clamp(38px,5.4vw,72px) 28px;
+  color:#202B36;
+  background:linear-gradient(180deg,#FCFBF8 0%,#F1EEE6 100%);
+  border-top:1px solid #D4AF37;
+  border-bottom:1px solid #D4AF37;
+}
+/* V25 — recomposition éditoriale du Fronton et de l’Accueil */
+#page-accueil .home-editorial{padding-top:clamp(34px,4vw,58px);padding-bottom:clamp(30px,4vw,52px)}
+#page-accueil .home-featured{position:relative}
+#page-accueil .home-featured .feature-article{border-top:3px solid #D4AF37}
+#page-accueil .home-articles{padding-top:clamp(34px,4vw,56px);padding-bottom:clamp(34px,4vw,56px)}
+#page-accueil .home-articles .editorial-card{border-top:3px solid #D4AF37}
+#page-accueil .v25-science{
+  margin:0;padding:clamp(34px,5vw,68px) clamp(16px,3vw,32px);
+  color:#202B36;background:#F7F5EF;border-top:4px solid #D4AF37;border-bottom:4px solid #D4AF37
+}
+#page-accueil .v25-science-shell{max-width:1160px;margin:0 auto}
+#page-accueil .v25-science-hero{padding:clamp(30px,4.5vw,58px);text-align:center;color:#F7F5EF;background:#0B2A4A;border-bottom:5px solid #D4AF37}
+#page-accueil .v25-overline,#page-accueil .v25-index{font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#A47B1C;line-height:1.5}
+#page-accueil .v25-overline{color:#E7D49A}
+#page-accueil .v25-science-hero h2{max-width:20ch;margin:12px auto 20px;color:#fff;font:700 clamp(34px,5vw,58px)/1.06 Georgia,serif}
+#page-accueil .v25-science-intro{max-width:850px;margin:0 auto 22px;color:#E8EDF2;font-size:clamp(17px,2vw,21px);line-height:1.65}
+#page-accueil .v25-provocation{max-width:850px;margin:0 auto;padding:15px 20px;color:#0B2A4A;background:#E7D49A;border-left:5px solid #D4AF37;font:700 clamp(20px,2.7vw,30px)/1.25 Georgia,serif}
+#page-accueil .v25-provocation-note{max-width:850px;margin:12px auto 20px;color:#E7D49A;font-size:14px;line-height:1.6}
+#page-accueil .v25-thesis{color:#fff;font:700 clamp(23px,3vw,34px)/1.25 Georgia,serif}
+#page-accueil .v25-science-body{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+#page-accueil .v25-science-body>section,#page-accueil .v25-science-footer{padding:clamp(22px,3vw,34px);background:#fff;border:1px solid #DED9CC}
+#page-accueil .v25-science-body h3{margin:8px 0 14px;color:#0B2A4A;font:700 clamp(24px,2.7vw,34px)/1.2 Georgia,serif}
+#page-accueil .v25-science-body p{color:#405365;font-size:15px;line-height:1.75}
+#page-accueil .v25-measure-question{border-left:5px solid #D4AF37!important}
+#page-accueil .v25-measure-chain{background:#0B2A4A!important;border-color:#0B2A4A!important}
+#page-accueil .v25-measure-chain .v25-index{color:#E7D49A}
+#page-accueil .v25-measure-chain p{color:#E5EBF0}
+#page-accueil .v25-chain-label{margin:12px 0 8px;color:#E7D49A!important;font-weight:700}
+#page-accueil .v25-chain{color:#fff;font:700 clamp(19px,2.1vw,26px)/1.55 Georgia,serif}
+#page-accueil .v25-chain b{color:#E7D49A;padding:0 3px}
+#page-accueil .v25-formula-section{grid-column:1/-1}
+#page-accueil .v25-equation{margin:20px 0 8px;padding:22px 10px;text-align:center;color:#0B2A4A;background:#E7D49A;border-top:3px solid #0B2A4A;border-bottom:3px solid #0B2A4A;font:700 clamp(27px,4.3vw,44px)/1.25 Georgia,serif;overflow-wrap:anywhere}
+#page-accueil .v25-equation-caption{text-align:center;font-size:12px!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#page-accueil .v25-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+#page-accueil .v25-steps article{padding:18px;background:#F7F5EF;border-top:3px solid #D4AF37}
+#page-accueil .v25-steps article>span{display:block;margin-bottom:7px;color:#987316;font:700 25px/1.2 Georgia,serif;overflow-wrap:anywhere}
+#page-accueil .v25-steps h4{margin:0 0 7px;color:#0B2A4A;font-size:15px;line-height:1.35}
+#page-accueil .v25-steps p{margin:0;font-size:13px;line-height:1.6}
+#page-accueil .v25-caution{grid-column:1/-1;background:#E9E4D8!important;border-color:#D7CFBE!important}
+#page-accueil .v25-science-footer{grid-column:1/-1;text-align:center;background:#FCFBF8}
+#page-accueil .v25-invitation{color:#0B2A4A!important;font:700 20px/1.5 Georgia,serif}
+#page-accueil .v25-science-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:18px}
+#page-fronton #sequence-07 .v25-fronton-science{margin-top:22px;padding:22px;background:rgba(11,42,74,.94);border:1px solid #D4AF37;color:#F7F5EF}
+#page-fronton #sequence-07 .v25-fronton-thesis{color:#fff;font:700 clamp(23px,3vw,34px)/1.25 Georgia,serif}
+#page-fronton #sequence-07 .v25-fronton-second{color:#E7D49A;font:700 clamp(19px,2.4vw,26px)/1.3 Georgia,serif}
+#page-fronton #sequence-07 .v25-fronton-formula{margin:16px 0;padding:14px;text-align:center;color:#0B2A4A;background:#E7D49A;font:700 clamp(22px,3.2vw,34px)/1.3 Georgia,serif;overflow-wrap:anywhere}
+#page-fronton #sequence-07 .v25-fronton-chain{color:#E7D49A;font-weight:700}
+#page-fronton #sequence-07 .v25-fronton-question{color:#fff;font:700 22px/1.4 Georgia,serif}
+/* Séquence 07 : quatre niveaux de lecture clairement différenciés. */
+#page-fronton #sequence-07 .v25-fronton-science{
+  margin-top:25px;padding:clamp(20px,2.5vw,30px);
+  background:linear-gradient(145deg,rgba(7,28,49,.98),rgba(11,42,74,.96));
+  border:1px solid var(--gold);border-left:4px solid var(--gold);
+  box-shadow:0 12px 30px rgba(0,0,0,.16);text-align:left
+}
+#page-fronton #sequence-07 .v25-fronton-thesis{
+  max-width:980px;margin:0 auto 13px;text-align:left;
+  font-size:clamp(25px,3.15vw,37px);line-height:1.2;letter-spacing:-.015em
+}
+#page-fronton #sequence-07 .v25-fronton-second{
+  margin:0 0 12px;color:var(--gold2);font-size:clamp(20px,2.35vw,27px);line-height:1.3
+}
+#page-fronton #sequence-07 .v25-fronton-science > p:not(.v25-fronton-thesis):not(.v25-fronton-second):not(.v25-fronton-chain):not(.v25-fronton-question){
+  max-width:100%;margin:10px 0 18px;color:#E9EEF3;font-size:15px;line-height:1.65
+}
+#page-fronton #sequence-07 .v25-fronton-formula{
+  margin:20px 0 14px;padding:clamp(14px,2vw,20px) 12px;
+  border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);
+  background:linear-gradient(90deg,#E7D49A,#F2E6C2,#E7D49A);
+  color:#0B2A4A;text-align:center;font-size:clamp(22px,3.3vw,38px);
+  line-height:1.3;letter-spacing:.015em;overflow-wrap:anywhere
+}
+#page-fronton #sequence-07 .v25-fronton-chain{
+  margin:14px 0 18px;padding:12px 15px;border-top:1px solid rgba(231,212,154,.45);
+  border-bottom:1px solid rgba(231,212,154,.45);color:#F0DFAE;
+  font-size:clamp(14px,1.5vw,17px);line-height:1.65
+}
+#page-fronton #sequence-07 .v25-fronton-question{
+  margin:16px 0 0;padding-left:16px;border-left:3px solid var(--gold);
+  color:#fff;font-size:clamp(21px,2.3vw,27px);line-height:1.35
+}
+/* V28 — centrage intégral et cohérent de l’encart scientifique du Fronton.
+   Les textes, couleurs, formule, structure et visuels canoniques restent inchangés. */
+#page-fronton #sequence-07 .v25-fronton-science{
+  text-align:center;
+}
+#page-fronton #sequence-07 .v25-fronton-science > p{
+  max-width:980px;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  text-align:center !important;
+}
+#page-fronton #sequence-07 .v25-fronton-thesis{
+  max-width:1000px;
+  margin:0 auto 13px !important;
+  text-align:center !important;
+}
+#page-fronton #sequence-07 .v25-fronton-second{
+  margin:0 auto 12px !important;
+  text-align:center !important;
+}
+#page-fronton #sequence-07 .v25-fronton-formula{
+  width:100%;
+  margin:20px auto 14px;
+  text-align:center !important;
+}
+#page-fronton #sequence-07 .v25-fronton-chain{
+  width:100%;
+  margin:14px auto 18px !important;
+  text-align:center !important;
+}
+#page-fronton #sequence-07 .v25-fronton-question{
+  width:fit-content;
+  max-width:100%;
+  margin:18px auto 0 !important;
+  padding:12px 18px 0;
+  border-left:0;
+  border-top:3px solid var(--gold);
+  text-align:center !important;
+}
+/* V30 — mise en relation immédiate de la thèse et de la chaîne reconstructive */.v25-fronton-chain-title{margin:1.05rem auto .55rem;max-width:58rem;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:clamp(1rem,1.7vw,1.25rem);font-weight:700;line-height:1.35;color:#E7D49A;letter-spacing:.015em}
+.v25-fronton-science .v25-fronton-formula{margin:.55rem auto 1.15rem}
+.v31-three-plans>p,.v31-three-plans .v25-fronton-thesis,.v31-three-plans .v25-fronton-second,.v31-three-plans .v25-fronton-chain,.v31-three-plans .v25-fronton-question{text-align:center;margin-left:auto;margin-right:auto}
+#page-accueil .home-intro { color:#F1F4F6 !important; }
+#page-accueil .home-intro p,
+#page-accueil .home-intro .lead { color:#E5EBF0 !important; }
+#page-accueil .v25-science-hero p,
+#page-accueil .v25-science-hero .lead { color:#E5EBF0 !important; }
+#page-accueil .v25-science-hero .v25-measure-note { color:#D9E2EA !important; }
+#page-accueil .home-editorial p.lead,
+#page-accueil .home-editorial p.home-intro,
+#page-accueil .home-editorial .status-key,
+#page-accueil .home-editorial .status-key span { color:#F3F5F7 !important; }
+#page-accueil .home-editorial .status-key strong,
+#page-accueil .home-editorial .kicker { color:#E7D49A !important; }
+#page-accueil .home-featured .feature-copy h2,
+#page-accueil .home-featured .feature-copy h3,
+#page-accueil .home-featured .feature-copy p,
+#page-accueil .home-featured .feature-copy .tag { color:#F7F5EF !important; }
+#page-accueil .home-featured .feature-quote {
+  background:#FFFFFF !important; color:#34495B !important;
+}
+#page-accueil .home-featured .feature-quote .quote-label,
+#page-accueil .home-featured .feature-quote .tag { color:#8A6B19 !important; }
+#page-accueil .home-featured .feature-quote blockquote,
+#page-accueil .home-featured .feature-quote p,
+#page-accueil .home-featured .feature-quote small { color:#34495B !important; }
+/* Or : suffisamment soutenu pour rester lisible sur fond blanc ou ivoire. */
+.page .eyebrow,
+.page .kicker,
+.page .tag,
+.page .overline,
+.page .section-label,
+.page .cartouche-label,
+.page .card-label,
+.page .feature-label,
+.page .v25-overline,
+.page .v25-chain-label,
+.page .v25-index,
+.page .status-key strong,
+.page .editorial-note strong,
+.page .research-note strong {
+  color:var(--maat-gold-strong) !important;
+}
+.page .cartouche,
+.page .editorial-card,
+.page .editorial-note,
+.page .research-note,
+.page .distinction,
+.page .band,
+.page .card,
+.page .research-card,
+.page .seuil-equation,
+.page .status-key,
+.page .v25-provocation-note {
+  border-color:rgba(168,117,0,.42) !important;
+}
+.page .cartouche,
+.page .editorial-note,
+.page .research-note,
+.page .distinction,
+.page .band,
+.page .status-key,
+.page .v25-provocation-note {
+  border-left-color:var(--maat-gold-line) !important;
+}
+/* Fonds gris/beige : bascule vers un rose poudré très léger.
+   Les grandes surfaces blanches restent blanches pour préserver le contraste. */
+.page .cartouche,
+.page .editorial-note,
+.page .research-note,
+.page .distinction,
+.page .band,
+.page .status-key,
+.page .v25-provocation-note,
+.page .home-chain,
+.page .home-place,
+.page .home-kongo,
+.page .home-metamoderne,
+.page .home-signature,
+.page .institutional-chain,
+.page .v25-chain,
+.page .v25-measure-chain {
+  background-color:var(--maat-pale-pink) !important;
+}
+.page .cartouche:nth-child(even),
+.page .editorial-card:nth-child(even),
+.page .research-card:nth-child(even) {
+  background-color:var(--maat-pale-pink-2);
+}
+/* Tous les textes secondaires initialement gris deviennent un gris franc et lisible. */
+.page p,
+.page li,
+.page small,
+.page figcaption,
+.page .lead,
+.page .subtitle,
+.page .description,
+.page .caption,
+.page .muted,
+.page .text-muted,
+.page .card p,
+.page .editorial-card p,
+.page .research-card p,
+.page .research-note p,
+.page .editorial-note p,
+.page .distinction p,
+.page .band p,
+.page .cartouche p,
+.page .seuil-body > p {
+  color:var(--maat-gray-text) !important;
+  opacity:1 !important;
+}
+/* Les bandeaux bleu nuit conservent des textes clairs pour le contraste. */
+.page .page-head,
+.page .research-hero,
+.page .concepts-intro,
+.page .seuil-hero,
+#page-accueil .home-editorial,
+#page-accueil .v25-science-hero {
+  color:var(--maat-ivory);
+}
+.page .page-head p,
+.page .page-head li,
+.page .page-head .lead,
+.page .research-hero p,
+.page .research-hero li,
+.page .research-hero .lead,
+.page .concepts-intro p,
+.page .concepts-intro .lead,
+.page .seuil-hero p,
+#page-accueil .home-editorial p,
+#page-accueil .v25-science-hero p {
+  color:#F1F3F5 !important;
+}
+/* Traits, séparateurs et liserés dorés : plus francs sur les fonds clairs. */
+.page hr,
+.page .divider,
+.page .cartouche,
+.page .editorial-card,
+.page .research-card,
+.page .seuil-equation {
+  border-color:rgba(168,117,0,.38);
+}
+.page .cartouche,
+.page .research-note,
+.page .editorial-note,
+.page .distinction,
+.page .band {
+  border-left:3px solid var(--maat-gold-line);
+}
+/* V50 — correction ciblée des contrastes sur surfaces rose poudré */
+.page .cartouche,
+.page .editorial-note,
+.page .research-note,
+.page .distinction,
+.page .band,
+.page .status-key,
+.page .v25-provocation-note,
+.page .home-chain,
+.page .home-place,
+.page .home-kongo,
+.page .home-metamoderne,
+.page .home-signature,
+.page .institutional-chain,
+.page .v25-chain,
+.page .v25-measure-chain {
+  color:#39424E !important;
+}
+.page .cartouche *,
+.page .editorial-note *,
+.page .research-note *,
+.page .distinction *,
+.page .band *,
+.page .status-key *,
+.page .v25-provocation-note *,
+.page .home-chain *,
+.page .home-place *,
+.page .home-kongo *,
+.page .home-metamoderne *,
+.page .home-signature *,
+.page .institutional-chain *,
+.page .v25-chain *,
+.page .v25-measure-chain * {
+  color:#39424E !important;
+  opacity:1 !important;
+}
+.page .cartouche strong,
+.page .editorial-note strong,
+.page .research-note strong,
+.page .distinction strong,
+.page .band strong,
+.page .status-key strong,
+.page .v25-provocation-note strong {
+  color:#805600 !important;
+}
+.home-fascicule-card {
+  margin:28px 0 12px;
+  padding:26px 30px;
+  border:1px solid rgba(168,117,0,.42);
+  border-left:4px solid #A87500;
+  border-radius:12px;
+  background:#F8E9EC;
+}
+.home-fascicule-card h3,
+#page-transmission #fascicule-01-transmission h3 {
+  color:#0B2A4A !important;
+}
+.home-fascicule-card p,
+#page-transmission #fascicule-01-transmission p {
+  color:#39424E !important;
+  opacity:1 !important;
+}
+.home-fascicule-card .tag,
+#page-transmission #fascicule-01-transmission .tag {
+  color:#805600 !important;
+}
+.home-fascicule-card .fascicule-status {
+  font-size:.94rem;
+}
+/* V51 — mise en évidence du Fascicule 01 et accès direct à l’édition PDF */
+#page-accueil .home-fascicule-feature { padding-top: 26px; padding-bottom: 30px; }
+#page-accueil .fascicule-feature-card { display:grid; grid-template-columns:minmax(0,2fr) minmax(210px,0.8fr); gap:28px; align-items:center; background:#F7F0F1; border:1px solid #D4AF37; border-left:6px solid #D4AF37; border-radius:14px; padding:30px 34px; box-shadow:0 8px 24px rgba(11,42,74,.10); }
+#page-accueil .fascicule-feature-card .kicker { color:#8A6500 !important; font-weight:800; letter-spacing:.13em; }
+#page-accueil .fascicule-feature-card h2 { color:#0B2A4A !important; margin:.45rem 0 .25rem; }
+#page-accueil .fascicule-feature-card p { color:#303B49 !important; }
+#page-accueil .fascicule-feature-card .fascicule-subtitle { color:#725500 !important; font-weight:700; font-size:1.08rem; }
+#page-accueil .fascicule-feature-card .fascicule-meta { font-size:.92rem; font-weight:600; }
+#page-accueil .fascicule-feature-mark { min-height:190px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:12px; text-align:center; background:#0B2A4A; color:#F7F5EF; border:1px solid #D4AF37; border-radius:10px; padding:20px; }
+#page-accueil .fascicule-feature-mark span { color:#E7D49A; font-size:.72rem; letter-spacing:.12em; }
+#page-accueil .fascicule-feature-mark strong { color:#F7F5EF; font-family:Georgia,serif; font-size:2rem; line-height:1.15; }
+#page-accueil .fascicule-feature-mark small { color:#E7D49A; letter-spacing:.14em; }
+#page-accueil .fascicule-download { display:inline-block; text-decoration:none; background:#D4AF37; color:#0B2A4A !important; font-weight:800; border:1px solid #A98212; }
+#page-accueil .fascicule-inline-link a { color:#0B2A4A !important; font-weight:800; text-decoration:underline; text-decoration-color:#A98212; text-underline-offset:3px; }
+#page-fronton #sequence-07 .v25-fronton-thesis,
+#page-fronton #sequence-07 .v25-fronton-second,
+#page-fronton #sequence-07 .v25-fronton-question { color:#F7F5EF !important; opacity:1 !important; }
+#page-fronton #sequence-07 .v25-fronton-second { color:#E7D49A !important; }
+#page-accueil .v25-science-hero h1,
+#page-accueil .v25-science-hero h2,
+#page-accueil .v25-science-hero h3 { color:#FFFDF7 !important; opacity:1 !important; text-shadow:none !important; }
+#page-accueil .v25-science-hero .v25-measure-note,
+#page-accueil .v25-science-hero .v25-chain-label { color:#E7D49A !important; opacity:1 !important; }
+/* Sur les cartouches rose poudré, les repères dorés deviennent un or brun lisible. */
+.page .cartouche-label, .page .section-label, .page .card-label,
+.page .feature-label, .page .v25-overline, .page .v25-chain-label,
+.page .v25-index { color:#765400 !important; opacity:1 !important; }
+#page-accueil .v25-science-hero { position:relative !important; z-index:1; }
+#page-accueil .v25-science-hero .v25-thesis { color:#F0DFAE !important; opacity:1 !important; }
+#page-accueil .v25-science-hero .v25-provocation-note {
+  color:#17324D !important; background:#F8E9ED !important; opacity:1 !important;
+}
+#page-accueil .v25-science-hero .v25-measure-chain,
+#page-accueil .v25-science-hero .v25-chain-label { color:#17324D !important; }
+#page-blog .blog-actions button,#page-accueil .blog-teaser button { border:0; border-radius:6px; background:#D4AF37; color:#102A43; font-weight:700; padding:12px 18px; cursor:pointer; }
+#page-blog .blog-feed { display:grid; gap:14px; }
+#page-blog .blog-empty { color:#39424E; background:#fff; padding:20px; border:1px dashed #B9B2A4; border-radius:8px; }
+#page-accueil .blog-teaser { background:#F7F5EF; padding:38px clamp(18px,4vw,52px); border-top:1px solid #D4AF37; border-bottom:1px solid #D4AF37; }
+#page-accueil .blog-teaser-inner { max-width:1120px; margin:auto; }
+#page-accueil .blog-teaser h2 { color:#0B2A4A; font:700 clamp(26px,3vw,36px) Georgia,serif; }
+#page-accueil .blog-teaser p { color:#39424E; }
+/* V56 — correction ciblée du cartouche « Repères de lecture » sur l’Accueil.
+   Le contenu est conservé ; seuls le contraste, la densité et les espacements sont corrigés. */
+#page-accueil .home-editorial .status-key {
+  color:#34495B !important;
+  background:#F7F5EF !important;
+  border:1px solid rgba(193,138,18,.48) !important;
+  border-left:3px solid #C18A12 !important;
+  border-radius:8px !important;
+  padding:10px 16px !important;
+  margin:16px 0 0 !important;
+  line-height:1.55 !important;
+  box-shadow:none !important;
+}
+#page-accueil .home-editorial .status-key strong {
+  color:#805F0B !important;
+  font-weight:700;
+}
+#page-accueil .home-editorial .status-key span {
+  color:#34495B !important;
+  display:inline;
+}
+#page-accueil .home-editorial {
+  padding-bottom:clamp(24px,3vw,38px) !important;
+}
+#page-fronton .fascicule-feature-card{display:grid;grid-template-columns:minmax(0,2fr) minmax(210px,.8fr);gap:28px;align-items:center;background:#F7F0F1;border:1px solid #D4AF37;border-left:6px solid #D4AF37;border-radius:14px;padding:30px 34px;box-shadow:0 8px 24px rgba(11,42,74,.10);}
+#page-fronton .fascicule-feature-card .kicker{color:#8A6500!important;font-weight:800;letter-spacing:.13em;}
+#page-fronton .fascicule-feature-card h2{color:#0B2A4A!important;margin:.45rem 0 .25rem;font-family:Georgia,serif;}
+#page-fronton .fascicule-feature-card p{color:#303B49!important;}
+#page-fronton .fascicule-feature-card .fascicule-subtitle{color:#725500!important;font-weight:700;font-size:1.08rem;}
+#page-fronton .fascicule-feature-mark{min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;background:#0B2A4A;color:#F7F5EF;border:1px solid #D4AF37;border-radius:10px;padding:20px;}
+#page-fronton .fascicule-feature-mark span{color:#E7D49A;font-size:.72rem;letter-spacing:.12em;}
+#page-fronton .fascicule-feature-mark strong{color:#F7F5EF;font-family:Georgia,serif;font-size:2rem;line-height:1.15;}
+#page-fronton .fascicule-feature-mark small{color:#E7D49A;letter-spacing:.14em;}
+#page-fronton .fascicule-download{display:inline-block;text-decoration:none;background:#D4AF37;color:#0B2A4A!important;font-weight:800;border:1px solid #A98212;}

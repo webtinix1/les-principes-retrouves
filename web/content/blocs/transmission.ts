@@ -12,6 +12,7 @@ const RUP = "Une transmission qui ne neutralise pas la rupture";
 const BANDE = "Encadré — Transmettre à l’Afrique et au monde";
 const MAT = "La transmission de la matrice, pas seulement des résultats";
 const FIN1 = "Fin de page — La transmission : transmettre la capacité de reconstruire";
+const ETAT = "Encadré — État de restitution de l’Atlas";
 const FIN2 = "Fin de page — De l’Organon à la Nouvelle Thèbes";
 
 /** Textes de la page « De l’Organon à la Nouvelle Thèbes » (prototype maître V16). */
@@ -39,13 +40,13 @@ export const TRANSMISSION_BLOCS: PageBlocs = {
       "transmission.v16_ouverture.chapeau",
       "Chapeau (grand texte d’ouverture)",
       OUV,
-      "La transmission des Principes Retrouvés s’appuie d’abord sur les deux ouvrages. Elle s’inscrit ensuite dans un horizon plus vaste : Organon → École de pensée de Brazzaville → Cité du Savoir → Nouvelle Thèbes.",
+      "La transmission des Principes Retrouvés s’appuie d’abord sur les deux ouvrages. Elle s’inscrit ensuite dans un horizon plus vaste : Organon → École de pensée de Brazzaville → Cité du Savoir (Nouvelle Thèbes).",
     ),
     s(
       "transmission.v16_ouverture.sequence",
       "Séquence",
       OUV,
-      "Organon → École de pensée de Brazzaville → Cité du Savoir → Nouvelle Thèbes",
+      "Organon → École de pensée de Brazzaville → Cité du Savoir (Nouvelle Thèbes)",
     ),
     s("transmission.v16_supports.titre", "Titre de section", SUP, "Les supports de transmission"),
     s("transmission.v16_thebes.titre", "Titre de section", THEBES, "La Nouvelle Thèbes — Cité du Savoir"),
@@ -53,7 +54,7 @@ export const TRANSMISSION_BLOCS: PageBlocs = {
       "transmission.v16_thebes.texte",
       "Paragraphe",
       THEBES,
-      "La Nouvelle Thèbes est pensée comme une Cité du Savoir organisée autour d’un plan directeur, du Sanctuaire des Principes, de ses espaces institutionnels et scientifiques, ainsi que d’un Atlas de dix planches. Son architecture articule les lieux de recherche, de réflexion, de transmission et de conservation.",
+      "La Nouvelle Thèbes n’est pas une simple image décorative. Les registres architectoniques identifient un plan directeur, des vues maîtresses, l’architecture intérieure du Sanctuaire des Principes et un Atlas de dix planches. La restitution doit reprendre les artefacts existants et respecter les décisions architecturales gelées ; elle ne doit pas inventer de bâtiments ou de quartiers.",
     ),
     s("transmission.v16_bibliotheques.titre", "Titre de section", BIB, "Deux bibliothèques distinctes"),
     s(
@@ -137,19 +138,25 @@ export const TRANSMISSION_BLOCS: PageBlocs = {
       "transmission.v16_horizon.p1",
       "Paragraphe 1",
       FIN2,
-      "Organon → École de pensée de Brazzaville → Cité du Savoir → Nouvelle Thèbes. Cette relation décrit un prolongement intellectuel, institutionnel, documentaire et architectural ; elle ne doit pas être réduite à une simple succession décorative.",
+      "Organon → École de pensée de Brazzaville → Cité du Savoir (Nouvelle Thèbes). Cette relation décrit un prolongement intellectuel, institutionnel, documentaire et architectural ; elle ne doit pas être réduite à une simple succession décorative.",
     ),
     s(
       "transmission.v16_horizon.p2",
       "Paragraphe 2",
       FIN2,
-      "L’Atlas de la Nouvelle Thèbes rassemble dix planches consacrées aux grandes composantes de la cité, du plan directeur aux espaces institutionnels, scientifiques et de transmission, jusqu’à la Bibliothèque générale des œuvres et archives.",
+      "L’Atlas de dix planches est identifié dans les registres. Ses visuels et raccordements publics doivent être vérifiés à partir des fichiers maîtres et des décisions architecturales gelées. L’existence architecturale et l’activation technique sont deux états distincts.",
     ),
     s(
       "transmission.v16_horizon.p3",
       "Paragraphe 3",
       FIN2,
       "La Bibliothèque générale des œuvres et archives et la Bibliothèque des Civilisations sont deux composantes distinctes. Le Laboratoire n’est pas une bibliothèque. Aucun fonds, catalogue, bâtiment ou raccordement non vérifié ne doit être inventé.",
+    ),
+    s(
+      "transmission.v16_etat.texte",
+      "Encadré — état de restitution",
+      ETAT,
+      "État de restitution : les dix planches de l’Atlas sont identifiées ; leurs visuels et raccordements publics doivent être vérifiés. Existence architecturale et activation technique ne sont pas la même chose.",
     ),
   ],
   listes: [
@@ -162,21 +169,26 @@ export const TRANSMISSION_BLOCS: PageBlocs = {
         ],
       },
       {
-        tag: "02 · CONFRONTATION",
-        titre: "Rencontres et publications scientifiques",
+        tag: "02 · PUBLICATION AUTONOME",
+        titre: "Fascicule 01 — Fascicule de recherche",
         paragraphes: [
-          "Les rencontres, colloques, articles et échanges permettent d’exposer les constructions à la discussion et à la critique. La rencontre de Brazzaville est reportée ; sa nouvelle date reste à fixer.",
+          "Cette édition consolidée autonome rassemble la synthèse des cinq fiches comparatives consacrées aux espaces Kongo et kémitique. Elle distingue les observations documentées, les reconstructions, les comparaisons fonctionnelles et les hypothèses historiques ouvertes.",
         ],
       },
       {
-        tag: "03 · ARCHIVES",
+        tag: "03 · CONFRONTATION",
+        titre: "Rencontres et publications scientifiques",
+        paragraphes: ["La rencontre de Brazzaville est reportée."],
+      },
+      {
+        tag: "04 · ARCHIVES",
         titre: "Conservation documentaire",
         paragraphes: [
           "Les textes, versions, références, manuscrits et documents de travail doivent être conservés avec leur statut, leur provenance et leur chronologie.",
         ],
       },
       {
-        tag: "04 · FORMATION",
+        tag: "05 · FORMATION",
         titre: "Transmission des méthodes",
         paragraphes: [
           "Les ressources et formations pourront être développées progressivement et annoncées lorsqu’elles seront effectivement disponibles.",
@@ -212,7 +224,7 @@ export const TRANSMISSION_BLOCS: PageBlocs = {
         },
         {
           titre: "Bibliothèque des Civilisations",
-          paragraphes: ["Composante architecturale distincte de la Bibliothèque générale des œuvres et archives."],
+          paragraphes: ["Composante architecturale distincte, dont l’identité et le rôle général sont établis. Le contenu détaillé et le catalogue restent à configurer sur la base de ressources vérifiées ; aucune collection ne doit être inventée."],
         },
       ],
       { tags: false },

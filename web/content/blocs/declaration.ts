@@ -59,7 +59,7 @@ export const DECLARATION_BLOCS: PageBlocs = {
       "auteur",
       "Auteur et qualité",
       "Sous l’en-tête",
-      "Gaudéric MAMBOU, Juriste, Chercheur indépendant en épistémologie juridique",
+      "Gaudéric MAMBOU — Juriste, Chercheur indépendant en épistémologie juridique",
     ),
     s(
       "embleme_alt",

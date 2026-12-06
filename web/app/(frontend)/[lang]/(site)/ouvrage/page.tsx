@@ -96,6 +96,8 @@ export default async function OuvragePage({ params }: Props) {
               <BoutonAchat offre={vente["tome-ii"]} libelle={t["tome_ii.bouton"]} tome="tome-ii" />
             </article>
           </div>
+          <h2 className="titre-h3">{t["extraits.titre"]}</h2>
+          <p className="lead">{t["extraits.chapeau"]}</p>
           <OuvrageLecteur
             tomes={recueils.map((r) => ({
               tome: r.tome,
@@ -114,6 +116,10 @@ export default async function OuvragePage({ params }: Props) {
             }}
           />
           <p className="note">{t["lecteur.note"]}</p>
+          <p className="lead reading-notice">{t["extraits.integralite"]}</p>
+          <Link className="btn-primary" href="/librairie">
+            {t["extraits.bouton"]}
+          </Link>
         </div>
       </div>
       <div className="major-section">

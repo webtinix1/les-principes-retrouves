@@ -141,7 +141,11 @@ export interface Config {
   globals: {
     'contenu-fronton': ContenuFronton;
     'contenu-accueil': ContenuAccueil;
+    'contenu-accueil-2': ContenuAccueil2;
+    'contenu-accueil-3': ContenuAccueil3;
+    'contenu-accueil-4': ContenuAccueil4;
     'contenu-manifeste': ContenuManifeste;
+    'contenu-manifeste-2': ContenuManifeste2;
     'contenu-declaration': ContenuDeclaration;
     'contenu-constitution': ContenuConstitution;
     'contenu-institution': ContenuInstitution;
@@ -154,6 +158,7 @@ export interface Config {
     'contenu-librairie-3': ContenuLibrairie3;
     'contenu-blog': ContenuBlog;
     'contenu-laboratoire': ContenuLaboratoire;
+    'contenu-laboratoire-2': ContenuLaboratoire2;
     'contenu-transmission': ContenuTransmission;
     'contenu-utilisateurs': ContenuUtilisateur;
     'contenu-utilisateurs-2': ContenuUtilisateurs2;
@@ -176,7 +181,11 @@ export interface Config {
   globalsSelect: {
     'contenu-fronton': ContenuFrontonSelect<false> | ContenuFrontonSelect<true>;
     'contenu-accueil': ContenuAccueilSelect<false> | ContenuAccueilSelect<true>;
+    'contenu-accueil-2': ContenuAccueil2Select<false> | ContenuAccueil2Select<true>;
+    'contenu-accueil-3': ContenuAccueil3Select<false> | ContenuAccueil3Select<true>;
+    'contenu-accueil-4': ContenuAccueil4Select<false> | ContenuAccueil4Select<true>;
     'contenu-manifeste': ContenuManifesteSelect<false> | ContenuManifesteSelect<true>;
+    'contenu-manifeste-2': ContenuManifeste2Select<false> | ContenuManifeste2Select<true>;
     'contenu-declaration': ContenuDeclarationSelect<false> | ContenuDeclarationSelect<true>;
     'contenu-constitution': ContenuConstitutionSelect<false> | ContenuConstitutionSelect<true>;
     'contenu-institution': ContenuInstitutionSelect<false> | ContenuInstitutionSelect<true>;
@@ -189,6 +198,7 @@ export interface Config {
     'contenu-librairie-3': ContenuLibrairie3Select<false> | ContenuLibrairie3Select<true>;
     'contenu-blog': ContenuBlogSelect<false> | ContenuBlogSelect<true>;
     'contenu-laboratoire': ContenuLaboratoireSelect<false> | ContenuLaboratoireSelect<true>;
+    'contenu-laboratoire-2': ContenuLaboratoire2Select<false> | ContenuLaboratoire2Select<true>;
     'contenu-transmission': ContenuTransmissionSelect<false> | ContenuTransmissionSelect<true>;
     'contenu-utilisateurs': ContenuUtilisateursSelect<false> | ContenuUtilisateursSelect<true>;
     'contenu-utilisateurs-2': ContenuUtilisateurs2Select<false> | ContenuUtilisateurs2Select<true>;
@@ -1907,6 +1917,137 @@ export interface ContenuAccueil {
   createdAt?: string | null;
 }
 /**
+ * Textes de la page /accueil. Un champ vidé fait revenir le texte d'origine.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-accueil-2".
+ */
+export interface ContenuAccueil2 {
+  id: string;
+  v74_editorial_surtitre?: string | null;
+  v74_editorial_titre?: string | null;
+  v74_editorial_chapeau?: string | null;
+  v74_editorial_introduction?: string | null;
+  v74_editorial_statuts?: string | null;
+  v74_blog_surtitre?: string | null;
+  v74_blog_titre?: string | null;
+  v74_blog_texte?: string | null;
+  v74_blog_vide?: string | null;
+  v74_blog_bouton_blog?: string | null;
+  v74_blog_bouton_carnet?: string | null;
+  v74_une_surtitre?: string | null;
+  v74_une_etiquette?: string | null;
+  v74_une_titre?: string | null;
+  v74_une_p1?: string | null;
+  v74_une_p2?: string | null;
+  v74_une_bouton?: string | null;
+  v74_une_citation_etiquette?: string | null;
+  v74_une_citation?: string | null;
+  v74_une_citation_note?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Textes de la page /accueil. Un champ vidé fait revenir le texte d'origine.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-accueil-3".
+ */
+export interface ContenuAccueil3 {
+  id: string;
+  v74_articles_surtitre?: string | null;
+  v74_articles_titre?: string | null;
+  v74_articles_chapeau?: string | null;
+  v74_articles_a1_etiquette?: string | null;
+  v74_articles_a1_titre?: string | null;
+  v74_articles_a1_texte?: string | null;
+  v74_articles_a1_lien?: string | null;
+  v74_articles_a2_etiquette?: string | null;
+  v74_articles_a2_titre?: string | null;
+  v74_articles_a2_texte?: string | null;
+  v74_articles_a2_lien?: string | null;
+  v74_articles_a3_etiquette?: string | null;
+  v74_articles_a3_titre?: string | null;
+  v74_articles_a3_texte?: string | null;
+  v74_articles_a3_lien?: string | null;
+  v74_articles_a4_etiquette?: string | null;
+  v74_articles_a4_titre?: string | null;
+  v74_articles_a4_texte?: string | null;
+  v74_articles_a4_lien?: string | null;
+  v74_articles_a5_etiquette?: string | null;
+  v74_articles_a5_titre?: string | null;
+  v74_articles_a5_texte?: string | null;
+  v74_articles_a5_lien?: string | null;
+  v74_articles_a6_etiquette?: string | null;
+  v74_articles_a6_titre?: string | null;
+  v74_articles_a6_texte?: string | null;
+  v74_articles_a6_lien?: string | null;
+  v74_science_surtitre?: string | null;
+  v74_science_titre?: string | null;
+  v74_science_introduction?: string | null;
+  v74_science_these?: string | null;
+  v74_science_precision?: string | null;
+  v74_science_question_repere?: string | null;
+  v74_science_question_titre?: string | null;
+  v74_science_question_texte?: string | null;
+  v74_science_chaine_repere?: string | null;
+  v74_science_chaine_titre?: string | null;
+  v74_science_chaine?: string | null;
+  v74_science_pied?: string | null;
+  v74_science_invitation?: string | null;
+  v74_science_bouton_note?: string | null;
+  v74_science_bouton_laboratoire?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Textes de la page /accueil. Un champ vidé fait revenir le texte d'origine.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-accueil-4".
+ */
+export interface ContenuAccueil4 {
+  id: string;
+  v74_diptyque_surtitre?: string | null;
+  v74_diptyque_note?: string | null;
+  v74_diptyque_fascicule_etiquette?: string | null;
+  v74_diptyque_fascicule_texte?: string | null;
+  v74_portes_surtitre?: string | null;
+  v74_portes_titre?: string | null;
+  v74_portes_p1_numero?: string | null;
+  v74_portes_p1_titre?: string | null;
+  v74_portes_p1_texte?: string | null;
+  v74_portes_p1_lien?: string | null;
+  v74_portes_p2_numero?: string | null;
+  v74_portes_p2_titre?: string | null;
+  v74_portes_p2_texte?: string | null;
+  v74_portes_p2_lien?: string | null;
+  v74_portes_p3_numero?: string | null;
+  v74_portes_p3_titre?: string | null;
+  v74_portes_p3_texte?: string | null;
+  v74_portes_p3_lien?: string | null;
+  v74_portes_p4_numero?: string | null;
+  v74_portes_p4_titre?: string | null;
+  v74_portes_p4_texte?: string | null;
+  v74_portes_p4_lien?: string | null;
+  v74_portes_chaine_1?: string | null;
+  v74_portes_chaine_2?: string | null;
+  v74_portes_chaine_3?: string | null;
+  v74_kongo_surtitre?: string | null;
+  v74_kongo_titre?: string | null;
+  v74_kongo_texte?: string | null;
+  v74_kongo_bouton?: string | null;
+  v74_lieu_surtitre?: string | null;
+  v74_lieu_titre?: string | null;
+  v74_lieu_chapeau?: string | null;
+  v74_lieu_texte?: string | null;
+  v74_lieu_signature_nom?: string | null;
+  v74_lieu_signature_fonction?: string | null;
+  v74_lieu_signature_lieu?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Textes de la page /manifeste. Un champ vidé fait revenir le texte d'origine.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2110,6 +2251,93 @@ export interface ContenuManifeste {
     };
     [k: string]: unknown;
   } | null;
+  genealogie_titre?: string | null;
+  genealogie_corps?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  decoloniser_titre?: string | null;
+  decoloniser_corps?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  locus_titre?: string | null;
+  locus_corps?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  relativisme_titre?: string | null;
+  relativisme_corps?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  formalisation_these?: string | null;
+  formalisation_complement?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Textes de la page /manifeste. Un champ vidé fait revenir le texte d'origine.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-manifeste-2".
+ */
+export interface ContenuManifeste2 {
+  id: string;
+  plans_titre?: string | null;
+  plans_ontologique_tag?: string | null;
+  plans_ontologique_titre?: string | null;
+  plans_ontologique_texte?: string | null;
+  plans_genese_tag?: string | null;
+  plans_genese_titre?: string | null;
+  plans_genese_texte?: string | null;
+  plans_reconstruction_tag?: string | null;
+  plans_reconstruction_titre?: string | null;
+  plans_reconstruction_texte?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2976,6 +3204,7 @@ export interface ContenuConcept {
   v16_livre_titre?: string | null;
   v16_livre_p1?: string | null;
   v16_livre_p2?: string | null;
+  v74_rubriques_sommaire?: string | null;
   /**
    * Trois plans à ne jamais confondre — cartes. Chaque carte porte une ancre de lien stable (/concepts#…) : ne pas modifier le champ « Ancre ».
    */
@@ -3051,6 +3280,17 @@ export interface ContenuConcept {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Une notion par ligne ; les notions d’une même rubrique se suivent et portent le même intitulé de rubrique (celui-ci alimente aussi le sommaire).
+   */
+  v74_rubriques?:
+    | {
+        rubrique?: string | null;
+        titre?: string | null;
+        texte?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3102,6 +3342,10 @@ export interface ContenuOuvrage {
   diptyque_tome_i?: string | null;
   diptyque_tome_ii?: string | null;
   diptyque_corpus?: string | null;
+  extraits_titre?: string | null;
+  extraits_chapeau?: string | null;
+  extraits_integralite?: string | null;
+  extraits_bouton?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3295,6 +3539,10 @@ export interface ContenuBlog {
    * Les mots entre accolades ({n}, {tome}…) sont remplacés automatiquement : à conserver.
    */
   article_par?: string | null;
+  index_regle?: string | null;
+  index_articles_titre?: string | null;
+  index_carnet_avant?: string | null;
+  index_carnet_lien?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3403,6 +3651,35 @@ export interface ContenuLaboratoire {
   createdAt?: string | null;
 }
 /**
+ * Textes de la page /laboratoire. Un champ vidé fait revenir le texte d'origine.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-laboratoire-2".
+ */
+export interface ContenuLaboratoire2 {
+  id: string;
+  v16_chaine_titre?: string | null;
+  v16_chaine_intro?: string | null;
+  v16_chaine_degradation_tag?: string | null;
+  v16_chaine_degradation_titre?: string | null;
+  v16_chaine_degradation_sequence?: string | null;
+  v16_chaine_degradation_texte?: string | null;
+  v16_chaine_fonction_tag?: string | null;
+  v16_chaine_fonction_titre?: string | null;
+  v16_chaine_fonction_sequence?: string | null;
+  v16_chaine_terme_1?: string | null;
+  v16_chaine_definition_1?: string | null;
+  v16_chaine_terme_2?: string | null;
+  v16_chaine_definition_2?: string | null;
+  v16_chaine_terme_3?: string | null;
+  v16_chaine_definition_3?: string | null;
+  v16_chaine_terme_4?: string | null;
+  v16_chaine_definition_4?: string | null;
+  v16_chaine_note?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Textes de la page /transmission. Un champ vidé fait revenir le texte d'origine.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3441,6 +3718,7 @@ export interface ContenuTransmission {
   v16_horizon_p1?: string | null;
   v16_horizon_p2?: string | null;
   v16_horizon_p3?: string | null;
+  v16_etat_texte?: string | null;
   /**
    * Les supports de transmission — cartes
    */
@@ -4509,6 +4787,131 @@ export interface ContenuAccueilSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-accueil-2_select".
+ */
+export interface ContenuAccueil2Select<T extends boolean = true> {
+  v74_editorial_surtitre?: T;
+  v74_editorial_titre?: T;
+  v74_editorial_chapeau?: T;
+  v74_editorial_introduction?: T;
+  v74_editorial_statuts?: T;
+  v74_blog_surtitre?: T;
+  v74_blog_titre?: T;
+  v74_blog_texte?: T;
+  v74_blog_vide?: T;
+  v74_blog_bouton_blog?: T;
+  v74_blog_bouton_carnet?: T;
+  v74_une_surtitre?: T;
+  v74_une_etiquette?: T;
+  v74_une_titre?: T;
+  v74_une_p1?: T;
+  v74_une_p2?: T;
+  v74_une_bouton?: T;
+  v74_une_citation_etiquette?: T;
+  v74_une_citation?: T;
+  v74_une_citation_note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-accueil-3_select".
+ */
+export interface ContenuAccueil3Select<T extends boolean = true> {
+  v74_articles_surtitre?: T;
+  v74_articles_titre?: T;
+  v74_articles_chapeau?: T;
+  v74_articles_a1_etiquette?: T;
+  v74_articles_a1_titre?: T;
+  v74_articles_a1_texte?: T;
+  v74_articles_a1_lien?: T;
+  v74_articles_a2_etiquette?: T;
+  v74_articles_a2_titre?: T;
+  v74_articles_a2_texte?: T;
+  v74_articles_a2_lien?: T;
+  v74_articles_a3_etiquette?: T;
+  v74_articles_a3_titre?: T;
+  v74_articles_a3_texte?: T;
+  v74_articles_a3_lien?: T;
+  v74_articles_a4_etiquette?: T;
+  v74_articles_a4_titre?: T;
+  v74_articles_a4_texte?: T;
+  v74_articles_a4_lien?: T;
+  v74_articles_a5_etiquette?: T;
+  v74_articles_a5_titre?: T;
+  v74_articles_a5_texte?: T;
+  v74_articles_a5_lien?: T;
+  v74_articles_a6_etiquette?: T;
+  v74_articles_a6_titre?: T;
+  v74_articles_a6_texte?: T;
+  v74_articles_a6_lien?: T;
+  v74_science_surtitre?: T;
+  v74_science_titre?: T;
+  v74_science_introduction?: T;
+  v74_science_these?: T;
+  v74_science_precision?: T;
+  v74_science_question_repere?: T;
+  v74_science_question_titre?: T;
+  v74_science_question_texte?: T;
+  v74_science_chaine_repere?: T;
+  v74_science_chaine_titre?: T;
+  v74_science_chaine?: T;
+  v74_science_pied?: T;
+  v74_science_invitation?: T;
+  v74_science_bouton_note?: T;
+  v74_science_bouton_laboratoire?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-accueil-4_select".
+ */
+export interface ContenuAccueil4Select<T extends boolean = true> {
+  v74_diptyque_surtitre?: T;
+  v74_diptyque_note?: T;
+  v74_diptyque_fascicule_etiquette?: T;
+  v74_diptyque_fascicule_texte?: T;
+  v74_portes_surtitre?: T;
+  v74_portes_titre?: T;
+  v74_portes_p1_numero?: T;
+  v74_portes_p1_titre?: T;
+  v74_portes_p1_texte?: T;
+  v74_portes_p1_lien?: T;
+  v74_portes_p2_numero?: T;
+  v74_portes_p2_titre?: T;
+  v74_portes_p2_texte?: T;
+  v74_portes_p2_lien?: T;
+  v74_portes_p3_numero?: T;
+  v74_portes_p3_titre?: T;
+  v74_portes_p3_texte?: T;
+  v74_portes_p3_lien?: T;
+  v74_portes_p4_numero?: T;
+  v74_portes_p4_titre?: T;
+  v74_portes_p4_texte?: T;
+  v74_portes_p4_lien?: T;
+  v74_portes_chaine_1?: T;
+  v74_portes_chaine_2?: T;
+  v74_portes_chaine_3?: T;
+  v74_kongo_surtitre?: T;
+  v74_kongo_titre?: T;
+  v74_kongo_texte?: T;
+  v74_kongo_bouton?: T;
+  v74_lieu_surtitre?: T;
+  v74_lieu_titre?: T;
+  v74_lieu_chapeau?: T;
+  v74_lieu_texte?: T;
+  v74_lieu_signature_nom?: T;
+  v74_lieu_signature_fonction?: T;
+  v74_lieu_signature_lieu?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "contenu-manifeste_select".
  */
 export interface ContenuManifesteSelect<T extends boolean = true> {
@@ -4540,6 +4943,35 @@ export interface ContenuManifesteSelect<T extends boolean = true> {
   examen_corps?: T;
   universel_titre?: T;
   universel_corps?: T;
+  genealogie_titre?: T;
+  genealogie_corps?: T;
+  decoloniser_titre?: T;
+  decoloniser_corps?: T;
+  locus_titre?: T;
+  locus_corps?: T;
+  relativisme_titre?: T;
+  relativisme_corps?: T;
+  formalisation_these?: T;
+  formalisation_complement?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-manifeste-2_select".
+ */
+export interface ContenuManifeste2Select<T extends boolean = true> {
+  plans_titre?: T;
+  plans_ontologique_tag?: T;
+  plans_ontologique_titre?: T;
+  plans_ontologique_texte?: T;
+  plans_genese_tag?: T;
+  plans_genese_titre?: T;
+  plans_genese_texte?: T;
+  plans_reconstruction_tag?: T;
+  plans_reconstruction_titre?: T;
+  plans_reconstruction_texte?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -4789,6 +5221,7 @@ export interface ContenuConceptsSelect<T extends boolean = true> {
   v16_livre_titre?: T;
   v16_livre_p1?: T;
   v16_livre_p2?: T;
+  v74_rubriques_sommaire?: T;
   v16_plans?:
     | T
     | {
@@ -4849,6 +5282,14 @@ export interface ContenuConceptsSelect<T extends boolean = true> {
         texte?: T;
         id?: T;
       };
+  v74_rubriques?:
+    | T
+    | {
+        rubrique?: T;
+        titre?: T;
+        texte?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -4898,6 +5339,10 @@ export interface ContenuOuvrageSelect<T extends boolean = true> {
   diptyque_tome_i?: T;
   diptyque_tome_ii?: T;
   diptyque_corpus?: T;
+  extraits_titre?: T;
+  extraits_chapeau?: T;
+  extraits_integralite?: T;
+  extraits_bouton?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -5044,6 +5489,10 @@ export interface ContenuBlogSelect<T extends boolean = true> {
   index_lire?: T;
   article_retour?: T;
   article_par?: T;
+  index_regle?: T;
+  index_articles_titre?: T;
+  index_carnet_avant?: T;
+  index_carnet_lien?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -5140,6 +5589,33 @@ export interface ContenuLaboratoireSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-laboratoire-2_select".
+ */
+export interface ContenuLaboratoire2Select<T extends boolean = true> {
+  v16_chaine_titre?: T;
+  v16_chaine_intro?: T;
+  v16_chaine_degradation_tag?: T;
+  v16_chaine_degradation_titre?: T;
+  v16_chaine_degradation_sequence?: T;
+  v16_chaine_degradation_texte?: T;
+  v16_chaine_fonction_tag?: T;
+  v16_chaine_fonction_titre?: T;
+  v16_chaine_fonction_sequence?: T;
+  v16_chaine_terme_1?: T;
+  v16_chaine_definition_1?: T;
+  v16_chaine_terme_2?: T;
+  v16_chaine_definition_2?: T;
+  v16_chaine_terme_3?: T;
+  v16_chaine_definition_3?: T;
+  v16_chaine_terme_4?: T;
+  v16_chaine_definition_4?: T;
+  v16_chaine_note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "contenu-transmission_select".
  */
 export interface ContenuTransmissionSelect<T extends boolean = true> {
@@ -5174,6 +5650,7 @@ export interface ContenuTransmissionSelect<T extends boolean = true> {
   v16_horizon_p1?: T;
   v16_horizon_p2?: T;
   v16_horizon_p3?: T;
+  v16_etat_texte?: T;
   v16_supports?:
     | T
     | {
