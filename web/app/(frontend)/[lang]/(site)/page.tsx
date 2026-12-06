@@ -5,6 +5,7 @@ import { CarteArticle } from "@/components/blog/carte-article";
 import "@/components/blog/blog.css";
 import { pageMetadata, JsonLd, organizationJsonLd, siteWebJsonLd } from "@/lib/seo";
 import { langueDe } from "@/lib/i18n-serveur";
+import { VitrineFronton, CampagneFronton } from "@/components/fronton/sections-v74";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -71,6 +72,8 @@ export default async function Fronton({ params }: Props) {
           />
         </div>
       </div>
+      <VitrineFronton />
+      <CampagneFronton />
       {une.length > 0 && (
         <section className="fronton-blog" aria-labelledby="fronton-blog-titre">
           <div className="wrap">
