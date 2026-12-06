@@ -74,11 +74,7 @@ export default async function DeclarationPage({ params }: Props) {
           </BlocProseV16>
           <div className="thesis">{t["sigma.these"]}</div>
           <BlocProseV16 cle="declaration.sigma.suite">
-            <p>
-              La pyramide de Maât–Σ exprime l’Architecture Préalable d’Intelligibilité. Elle ne doit être confondue ni
-              avec le Cycle de Reconstitution Génétique de l’Intelligibilité, ni avec la Méthode M, qui intervient
-              dans le mouvement reconstructif.
-            </p>
+            <p>La pyramide de Maât–Σ exprime l’Architecture Préalable d’Intelligibilité. Elle ne doit être confondue ni avec la Chaîne Reconstructive de la Genèse de l’Intelligibilité, ni avec la Méthode M, qui intervient dans le mouvement reconstructif.</p>
           </BlocProseV16>
 
           <h2 className="titre-h3">{t["restauration.titre"]}</h2>

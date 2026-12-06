@@ -17,6 +17,7 @@ const TOME_II = "Carte « Tome II »";
 const LECTEUR =
   "Lecteur « Choisir un texte » — les textes eux-mêmes (extraits et lectures intégrales) se modifient dans Ouvrage › Textes des tomes";
 const DIPTYQUE = "Section finale « Le diptyque »";
+const V74_EXTRAITS = "Section « Découvrir les ouvrages — extraits choisis »";
 
 /**
  * Textes de la page Les ouvrages (/ouvrage), prototype maître V16. Les textes
@@ -168,6 +169,30 @@ export const OUVRAGE_BLOCS: PageBlocs = {
       "Paragraphe final",
       DIPTYQUE,
       "Ces deux ouvrages forment le premier corpus public du programme encyclopédique. Ils ne prétendent pas épuiser les domaines auxquels la recherche pourra ultérieurement s’étendre.",
+    ),
+    s(
+      "extraits.titre",
+      "Titre de section",
+      V74_EXTRAITS,
+      "Découvrir les ouvrages — extraits choisis",
+    ),
+    s(
+      "extraits.chapeau",
+      "Chapeau",
+      V74_EXTRAITS,
+      "Les passages ci-dessous sont des extraits choisis dans les textes des ouvrages. Ils ont été délimités pour préserver une unité de lecture et donner à voir la démarche propre à chaque volume. Ils ne constituent ni les chapitres complets ni les textes intégraux.",
+    ),
+    s(
+      "extraits.integralite",
+      "Mention sous les extraits",
+      V74_EXTRAITS,
+      "Pour consulter l’intégralité des démonstrations, des chapitres et des conclusions, veuillez vous reporter aux éditions numériques complètes.",
+    ),
+    s(
+      "extraits.bouton",
+      "Bouton (vers la librairie)",
+      V74_EXTRAITS,
+      "Consulter les modalités d’acquisition",
     ),
   ],
 };

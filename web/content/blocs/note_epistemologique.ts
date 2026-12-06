@@ -77,7 +77,7 @@ export const NOTE_EPISTEMOLOGIQUE_BLOCS: PageBlocs = {
     s("ordre.titre", "Intertitre", S2, "2. L’ordre ontologique : l’architecture de la manifestation"),
     s("ordre.formule", "Formule", S2, "Σ → (π₁ ↔ π₂) → (V ↔ F) → S → K"),
     r("ordre.corps", "Texte après la formule", S2),
-    s("crgi.titre", "Intertitre", S3, "3. Le CRGI : la genèse des opérations de connaissance"),
+    s("crgi.titre", "Intertitre", S3, "3. La Chaîne reconstructive : la genèse des opérations de connaissance"),
     r("crgi.intro", "Texte avant la formule", S3),
     s(
       "crgi.formule",

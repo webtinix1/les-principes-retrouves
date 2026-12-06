@@ -1,12 +1,16 @@
 import Link from "@/components/lien";
 import { BlocV16 } from "@/components/v16/bloc-v16";
 import { getListe, getTextes } from "@/lib/contenu";
+import { CarteArticle } from "@/components/blog/carte-article";
+import { getArticlesUne } from "@/lib/blog";
 import { getNavigation } from "@/lib/navigation-textes";
 import { pageMetadata } from "@/lib/seo";
 import { langueDe } from "@/lib/i18n-serveur";
 
 type Props = { params: Promise<{ lang: string }> };
 import "./accueil.css";
+import "./accueil-v74.css";
+import "@/components/blog/blog.css";
 
 export const revalidate = 3600;
 
@@ -29,7 +33,13 @@ type Tome = {
 /** L'Accueil — conforme au prototype maître V16 (section « page-accueil »). */
 export default async function Accueil({ params }: Props) {
   const langue = await langueDe(params);
-  const [t, tomes, nav] = await Promise.all([getTextes("accueil", langue), getListe<Tome>("accueil.tomes", langue), getNavigation(langue)]);
+  const [t, tomes, nav, une, textesBlog] = await Promise.all([
+    getTextes("accueil", langue),
+    getListe<Tome>("accueil.tomes", langue),
+    getNavigation(langue),
+    getArticlesUne(langue),
+    getTextes("blog", langue),
+  ]);
   return (
     <section className="page fade" id="page-accueil">
       <div className="fronton-bottom">
@@ -56,6 +66,261 @@ export default async function Accueil({ params }: Props) {
           </div>
         </div>
       </div>
+
+      <section className="home-editorial content">
+        <div className="wrap">
+          <div className="kicker">{t["v74_editorial.surtitre"]}</div>
+          <h2>{t["v74_editorial.titre"]}</h2>
+          <p className="lead">{t["v74_editorial.chapeau"]}</p>
+          <p className="home-intro">{t["v74_editorial.introduction"]}</p>
+          <div className="status-key">{t["v74_editorial.statuts"]}</div>
+        </div>
+      </section>
+
+      <section aria-labelledby="home-blog-title" className="blog-teaser content">
+        <div className="blog-teaser-inner">
+          <div className="v25-overline" style={{ color: "#765400" }}>
+            {t["v74_blog.surtitre"]}
+          </div>
+          <h2 id="home-blog-title">{t["v74_blog.titre"]}</h2>
+          <p>{t["v74_blog.texte"]}</p>
+          <div className="blog-feed" id="home-blog-latest">
+            {une.length === 0 ? (
+              <div className="blog-empty">{t["v74_blog.vide"]}</div>
+            ) : (
+              <div className="blog-grille">
+                {une.map((a) => (
+                  <CarteArticle key={a.slug} article={a} lire={textesBlog["index.lire"]} langue={langue} />
+                ))}
+              </div>
+            )}
+          </div>
+          <p>
+            <Link className="btn" href="/blog">
+              {t["v74_blog.bouton_blog"]}
+            </Link>{" "}
+            <Link className="btn secondary" href="/carnet">
+              {t["v74_blog.bouton_carnet"]}
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="home-featured major-section">
+        <div className="wrap">
+          <div className="kicker">{t["v74_une.surtitre"]}</div>
+          <article className="feature-article">
+            <div className="feature-copy">
+              <div className="tag">{t["v74_une.etiquette"]}</div>
+              <h2>{t["v74_une.titre"]}</h2>
+              <p>{t["v74_une.p1"]}</p>
+              <p>{t["v74_une.p2"]}</p>
+              <Link className="btn" href="/manifeste">
+                {t["v74_une.bouton"]}
+              </Link>
+            </div>
+            <div className="feature-quote">
+              <span>{t["v74_une.citation_etiquette"]}</span>
+              <strong>{t["v74_une.citation"]}</strong>
+              <small>{t["v74_une.citation_note"]}</small>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section className="home-articles content">
+        <div className="wrap">
+          <div className="kicker">{t["v74_articles.surtitre"]}</div>
+          <h2>{t["v74_articles.titre"]}</h2>
+          <p className="lead">{t["v74_articles.chapeau"]}</p>
+          <div className="editorial-grid">
+            <article className="editorial-card">
+              <div className="tag">{t["v74_articles.a1_etiquette"]}</div>
+              <h3>{t["v74_articles.a1_titre"]}</h3>
+              <p>{t["v74_articles.a1_texte"]}</p>
+              <Link className="text-link" href="/concepts">
+                {t["v74_articles.a1_lien"]}
+              </Link>
+            </article>
+            <article className="editorial-card">
+              <div className="tag">{t["v74_articles.a2_etiquette"]}</div>
+              <h3>{t["v74_articles.a2_titre"]}</h3>
+              <p>{t["v74_articles.a2_texte"]}</p>
+              <Link className="text-link" href="/concepts">
+                {t["v74_articles.a2_lien"]}
+              </Link>
+            </article>
+            <article className="editorial-card">
+              <div className="tag">{t["v74_articles.a3_etiquette"]}</div>
+              <h3>{t["v74_articles.a3_titre"]}</h3>
+              <p>{t["v74_articles.a3_texte"]}</p>
+              <Link className="text-link" href="/concepts">
+                {t["v74_articles.a3_lien"]}
+              </Link>
+            </article>
+            <article className="editorial-card">
+              <div className="tag">{t["v74_articles.a4_etiquette"]}</div>
+              <h3>{t["v74_articles.a4_titre"]}</h3>
+              <p>{t["v74_articles.a4_texte"]}</p>
+              <Link className="text-link" href="/concepts">
+                {t["v74_articles.a4_lien"]}
+              </Link>
+            </article>
+            <article className="editorial-card">
+              <div className="tag">{t["v74_articles.a5_etiquette"]}</div>
+              <h3>{t["v74_articles.a5_titre"]}</h3>
+              <p>{t["v74_articles.a5_texte"]}</p>
+              <Link className="text-link" href="/note-epistemologique">
+                {t["v74_articles.a5_lien"]}
+              </Link>
+            </article>
+            <article className="editorial-card">
+              <div className="tag">{t["v74_articles.a6_etiquette"]}</div>
+              <h3>{t["v74_articles.a6_titre"]}</h3>
+              <p>{t["v74_articles.a6_texte"]}</p>
+              <Link className="text-link" href="/declin">
+                {t["v74_articles.a6_lien"]}
+              </Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="v36-meta-title" className="home-metamoderne v25-science" id="accueil-science-metamoderne">
+        <div className="v25-science-shell">
+          <header className="v25-science-hero">
+            <div className="v25-overline">{t["v74_science.surtitre"]}</div>
+            <h2 id="v36-meta-title">{t["v74_science.titre"]}</h2>
+            <p className="v25-science-intro">{t["v74_science.introduction"]}</p>
+            <div className="v25-thesis">{t["v74_science.these"]}</div>
+            <p className="v25-provocation-note">{t["v74_science.precision"]}</p>
+          </header>
+          <div className="v25-science-body">
+            <section className="v25-measure-question">
+              <div className="v25-index">{t["v74_science.question_repere"]}</div>
+              <h3>{t["v74_science.question_titre"]}</h3>
+              <p>{t["v74_science.question_texte"]}</p>
+            </section>
+            <section className="v25-measure-chain">
+              <div className="v25-index">{t["v74_science.chaine_repere"]}</div>
+              <p className="v25-chain-label">{t["v74_science.chaine_titre"]}</p>
+              <div className="v25-chain">{t["v74_science.chaine"]}</div>
+            </section>
+            <footer className="v25-science-footer">
+              <p>{t["v74_science.pied"]}</p>
+              <p className="v25-invitation">{t["v74_science.invitation"]}</p>
+              <div className="v25-science-actions">
+                <Link className="btn" href="/note-epistemologique">
+                  {t["v74_science.bouton_note"]}
+                </Link>
+                <Link className="btn secondary" href="/laboratoire">
+                  {t["v74_science.bouton_laboratoire"]}
+                </Link>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-diptych major-section">
+        <div className="wrap">
+          <div className="kicker">{t["v74_diptyque.surtitre"]}</div>
+          <h2>{t["diptyque_fondateur.titre"]}</h2>
+          <div className="grid book-grid">
+            {tomes.map((tome, i) => (
+              <article className="card book-card" key={i}>
+                <div className="tag">{tome.etiquette}</div>
+                <h3>{tome.titre}</h3>
+                <p>{tome.texte}</p>
+                <Link className={i === 0 ? "btn" : "btn secondary"} href={tome.lien || "/ouvrage"}>
+                  {tome.bouton}
+                </Link>
+              </article>
+            ))}
+          </div>
+          <p className="editorial-note">{t["v74_diptyque.note"]}</p>
+          <p className="editorial-note fascicule-inline-link">
+            <strong>{t["v74_diptyque.fascicule_etiquette"]}</strong> {t["v74_diptyque.fascicule_texte"]}
+          </p>
+        </div>
+      </section>
+
+      <section className="home-cartouches content">
+        <div className="wrap">
+          <div className="kicker">{t["v74_portes.surtitre"]}</div>
+          <h2>{t["v74_portes.titre"]}</h2>
+          <div className="cartouche-grid">
+            <article className="cartouche">
+              <span>{t["v74_portes.p1_numero"]}</span>
+              <h3>{t["v74_portes.p1_titre"]}</h3>
+              <p>{t["v74_portes.p1_texte"]}</p>
+              <Link className="text-link" href="/laboratoire">
+                {t["v74_portes.p1_lien"]}
+              </Link>
+            </article>
+            <article className="cartouche">
+              <span>{t["v74_portes.p2_numero"]}</span>
+              <h3>{t["v74_portes.p2_titre"]}</h3>
+              <p>{t["v74_portes.p2_texte"]}</p>
+              <Link className="text-link" href="/concepts">
+                {t["v74_portes.p2_lien"]}
+              </Link>
+            </article>
+            <article className="cartouche">
+              <span>{t["v74_portes.p3_numero"]}</span>
+              <h3>{t["v74_portes.p3_titre"]}</h3>
+              <p>{t["v74_portes.p3_texte"]}</p>
+              <Link className="text-link" href="/institution">
+                {t["v74_portes.p3_lien"]}
+              </Link>
+            </article>
+            <article className="cartouche">
+              <span>{t["v74_portes.p4_numero"]}</span>
+              <h3>{t["v74_portes.p4_titre"]}</h3>
+              <p>{t["v74_portes.p4_texte"]}</p>
+              <Link className="text-link" href="/transmission">
+                {t["v74_portes.p4_lien"]}
+              </Link>
+            </article>
+          </div>
+          <div className="institutional-chain home-chain">
+            <span>{t["v74_portes.chaine_1"]}</span>
+            <b>→</b>
+            <span>{t["v74_portes.chaine_2"]}</span>
+            <b>→</b>
+            <span>{t["v74_portes.chaine_3"]}</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-kongo major-section">
+        <div className="wrap">
+          <div className="kicker">{t["v74_kongo.surtitre"]}</div>
+          <h2>{t["v74_kongo.titre"]}</h2>
+          <p>{t["v74_kongo.texte"]}</p>
+          <Link className="btn" href="/kongo-kemet">
+            {t["v74_kongo.bouton"]}
+          </Link>
+        </div>
+      </section>
+
+      <section className="home-place content">
+        <div className="wrap">
+          <div className="kicker">{t["v74_lieu.surtitre"]}</div>
+          <h2>{t["v74_lieu.titre"]}</h2>
+          <p className="lead">{t["v74_lieu.chapeau"]}</p>
+          <p>{t["v74_lieu.texte"]}</p>
+          <p className="home-signature">
+            <strong>{t["v74_lieu.signature_nom"]}</strong>
+            <br />
+            {t["v74_lieu.signature_fonction"]}
+            <br />
+            {t["v74_lieu.signature_lieu"]}
+          </p>
+        </div>
+      </section>
+
+      {/* Sections de l’Accueil précédent absentes de la maquette V74 : conservées en l’état. */}
       <div className="content">
         <div className="wrap">
           <p className="lead">{t["introduction.lead"]}</p>
@@ -145,26 +410,6 @@ export default async function Accueil({ params }: Props) {
             <Link className="bouton-natif" href="/note-epistemologique">
               {t["science.bouton"]}
             </Link>
-          </div>
-
-          <h2 className="titre-h3">{t["diptyque_fondateur.titre"]}</h2>
-          <div className="grid">
-            {tomes.map((tome, i) => (
-              <article className="card" key={i}>
-                <div className="tag">{tome.etiquette}</div>
-                {tome.designation ? <p className="author-designation">{tome.designation}</p> : null}
-                <h3>{tome.titre}</h3>
-                <p>{tome.texte}</p>
-                {tome.signature ? (
-                  <p>
-                    <strong>{tome.signature}</strong>
-                  </p>
-                ) : null}
-                <Link className="bouton-natif" href={tome.lien || "/ouvrage"}>
-                  {tome.bouton}
-                </Link>
-              </article>
-            ))}
           </div>
 
           <div className="band">

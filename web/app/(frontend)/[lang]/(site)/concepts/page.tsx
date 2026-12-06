@@ -20,14 +20,17 @@ export async function generateMetadata({ params }: Props) {
  */
 export default async function ConceptsPage({ params }: Props) {
   const langue = await langueDe(params);
-  const [t, plans, socle, mesure, juridique, operateurs] = await Promise.all([
+  const [t, rubriques, plans, socle, mesure, juridique, operateurs] = await Promise.all([
     getTextes("concepts", langue),
+    getListe<{ rubrique: string; titre: string; texte: string }>("concepts.v74_rubriques", langue),
     getListe<CarteV16>("concepts.v16_plans", langue),
     getListe<CarteV16>("concepts.v16_socle", langue),
     getListe<CarteV16>("concepts.v16_mesure", langue),
     getListe<CarteV16>("concepts.v16_juridique", langue),
     getListe<{ terme: string; texte: string }>("concepts.v16_operateurs", langue),
   ]);
+
+  const noms = [...new Set(rubriques.map((r) => r.rubrique))];
 
   return (
     <section className="page fade" id="page-concepts">
@@ -41,6 +44,30 @@ export default async function ConceptsPage({ params }: Props) {
       <div className="content">
         <div className="wrap">
           <p className="lead">{t["v16_ouverture.chapeau"]}</p>
+
+          <nav aria-label={t["v74_rubriques.sommaire"]} className="v74-sommaire">
+            <strong>{t["v74_rubriques.sommaire"]}</strong>
+            <ol>
+              {noms.map((nom, i) => (
+                <li key={nom}>
+                  <a href={`#rubrique-${i + 1}`}>{nom}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          {noms.map((nom, i) => (
+            <section id={`rubrique-${i + 1}`} key={nom}>
+              <h2 className="titre-h3">{nom}</h2>
+              {rubriques
+                .filter((r) => r.rubrique === nom)
+                .map((r, j) => (
+                  <div key={j}>
+                    <h3>{r.titre}</h3>
+                    <p>{r.texte}</p>
+                  </div>
+                ))}
+            </section>
+          ))}
 
           <h2 className="titre-h3">{t["v16_plans.titre"]}</h2>
           <GrilleCartes cartes={plans} />

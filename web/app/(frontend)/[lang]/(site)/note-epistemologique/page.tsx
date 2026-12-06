@@ -75,11 +75,7 @@ export default async function NoteEpistemologiquePage({ params }: Props) {
 
           <h2 className="titre-h3">{t["crgi.titre"]}</h2>
           <BlocProseV16 cle="note_epistemologique.crgi.intro">
-            <p>
-              La pyramide expose l’Architecture Préalable. Le Cycle de Reconstitution Génétique de l’Intelligibilité
-              (CRGI) remplit une autre fonction : il restitue les opérations par lesquelles une connaissance se
-              constitue.
-            </p>
+            <p>La pyramide expose l’Architecture Préalable. La Chaîne Reconstructive de la Genèse de l’Intelligibilité remplit une autre fonction : il restitue les opérations par lesquelles une connaissance se constitue.</p>
           </BlocProseV16>
           <div className="equation">{t["crgi.formule"]}</div>
           <BlocProseV16 cle="note_epistemologique.crgi.suite">

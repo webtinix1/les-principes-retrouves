@@ -45,7 +45,7 @@ export const INSTITUTION_BLOCS: PageBlocs = {
     ),
 
     s("institution.entete.eyebrow", "Surtitre", ENTETE, "Institution et programme de recherche"),
-    s("institution.entete.titre", "Titre principal (H1)", ENTETE, "Institut de Brazzaville — École de pensée"),
+    s("institution.entete.titre", "Titre principal (H1)", ENTETE, "Institut de Brazzaville — École de pensée de Brazzaville"),
     s(
       "institution.entete.intro",
       "Phrase d’introduction",
@@ -56,7 +56,7 @@ export const INSTITUTION_BLOCS: PageBlocs = {
       "institution.entete.auteur",
       "Désignation de l’auteur (sous l’en-tête)",
       ENTETE,
-      "Gaudéric MAMBOU, Juriste, Chercheur indépendant en épistémologie juridique",
+      "Gaudéric MAMBOU — Juriste, Chercheur indépendant en épistémologie juridique",
     ),
     s(
       "institution.entete.embleme_alt",

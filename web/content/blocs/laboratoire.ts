@@ -13,6 +13,7 @@ const OPS = "La matrice de Maât et ses opérateurs";
 const CASC = "La cascade entropique appliquée à l’ordre juridique";
 const GUIDE = "Le Guide technique d’invocation";
 const DEM = "Fin de page — De l’observation à la reconstruction";
+const CHAINE = "La chaîne fonctionnelle de Maât et sa dynamique opposée : Isfet";
 
 /** Textes de la page « Le Laboratoire » (prototype maître V16). */
 export const LABORATOIRE_BLOCS: PageBlocs = {
@@ -159,6 +160,114 @@ export const LABORATOIRE_BLOCS: PageBlocs = {
       "Paragraphe 3",
       DEM,
       "La nécessité d’une intervention ne crée pas, à elle seule, une compétence juridictionnelle. Toute proposition d’action positive demeure conditionnée par le droit applicable, le contradictoire, la motivation, la proportionnalité et la non-substitution.",
+    ),
+    s(
+      "laboratoire.v16_chaine.titre",
+      "Titre de section",
+      CHAINE,
+      "La chaîne fonctionnelle de Maât et sa dynamique opposée : Isfet",
+    ),
+    s(
+      "laboratoire.v16_chaine.intro",
+      "Paragraphe d’introduction",
+      CHAINE,
+      "La matrice distingue deux dynamiques complémentaires : le processus de dégradation de l’ordre et la chaîne fonctionnelle de sa restauration. Isfet désigne ici le terme de la dynamique de désordre ; il constitue le vis-à-vis de Maât dans cette présentation.",
+    ),
+    s(
+      "laboratoire.v16_chaine.degradation_tag",
+      "Carte 1 — surtitre",
+      CHAINE,
+      "DYNAMIQUE DE DÉGRADATION — ISFET",
+    ),
+    s(
+      "laboratoire.v16_chaine.degradation_titre",
+      "Carte 1 — titre",
+      CHAINE,
+      "De l’atteinte à la désorganisation",
+    ),
+    s(
+      "laboratoire.v16_chaine.degradation_sequence",
+      "Carte 1 — séquence",
+      CHAINE,
+      "Injustice → Incorrection → Dysfonctionnement → Désordre → Isfet",
+    ),
+    s(
+      "laboratoire.v16_chaine.degradation_texte",
+      "Carte 1 — texte",
+      CHAINE,
+      "Cette séquence décrit l’enchaînement par lequel l’atteinte à l’ordre se prolonge en défaut de correction, puis en dysfonctionnement et en désordre.",
+    ),
+    s(
+      "laboratoire.v16_chaine.fonction_tag",
+      "Carte 2 — surtitre",
+      CHAINE,
+      "CHAÎNE FONCTIONNELLE — MAÂT",
+    ),
+    s(
+      "laboratoire.v16_chaine.fonction_titre",
+      "Carte 2 — titre",
+      CHAINE,
+      "De la mise en œuvre à la restauration",
+    ),
+    s(
+      "laboratoire.v16_chaine.fonction_sequence",
+      "Carte 2 — séquence",
+      CHAINE,
+      "Maât → Ir Maât → Oupet → Serekh → Restauration de l’ordre",
+    ),
+    s(
+      "laboratoire.v16_chaine.terme_1",
+      "Carte 2 — terme 1 (en gras)",
+      CHAINE,
+      "Maât :",
+    ),
+    s(
+      "laboratoire.v16_chaine.definition_1",
+      "Carte 2 — définition 1",
+      CHAINE,
+      "principe constitutif de l’ordre juste, de la vérité, de la rectitude et de la cohérence.",
+    ),
+    s(
+      "laboratoire.v16_chaine.terme_2",
+      "Carte 2 — terme 2 (en gras)",
+      CHAINE,
+      "Ir Maât :",
+    ),
+    s(
+      "laboratoire.v16_chaine.definition_2",
+      "Carte 2 — définition 2",
+      CHAINE,
+      "mise en pratique du principe.",
+    ),
+    s(
+      "laboratoire.v16_chaine.terme_3",
+      "Carte 2 — terme 3 (en gras)",
+      CHAINE,
+      "Oupet :",
+    ),
+    s(
+      "laboratoire.v16_chaine.definition_3",
+      "Carte 2 — définition 3",
+      CHAINE,
+      "mission ou charge fonctionnelle à laquelle se rattache une responsabilité.",
+    ),
+    s(
+      "laboratoire.v16_chaine.terme_4",
+      "Carte 2 — terme 4 (en gras)",
+      CHAINE,
+      "Serekh :",
+    ),
+    s(
+      "laboratoire.v16_chaine.definition_4",
+      "Carte 2 — définition 4",
+      CHAINE,
+      "fonction de prise en charge du tort et de redressement en vue de restaurer l’ordre atteint.",
+    ),
+    s(
+      "laboratoire.v16_chaine.note",
+      "Note sous les deux cartes",
+      CHAINE,
+      "Cette matrice est historiquement kémitique ; sa formalisation opératoire et l’articulation de ces chaînes relèvent de la présente recherche. Elles ne reproduisent pas une théorie juridictionnelle antique sous cette forme.",
     ),
   ],
   listes: [
