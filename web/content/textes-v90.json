@@ -1,0 +1,414 @@
+{
+ "simples": {
+  "accueil.v74_kongo.texte": "La formation politique du Royaume du Kongo, généralement située autour du XIVe siècle de notre ère, ne marque pas le commencement de l’histoire humaine et matérielle de cet espace. Le programme Kongo–Kemet assume une thèse directrice de reconstruction civilisationnelle ; les relations historiques particulières sont établies à partir des corpus et des méthodes propres à chaque discipline."
+ },
+ "riches": {},
+ "listes": {
+  "concepts.v74_rubriques": [
+   {
+    "de": 0,
+    "valeurs": {
+     "rubrique": "I. FONDEMENTS DE L’INTELLIGIBILITÉ",
+     "titre": "Maât et le Substratum Commun",
+     "texte": "Maât est abordée comme principe d’intelligibilité : elle permet de rechercher les relations et les conditions communes qui rendent le réel compréhensible. Σ en constitue la formalisation dans l’architecture des Principes retrouvés. Le Substratum Commun ne désigne pas une uniformité des choses, mais le niveau auquel leurs différences peuvent être comprises dans une relation structurante."
+    }
+   },
+   {
+    "de": 1,
+    "valeurs": {
+     "rubrique": "I. FONDEMENTS DE L’INTELLIGIBILITÉ",
+     "titre": "Unité structurelle et généralisation suprême",
+     "texte": "La généralisation suprême recherche les conditions structurelles communes à des réalités différentes. Elle prend en considération les relations, les proportions, la constitution, les fonctions et les changements d’échelle, sans supposer que toutes les réalités possèdent une configuration identique."
+    }
+   },
+   {
+    "de": 2,
+    "valeurs": {
+     "rubrique": "I. FONDEMENTS DE L’INTELLIGIBILITÉ",
+     "titre": "Architecture Préalable d’Intelligibilité",
+     "texte": "L’Architecture Préalable constitue un capital cognitif antérieur à l’hypothèse ponctuelle. Elle rend certaines questions pensables et permet à l’intelligence de reconnaître une anomalie, de formuler une hypothèse et d’engager une reconstruction."
+    }
+   },
+   {
+    "de": 3,
+    "valeurs": {
+     "rubrique": "I. FONDEMENTS DE L’INTELLIGIBILITÉ",
+     "titre": "Principe directeur",
+     "texte": "Une même loi organique peut gouverner des réalités différentes sans abolir leurs configurations propres. L’unité recherchée est structurelle et relationnelle, non une identité de surface."
+    }
+   },
+   {
+    "de": 4,
+    "valeurs": {
+     "rubrique": "II. OPÉRATIONS DE RECONSTRUCTION",
+     "titre": "Méthode M",
+     "texte": "La Méthode M est l’opérateur de reconstruction. Elle organise les opérations par lesquelles une connaissance peut être reprise, ses relations rendues visibles et son intelligibilité rétablie."
+    }
+   },
+   {
+    "de": 5,
+    "valeurs": {
+     "rubrique": "II. OPÉRATIONS DE RECONSTRUCTION",
+     "titre": "Trois principes directeurs",
+     "texte": "Ce regroupement constitue une présentation structurante des principes mobilisés par la Méthode M."
+    }
+   },
+   {
+    "de": 6,
+    "valeurs": {
+     "rubrique": "II. OPÉRATIONS DE RECONSTRUCTION",
+     "titre": "Voile et Filtrage",
+     "texte": "Le Voile (V) renvoie à la condition de manifestation ; le Filtrage (F) à la sélection et à l’organisation des éléments manifestés. Ces opérations sont distinctes et ne doivent pas être confondues."
+    }
+   },
+   {
+    "de": 7,
+    "valeurs": {
+     "rubrique": "II. OPÉRATIONS DE RECONSTRUCTION",
+     "titre": "Non-Perte et désadhérence réflexive",
+     "texte": "« Aucun principe n’est jamais perdu. » La Non-Perte ne promet pas la récupération automatique de toute donnée ou trace. Elle oriente la recherche vers les principes et relations qui peuvent demeurer reconstructibles. La désadhérence réflexive permet de suspendre les automatismes conceptuels pour réexaminer les conditions du raisonnement."
+    }
+   },
+   {
+    "de": 8,
+    "valeurs": {
+     "rubrique": "III. GENÈSE ET FORMALISATION DE LA CONNAISSANCE",
+     "titre": "Genèse de la connaissance",
+     "texte": "La connaissance ne procède pas d’une simple accumulation. Elle engage une suite d’opérations : phénomène, saisie d’une relation, interprétation, détermination et formalisation. L’expérimentation intervient dans l’épreuve et la validation des reconstructions."
+    }
+   },
+   {
+    "de": 9,
+    "valeurs": {
+     "rubrique": "III. GENÈSE ET FORMALISATION DE LA CONNAISSANCE",
+     "titre": "Ellipse méthodologique",
+     "texte": "L’ellipse méthodologique apparaît lorsque les médiations qui ont conduit à une connaissance sont effacées et que sa formulation finale est traitée comme si elle était son origine."
+    }
+   },
+   {
+    "de": 10,
+    "valeurs": {
+     "rubrique": "III. GENÈSE ET FORMALISATION DE LA CONNAISSANCE",
+     "titre": "Représentation, symbolisation et formalisation",
+     "texte": "La séquence distinction → représentation → symbolisation → formalisation décrit une autre chaîne, distincte de la genèse précédente. Les deux chaînes doivent être conservées sans fusion artificielle."
+    }
+   },
+   {
+    "de": 11,
+    "valeurs": {
+     "rubrique": "III. GENÈSE ET FORMALISATION DE LA CONNAISSANCE",
+     "titre": "K, K′ et Σ",
+     "texte": "Le mouvement K → M → K′ → Σ exprime le passage d’un savoir constitué à sa reconstruction par la Méthode M, puis à la mise en évidence de conditions d’intelligibilité communes."
+    }
+   },
+   {
+    "de": 12,
+    "valeurs": {
+     "rubrique": "IV. SYMBOLISATION ET SCIENCE DE L’UNITÉ",
+     "titre": "Le symbole comme forme de raisonnement",
+     "texte": "Le symbole n’est pas seulement une représentation. Il peut constituer une forme de raisonnement qui rassemble et rend accessibles des relations ou des déterminations."
+    }
+   },
+   {
+    "de": 13,
+    "valeurs": {
+     "rubrique": "IV. SYMBOLISATION ET SCIENCE DE L’UNITÉ",
+     "titre": "Processus de symbolisation",
+     "texte": "La symbolisation est l’opération cognitive par laquelle des éléments, relations ou structures différenciés sont intégrés dans une forme symbolique qui n’efface pas leurs différences, mais restaure leur unité relationnelle."
+    }
+   },
+   {
+    "de": 14,
+    "valeurs": {
+     "rubrique": "IV. SYMBOLISATION ET SCIENCE DE L’UNITÉ",
+     "titre": "De l’analyse à la synthèse suprême",
+     "texte": "L’analyse différencie et décompose ; la synthèse reconstructive rétablit les relations ; la synthèse suprême recherche le principe organisateur qui rend cette unité intelligible. La Science de l’Unité désigne cet horizon supérieur d’intégration, et non une simple juxtaposition interdisciplinaire."
+    }
+   },
+   {
+    "de": 15,
+    "valeurs": {
+     "rubrique": "IV. SYMBOLISATION ET SCIENCE DE L’UNITÉ",
+     "titre": "Principe",
+     "texte": "« La science de l’unité n’abolit pas les différences ; elle les intègre. »"
+    }
+   },
+   {
+    "de": 16,
+    "valeurs": {
+     "rubrique": "V. CONNAISSANCE AVANCÉE ET FORMULATIONS PRÉVISIONNELLES",
+     "titre": "Architecture préalable et anticipation",
+     "texte": "L’Architecture Préalable rend possible la formulation d’une hypothèse face à une anomalie. Elle ne se confond pas avec l’hypothèse ponctuelle, qui doit être explicitée et éprouvée."
+    }
+   },
+   {
+    "de": 17,
+    "valeurs": {
+     "rubrique": "V. CONNAISSANCE AVANCÉE ET FORMULATIONS PRÉVISIONNELLES",
+     "titre": "Conjecture, anticipation et prévision",
+     "texte": "Il convient de distinguer la conjecture, l’anticipation structurelle et la prévision testée. Une formulation n’acquiert un statut de connaissance prévisionnelle qu’après confrontation au réel et évaluation de ses conséquences."
+    }
+   },
+   {
+    "de": 18,
+    "valeurs": {
+     "rubrique": "V. CONNAISSANCE AVANCÉE ET FORMULATIONS PRÉVISIONNELLES",
+     "titre": "Témoins de convergence",
+     "texte": "Les exemples de Le Verrier, Christophe Colomb, Claude Bernard, Thomas Huxley et d’autres chercheurs sont mobilisés selon leur fonction méthodologique : anticipation, exploration, confrontation, rectification ou reconstruction. Ils ne valent pas comme preuves par prestige."
+    }
+   },
+   {
+    "de": 19,
+    "valeurs": {
+     "rubrique": "V. CONNAISSANCE AVANCÉE ET FORMULATIONS PRÉVISIONNELLES",
+     "titre": "Programme kémitique",
+     "texte": "L’étude de formulations kémitiques ultrasynthétiques ou potentiellement prévisionnelles demeure un programme de recherche. Toute interprétation exige contexte documentaire, traduction justifiée, reconstruction des relations et confrontation contrôlable."
+    }
+   },
+   {
+    "de": 20,
+    "valeurs": {
+     "rubrique": "VI. SCIENCE MÉTAMODERNE",
+     "titre": "Une architecture de réintégration",
+     "texte": "La Science Métamoderne n’est pas une discipline supplémentaire. Elle désigne un niveau supérieur d’intelligibilité où les savoirs différenciés peuvent être coordonnés et réintégrés sans que leurs objets ou méthodes soient uniformisés."
+    }
+   },
+   {
+    "de": 21,
+    "valeurs": {
+     "rubrique": "VI. SCIENCE MÉTAMODERNE",
+     "titre": "L’Organon",
+     "texte": "L’Organon est l’instrument intellectuel qui rend repérables les opérations et conditions communes de reconstruction. Il ne remplace pas les sciences constituées et ne constitue pas un système fermé."
+    }
+   },
+   {
+    "de": 22,
+    "valeurs": {
+     "rubrique": "VI. SCIENCE MÉTAMODERNE",
+     "titre": "Mouvement reconstructif",
+     "texte": "K → M → K′ → Σ : le savoir constitué est repris par la méthode, réarticulé, puis rapporté aux conditions communes de son intelligibilité."
+    }
+   },
+   {
+    "de": 23,
+    "valeurs": {
+     "rubrique": "VI. SCIENCE MÉTAMODERNE",
+     "titre": "Épreuve et ouverture",
+     "texte": "Le Tome I établit l’architecture théorique ; le Tome II en éprouve la fécondité dans le champ juridique. Cette épreuve ouvre la possibilité de vérifications et de rectifications ultérieures."
+    }
+   },
+   {
+    "de": 24,
+    "valeurs": {
+     "rubrique": "VII. DIAGNOSTIC DES PROCESSUS DE DÉCLIN ET AMNÉSIE OPÉRATOIRE",
+     "titre": "Cascade diagnostique",
+     "texte": "La chaîne de diagnostic distingue les étapes de la désarticulation et de la perte progressive de l’intelligibilité commune. L’inertie et l’involution demeurent des dynamiques associées, et non des étapes supplémentaires."
+    }
+   },
+   {
+    "de": 25,
+    "valeurs": {
+     "rubrique": "VII. DIAGNOSTIC DES PROCESSUS DE DÉCLIN ET AMNÉSIE OPÉRATOIRE",
+     "titre": "Dynamiques associées",
+     "texte": "L’inertie et l’involution sont des dynamiques associées ; elles ne constituent pas des étapes supplémentaires de la cascade. La cascade n’est pas présentée comme une loi empirique universelle déjà démontrée."
+    }
+   },
+   {
+    "de": 26,
+    "valeurs": {
+     "rubrique": "VII. DIAGNOSTIC DES PROCESSUS DE DÉCLIN ET AMNÉSIE OPÉRATOIRE",
+     "titre": "Amnésie opératoire",
+     "texte": "L’amnésie opératoire désigne l’obscurcissement ou l’oubli des opérations, médiations et conditions qui ont rendu possible une connaissance, alors même que certains résultats demeurent conservés."
+    }
+   },
+   {
+    "de": 27,
+    "valeurs": {
+     "rubrique": "VII. DIAGNOSTIC DES PROCESSUS DE DÉCLIN ET AMNÉSIE OPÉRATOIRE",
+     "titre": "De la désarticulation à la reconstruction",
+     "texte": "Le diagnostic vise à rendre visibles les ruptures relationnelles et les médiations occultées afin d’ouvrir un travail de reconstruction de l’intelligibilité."
+    }
+   },
+   {
+    "de": 28,
+    "valeurs": {
+     "rubrique": "VIII. LOCUS KONGO–KEMET : THÈSE DIRECTRICE ET RECONSTRUCTION DES ARTICULATIONS CIVILISATIONNELLES",
+     "titre": "Accroche publique",
+     "texte": "« LE XIVe SIÈCLE DATE UN ROYAUME. IL NE DATE PAS LA NAISSANCE DE L’ESPACE KONGO. » Le repère chronologique de la formation politique du Royaume du Kongo ne marque pas le commencement de l’histoire humaine et matérielle de cet espace."
+    }
+   },
+   {
+    "de": 29,
+    "valeurs": {
+     "rubrique": "VIII. LOCUS KONGO–KEMET : THÈSE DIRECTRICE ET RECONSTRUCTION DES ARTICULATIONS CIVILISATIONNELLES",
+     "titre": "Thèse directrice",
+     "texte": "Le chantier prend pour point de départ la profondeur humaine, culturelle et civilisationnelle plurimillénaire de l’espace historique Kongo. Il assume la reconstruction des articulations civilisationnelles entre les matrices historiques et culturelles de cet espace et les foyers kémitiques de Thèbes, de Memphis et d’Alexandrie. Cette orientation constitue la thèse directrice du programme ; elle organise l’enquête, détermine ses objets et commande la confrontation des corpus.\n\nLes relations particulières de transmission, les continuités linguistiques et les filiations institutionnelles sont examinées à partir de leurs sources propres. Leur degré d’établissement se précise proposition par proposition : cette exigence de démonstration porte sur les articulations particulières, non sur la légitimité du programme de reconstruction lui-même."
+    }
+   },
+   {
+    "de": 30,
+    "valeurs": {
+     "rubrique": "VIII. LOCUS KONGO–KEMET : THÈSE DIRECTRICE ET RECONSTRUCTION DES ARTICULATIONS CIVILISATIONNELLES",
+     "titre": "Dimensions d’enquête",
+     "texte": "L’étude confronte les données archéologiques et matérielles, institutionnelles, spatiales, linguistiques, symboliques et historiques. Elle distingue antériorité, substrat, relation structurelle, circulation, transmission et continuité."
+    }
+   },
+   {
+    "de": 31,
+    "valeurs": {
+     "rubrique": "VIII. LOCUS KONGO–KEMET : THÈSE DIRECTRICE ET RECONSTRUCTION DES ARTICULATIONS CIVILISATIONNELLES",
+     "titre": "Discipline probatoire",
+     "texte": "« Une ressemblance n’est pas encore une filiation ; une contemporanéité n’est pas une preuve de contact ; une lacune documentaire n’est pas une preuve d’absence. » Cette règle ne relativise pas la thèse directrice : elle impose de qualifier avec précision chaque proposition particulière. Les observations documentées, reconstructions, comparaisons fonctionnelles et propositions de transmission conservent leurs statuts distincts, afin que la démonstration progresse sans confusion de niveaux."
+    }
+   },
+   {
+    "de": 32,
+    "valeurs": {
+     "rubrique": "VIII. LOCUS KONGO–KEMET : THÈSE DIRECTRICE ET RECONSTRUCTION DES ARTICULATIONS CIVILISATIONNELLES",
+     "titre": "Invariant de recherche",
+     "texte": "L’« invariant de conservation fonctionnelle sous transformation institutionnelle » constitue une catégorie analytique en cours de formalisation. Il permet d’interroger la persistance de fonctions à travers des transformations de leurs supports et de leurs formes institutionnelles. Sa portée est évaluée à partir des corpus ; il ne dispense pas d’établir séparément les scénarios historiques de transmission."
+    }
+   },
+   {
+    "de": 33,
+    "valeurs": {
+     "rubrique": "IX. RECONSTRUCTION DU RAISONNEMENT JURIDIQUE",
+     "titre": "Intelligibilité du droit",
+     "texte": "Le raisonnement juridique ne se réduit pas à l’énoncé des normes ni à leur application mécanique. Sa reconstruction rétablit les relations entre règle, fondement, faits, contexte, compétence, procédure et finalité."
+    }
+   },
+   {
+    "de": 34,
+    "valeurs": {
+     "rubrique": "IX. RECONSTRUCTION DU RAISONNEMENT JURIDIQUE",
+     "titre": "Méthode M et droit",
+     "texte": "La Méthode M permet d’identifier une difficulté, de rendre visibles les opérations occultées et de rechercher les réponses juridiquement disponibles. Elle ne crée aucune compétence juridictionnelle et ne transforme pas une anomalie en droit automatique à l’intervention."
+    }
+   },
+   {
+    "de": 35,
+    "valeurs": {
+     "rubrique": "IX. RECONSTRUCTION DU RAISONNEMENT JURIDIQUE",
+     "titre": "Proactivité judiciaire encadrée",
+     "texte": "L’initiative juridictionnelle ne peut être examinée qu’en présence d’un fondement juridiquement disponible. Nécessité, compétence et initiative sont des questions distinctes."
+    }
+   },
+   {
+    "de": 36,
+    "valeurs": {
+     "rubrique": "IX. RECONSTRUCTION DU RAISONNEMENT JURIDIQUE",
+     "titre": "Guide technique d’invocation",
+     "texte": "Le protocole canonique comporte neuf étapes : Anomalie → Nécessité → Compétence → Initiative → Contradictoire → Motivation → Proportionnalité → Restauration → Non-substitution. Il encadre la construction d’une demande ; il ne crée ni voie de recours autonome ni compétence nouvelle."
+    }
+   },
+   {
+    "de": 37,
+    "valeurs": {
+     "rubrique": "IX. RECONSTRUCTION DU RAISONNEMENT JURIDIQUE",
+     "titre": "Portée comparative",
+     "texte": "L’expérience congolaise constitue le laboratoire initial ; les expériences comparatives et Rivonia servent de terrains de confrontation. Le Syllogisme Réel à Rivonia est une reconstruction doctrinale rétrospective, non une formule attribuée aux acteurs historiques."
+    }
+   },
+   {
+    "de": 38,
+    "valeurs": {
+     "rubrique": "X. TRANSMISSION ET INSTITUTIONNALISATION",
+     "titre": "Transmettre la capacité de reconstruire",
+     "texte": "La transmission ne consiste pas seulement à communiquer des résultats. Elle vise à transmettre les opérations, relations et principes qui permettent de reconnaître, d’interroger et de reconstruire les savoirs."
+    }
+   },
+   {
+    "de": 39,
+    "valeurs": {
+     "rubrique": "X. TRANSMISSION ET INSTITUTIONNALISATION",
+     "titre": "L’Organon",
+     "texte": "L’Organon constitue l’instrument intellectuel de reconstruction et le point de départ de la chaîne de transmission."
+    }
+   },
+   {
+    "de": 40,
+    "valeurs": {
+     "rubrique": "X. TRANSMISSION ET INSTITUTIONNALISATION",
+     "titre": "L’École de pensée de Brazzaville",
+     "texte": "L’École de pensée de Brazzaville est le lieu de transmission de l’architecture reconstructive. Sa vocation ne se réduit pas à l’enseignement d’un corpus supplémentaire : elle vise l’appropriation critique de la capacité de reconstruire."
+    }
+   },
+   {
+    "de": 41,
+    "valeurs": {
+     "rubrique": "X. TRANSMISSION ET INSTITUTIONNALISATION",
+     "titre": "La Cité du Savoir — Nouvelle Thèbes",
+     "texte": "La Cité du Savoir, ou la Nouvelle Thèbes, désigne une même réalité intellectuelle, sociale, institutionnelle et architecturale : un milieu organisé dans lequel les connaissances peuvent circuler, être confrontées, rapprochées, reconstruites et transmises, selon un parcours fonctionnel qui ne se réduit ni à un décor ni à un simple projet immobilier."
+    }
+   },
+   {
+    "de": 42,
+    "valeurs": {
+     "rubrique": "X. TRANSMISSION ET INSTITUTIONNALISATION",
+     "titre": "Institutionnaliser sans figer",
+     "texte": "L’institutionnalisation garantit la continuité de la recherche sans enfermer ses résultats dans une orthodoxie. L’institution conserve les conditions de la recherche et demeure ouverte à la critique, à l’épreuve et à la reprise."
+    }
+   },
+   {
+    "de": 43,
+    "valeurs": {
+     "rubrique": "X. TRANSMISSION ET INSTITUTIONNALISATION",
+     "titre": "Cycle de transmission",
+     "texte": "Reconnaître → Reconstruire → Éprouver → Transmettre → Reconstruire à nouveau. La transmission ne clôt pas le cycle : elle en garantit la continuité."
+    }
+   }
+  ],
+  "transmission.v16_supports": [
+   {
+    "de": 0,
+    "valeurs": {
+     "tag": "01 · PUBLICATIONS",
+     "titre": "Les deux tomes",
+     "paragraphes": [
+      "Le Tome I établit la théorie de l’intelligibilité ; le Tome II en développe l’application dans le champ du droit constitutionnel. Ils constituent le premier support de transmission."
+     ]
+    }
+   },
+   {
+    "de": 1,
+    "valeurs": {
+     "tag": "02 · PUBLICATION AUTONOME",
+     "titre": "Fascicule 01 — Fascicule de recherche",
+     "paragraphes": [
+      "Cette édition consolidée constitue la première synthèse documentaire du programme de reconstruction civilisationnelle Kongo–Kemet. Elle rassemble cinq fiches comparatives, distingue les observations documentées, les reconstructions et les comparaisons fonctionnelles, et précise le statut des relations historiques particulières étudiées."
+     ]
+    }
+   },
+   {
+    "de": 2,
+    "valeurs": {
+     "tag": "03 · CONFRONTATION",
+     "titre": "Rencontres et publications scientifiques",
+     "paragraphes": [
+      "La rencontre de Brazzaville est reportée."
+     ]
+    }
+   },
+   {
+    "de": 3,
+    "valeurs": {
+     "tag": "04 · ARCHIVES",
+     "titre": "Conservation documentaire",
+     "paragraphes": [
+      "Les textes, versions, références, manuscrits et documents de travail doivent être conservés avec leur statut, leur provenance et leur chronologie."
+     ]
+    }
+   },
+   {
+    "de": 4,
+    "valeurs": {
+     "tag": "05 · FORMATION",
+     "titre": "Transmission des méthodes",
+     "paragraphes": [
+      "Les ressources et formations pourront être développées progressivement et annoncées lorsqu’elles seront effectivement disponibles."
+     ]
+    }
+   }
+  ]
+ }
+}

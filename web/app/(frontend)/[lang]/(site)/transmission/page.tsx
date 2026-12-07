@@ -2,6 +2,7 @@ import { GrilleCartes, type CarteV16 } from "@/components/carte-concept";
 import { getListe, getTextes } from "@/lib/contenu";
 import { pageMetadata } from "@/lib/seo";
 import { langueDe } from "@/lib/i18n-serveur";
+import { FASCICULE_01_PDF } from "@/lib/fascicule";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -38,7 +39,19 @@ export default async function TransmissionPage({ params }: Props) {
           <div className="equation">{t["v16_ouverture.sequence"]}</div>
 
           <h2 className="titre-h3">{t["v16_supports.titre"]}</h2>
-          <GrilleCartes cartes={supports} />
+          <GrilleCartes
+            cartes={supports}
+            ids={{ 1: "fascicule-01-transmission" }}
+            pieds={{
+              1: (
+                <p>
+                  <a className="btn secondary" href={FASCICULE_01_PDF} rel="noopener" target="_blank">
+                    Consulter le fascicule (PDF)
+                  </a>
+                </p>
+              ),
+            }}
+          />
 
           <h2 className="titre-h3">{t["v16_thebes.titre"]}</h2>
           <p>{t["v16_thebes.texte"]}</p>

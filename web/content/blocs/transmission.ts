@@ -172,7 +172,7 @@ export const TRANSMISSION_BLOCS: PageBlocs = {
         tag: "02 · PUBLICATION AUTONOME",
         titre: "Fascicule 01 — Fascicule de recherche",
         paragraphes: [
-          "Cette édition consolidée autonome rassemble la synthèse des cinq fiches comparatives consacrées aux espaces Kongo et kémitique. Elle distingue les observations documentées, les reconstructions, les comparaisons fonctionnelles et les hypothèses historiques ouvertes.",
+          "Cette édition consolidée constitue la première synthèse documentaire du programme de reconstruction civilisationnelle Kongo–Kemet. Elle rassemble cinq fiches comparatives, distingue les observations documentées, les reconstructions et les comparaisons fonctionnelles, et précise le statut des relations historiques particulières étudiées.",
         ],
       },
       {

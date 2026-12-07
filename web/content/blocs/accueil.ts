@@ -713,7 +713,7 @@ export const ACCUEIL_BLOCS: PageBlocs = {
       "accueil.v74_kongo.texte",
       "Texte",
       V74_KONGO,
-      "La formation politique du Royaume du Kongo, généralement située autour du XIVe siècle de notre ère, ne marque pas le commencement de l’histoire humaine et matérielle de cet espace. Le programme Kongo–Kemet explore une hypothèse de soubassement civilisationnel possible, sans présenter comme démontrée une filiation qui reste à instruire.",
+      "La formation politique du Royaume du Kongo, généralement située autour du XIVe siècle de notre ère, ne marque pas le commencement de l’histoire humaine et matérielle de cet espace. Le programme Kongo–Kemet assume une thèse directrice de reconstruction civilisationnelle ; les relations historiques particulières sont établies à partir des corpus et des méthodes propres à chaque discipline.",
     ),
     s(
       "accueil.v74_kongo.bouton",
