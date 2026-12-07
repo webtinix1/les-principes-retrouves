@@ -221,13 +221,24 @@ export async function appliquerTraductions(payload: Payload, DICOS: Partial<Reco
     }
 
     for (const c of collections) {
-      const { docs } = await payload.find({
-        collection: c.slug as never,
-        locale: 'fr',
-        fallbackLocale: false as never,
-        depth: 0,
-        pagination: false,
-      })
+      let docs: unknown[] = []
+      try {
+        docs = (
+          await payload.find({
+            collection: c.slug as never,
+            locale: 'fr',
+            fallbackLocale: false as never,
+            depth: 0,
+            pagination: false,
+          })
+        ).docs
+      } catch (err) {
+        // Schéma de la collection pas encore à jour à ce stade des migrations
+        // (colonnes ajoutées par une migration suivante) : base vide, rien à traduire.
+        b.erreurs++
+        payload.logger.warn(`Traductions ${langue} : collection ${c.slug} ignorée (${(err as Error).message.slice(0, 120)})`)
+        continue
+      }
       for (const fr of docs as { id: string | number }[]) {
         try {
           const cible = await payload.findByID({
