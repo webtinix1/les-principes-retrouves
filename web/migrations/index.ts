@@ -21,6 +21,8 @@ import * as migration_20261202_074331_langue_portugais from './20261202_074331_l
 import * as migration_20261202_080000_traductions_pt from './20261202_080000_traductions_pt';
 import * as migration_20261206_155038_textes_v74_schema from './20261206_155038_textes_v74_schema';
 import * as migration_20261206_235900_textes_v74_donnees from './20261206_235900_textes_v74_donnees';
+import * as migration_20261207_235900_extraits_acces_donnees from './20261207_235900_extraits_acces_donnees';
+import * as migration_20261207_212531_extraits_acces_schema from './20261207_212531_extraits_acces_schema';
 
 export const migrations = [
   {
@@ -136,6 +138,16 @@ export const migrations = [
   {
     up: migration_20261206_235900_textes_v74_donnees.up,
     down: migration_20261206_235900_textes_v74_donnees.down,
-    name: '20261206_235900_textes_v74_donnees'
+    name: '20261206_235900_textes_v74_donnees',
+  },
+  {
+    up: migration_20261207_212531_extraits_acces_schema.up,
+    down: migration_20261207_212531_extraits_acces_schema.down,
+    name: '20261207_212531_extraits_acces_schema',
+  },
+  {
+    up: migration_20261207_235900_extraits_acces_donnees.up,
+    down: migration_20261207_235900_extraits_acces_donnees.down,
+    name: '20261207_235900_extraits_acces_donnees'
   },
 ];

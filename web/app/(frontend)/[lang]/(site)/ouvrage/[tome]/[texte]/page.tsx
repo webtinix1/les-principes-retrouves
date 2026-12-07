@@ -1,7 +1,7 @@
 import Link from "@/components/lien";
 import { notFound, permanentRedirect } from "next/navigation";
 import { AcquerirTome } from "@/components/acquerir-tome";
-import { CorpsLecture } from "@/components/lecture";
+import { CorpsLecture, SuiteReservee } from "@/components/lecture";
 import { CopierReference } from "@/components/lecture-suivi";
 import { getRecueil, getRecueils, getVenteOuvrages } from "@/lib/cms";
 import { TEXTES_RETIRES, dureeLecture, type Recueil } from "@/content/lectures";
@@ -95,7 +95,7 @@ export default async function LecturePage({ params }: { params: Promise<{ lang: 
           <div className="eyebrow">
             {t("texte.position", { tome: recueil.etiquette, n: index + 1, total: textes.length })}
           </div>
-          <h1>{texte.titre}</h1>
+          <h1>{texte.intitule ?? texte.titre}</h1>
           {texte.sous_titre && <p>{texte.sous_titre}</p>}
         </div>
       </div>
@@ -113,6 +113,16 @@ export default async function LecturePage({ params }: { params: Promise<{ lang: 
           <div className="full-reading-body ouvrage-texte" id="texte">
             <CorpsLecture texte={texte} />
           </div>
+          {texte.suite_reservee && (
+            <SuiteReservee
+              libelles={{
+                titre: t("suite.titre"),
+                texte: t("suite.texte"),
+                connexion: t("suite.connexion"),
+                mention: t("suite.mention"),
+              }}
+            />
+          )}
 
           <AcquerirTome offre={vente[recueil.tome]} etiquette={recueil.etiquette} />
 

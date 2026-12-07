@@ -1,0 +1,22 @@
+/* Acquérir les ouvrages : compléments à v16.css (cartes, prix, boutons). */
+#page-achat .purchase-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+#page-achat .purchase-card .purchase-cta {
+  margin-top: 0.5rem;
+  display: inline-block;
+}
+#page-achat .purchase-diptych {
+  margin-top: 0;
+}
+#page-achat .purchase-card a:not(.btn-primary) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#page-achat .purchase-note {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}

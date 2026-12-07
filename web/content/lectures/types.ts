@@ -27,7 +27,20 @@ export type TexteLecture = {
   extrait?: string;
   exergue?: string;
   exergue_source?: string;
-  /** Lecture intégrale du texte. */
+  /**
+   * Intitulé complet de la lecture (« Partie IV, chapitre I — … ») : titre de
+   * la page de lecture et libellé dans la liste des extraits en accès libre.
+   * À défaut, le titre.
+   */
+  intitule?: string;
+  /**
+   * La suite du texte appartient à l’édition intégrale. Le texte réservé n’est
+   * JAMAIS stocké ici ni envoyé au navigateur : `blocs` ne contient que la
+   * partie publique, arrêtée à la coupure ; l’indicateur ajoute l’encart
+   * « Poursuivre cette lecture » sous le texte.
+   */
+  suite_reservee?: boolean;
+  /** Partie publique du texte (jusqu’à la coupure s’il y en a une). */
   blocs: BlocLecture[];
 };
 

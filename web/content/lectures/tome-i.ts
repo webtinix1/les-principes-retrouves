@@ -1,8 +1,9 @@
 /**
  * Textes en lecture libre du Tome I — Maât : théorie de l’intelligibilité.
- * Texte repris tel quel du prototype maître V16 (page « Les ouvrages ») :
- * `etiquette` et `extrait` = l’extrait présenté dans le lecteur,
- * `blocs` = la lecture intégrale (intertitres « h », paragraphes « p »).
+ * Texte public : pour les textes marqués `suite_reservee`, `blocs` s'arrête à la
+ * coupure ; la suite appartient à l'édition intégrale et n'est JAMAIS stockée
+ * ici (donc jamais envoyée au navigateur). `etiquette` et `extrait` = l'extrait
+ * présenté dans le lecteur de la page Les ouvrages.
  */
 import type { TexteLecture } from "./types";
 
@@ -11,8 +12,10 @@ export const TOME_I_TEXTES: TexteLecture[] = [
     "slug": "discours-preliminaire",
     "titre": "Tome I — Discours préliminaire",
     "sous_titre": null,
-    "etiquette": "TEXTE LIMINAIRE · ",
-    "extrait": "LES PRINCIPES RETROUVÉS Il est des moments où une civilisation ne souffre pas d'un manque de connaissances, mais d'une difficulté plus profonde: elle ne sait plus suffisamment relier ce qu'elle sait. La connaissance s'accroît. Les observations se multiplient.",
+    "intitule": "Discours préliminaire",
+    "etiquette": "EXTRAIT LIMINAIRE · ",
+    "extrait": "Il est des moments où une civilisation ne souffre pas d'un manque de connaissances, mais d'une difficulté plus profonde: elle ne sait plus suffisamment relier ce qu'elle sait. La connaissance s'accroît. Les observations se multiplient. Les techniques se perfectionnent. Les disciplines approfondissent leurs objets. Les langages se spécialisent. Et pourtant, à mesure que chaque domaine affine son propre territoire, la représentation de l'ensemble devient de plus en plus difficile à restituer. Ce phénomène ne constitue pas une simple difficulté de communication entre spécialistes.",
+    "suite_reservee": true,
     "blocs": [
       {
         "t": "h",
@@ -109,15 +112,15 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       },
       {
         "t": "p",
-        "x": "La cascade entropique ne concerne donc pas seulement la connaissance: elle affecte également l'organisation de la Cité et, plus généralement, toute organisation structurelle."
+        "x": "La cascade entropique constitue la loi universelle de dégradation de toute organisation structurelle lorsque la différenciation n’est plus suivie de la reconstruction des relations qui assurent la cohérence de l’ensemble."
       },
       {
         "t": "p",
-        "x": "Les savoirs se fragmentent, les relations qui les rendent mutuellement intelligibles se défont, les compétences perdent leur coordination; la désorganisation gagne progressivement les institutions, les représentations collectives, les mécanismes de décision et les finalités communes."
+        "x": "Les savoirs se fragmentent, les relations qui les rendent mutuellement intelligibles se défont, les compétences perdent leur coordination ; la désorganisation gagne progressivement les institutions, les représentations collectives, les mécanismes de décision et les finalités communes."
       },
       {
         "t": "p",
-        "x": "La question n'est donc plus seulement épistémologique."
+        "x": "La question n’est donc plus seulement épistémologique."
       },
       {
         "t": "p",
@@ -164,9 +167,13 @@ export const TOME_I_TEXTES: TexteLecture[] = [
         "x": "C’est dans cette crise de l’intelligibilité que se dessine l’exigence d’une Science Métamoderne : non pour ajouter un savoir aux autres, mais pour retrouver ce qui permet de les penser ensemble."
       },
       {
+        "t": "p",
+        "x": "Le Tome I assume ainsi son statut de Livre encyclopédique universel. Il ne s’agit pas de compiler indistinctement les faits ni de juxtaposer les disciplines, mais de rechercher et de formaliser les conditions communes d’intelligibilité qui permettent de comprendre, de comparer et de réintégrer leurs connaissances différenciées sans les confondre. Le Substratum Commun, formalisé par Σ, désigne le niveau structurel vers lequel conduit cette reconstruction."
+      },
+      {
         "t": "h",
         "x": "I. LE PREMIER PRINCIPE: L'UNITÉ STRUCTURELLE",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -275,7 +282,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "h",
         "x": "II. DE L'UNITÉ À LA POLARITÉ",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -340,7 +347,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "h",
         "x": "III. DE LA POLARITÉ À LA MANIFESTATION",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -397,7 +404,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "h",
         "x": "IV. DE LA MANIFESTATION AU SAVOIR",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -494,7 +501,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "h",
         "x": "V. DE LA RECONNAISSANCE À LA FORMALISATION",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -582,7 +589,11 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       },
       {
         "t": "p",
-        "x": "phénomène→saisie de la relation→interprétation→détermination→formalisation."
+        "x": "Phénomène → Saisie de la relation → Interprétation → Détermination → Symbolisation → Formalisation."
+      },
+      {
+        "t": "p",
+        "x": "La symbolisation constitue ici une opération distincte de la formalisation : elle rend les invariants structurels reconnus par l’intelligence exprimables, stables et transposables. Elle consacre ainsi la science de l’unité avant que la formalisation technique n’organise les relations dans un système logique ou mathématique explicite."
       },
       {
         "t": "p",
@@ -610,12 +621,20 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       },
       {
         "t": "p",
+        "x": "La chaîne reconstructive ne constitue donc pas une simple chronologie descriptive. Elle établit un ordre de dépendance entre les opérations par lesquelles une connaissance devient possible : le phénomène ne livre pas de lui-même la relation qu’il manifeste ; la relation doit être saisie, interprétée et déterminée ; la symbolisation rend alors les invariants exprimables et transposables ; la formalisation en stabilise certaines relations dans un langage explicite. Cet ordre fournit un critère positif d’examen : toute thèse qui fait de la formalisation contemporaine le commencement absolu de l’intelligibilité doit expliquer comment la formalisation pourrait produire les opérations qu’elle présuppose pour être elle-même construite et comprise."
+      },
+      {
+        "t": "p",
+        "x": "La critique ne vise donc ni la science contemporaine ni la puissance de ses formalismes. Elle vise l’absolutisation de leur place historique et méthodologique. La démonstration proposée repose sur l’analyse des opérations présupposées par toute formalisation et sur l’ordre de leur dépendance ; elle doit être évaluée à partir de cette reconstruction explicite, et non d’une simple opposition rhétorique entre traditions savantes."
+      },
+      {
+        "t": "p",
         "x": "La présente recherche entend précisément lever cette ellipse."
       },
       {
         "t": "h",
         "x": "VI. LE MOUVEMENT INVERSE: RECONSTRUIRE",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -632,6 +651,14 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "p",
         "x": "Le mouvement reconstructif peut être résumé, sur le plan méthodologique, par la remontée contrôlée du savoir constitué vers l'invariant; sur le plan de sa formalisation, il s'exprime désormais ainsi: K→M→K'→Σ."
+      },
+      {
+        "t": "p",
+        "x": "Le Référentiel d’Intelligibilité (R) doit être distingué de l’Architecture Préalable d’Intelligibilité : l’Architecture désigne l’ordre principiel qui rend la cohérence possible ; R en constitue la projection opératoire dans l’exercice concret de la recherche. Il sert de repère pour examiner la cohérence du savoir disponible (K). La confrontation de K à R fait apparaître un écart (Δ), qui exprime l’insuffisance ou la différence de cohérence à examiner. Une anomalie n’est donc pas anomalie en soi : elle se reconnaît relativement à un référentiel d’intelligibilité."
+      },
+      {
+        "t": "p",
+        "x": "La distinction fonctionnelle est la suivante : Σ fonde ; l’Architecture rend la cohérence pensable ; R oriente l’examen ; K décrit l’état contingent du savoir ; Δ révèle l’écart ; M organise la reconstruction ; K′ désigne la connaissance réorganisée. Le Référentiel d’Intelligibilité (R) n’est donc ni un principe ontologique supplémentaire ni un simple outil de dialogue académique : il constitue un instrument critique de rupture épistémologique et décoloniale, en rendant possible la mise à l’épreuve des cadres qui prétendent définir seuls les conditions de l’intelligibilité ou ériger une généalogie historique particulière de la formalisation scientifique en origine absolue. Sa portée décoloniale tient au décentrement argumenté de ces prétentions au monopole, non à leur remplacement par un monopole inverse."
       },
       {
         "t": "p",
@@ -768,7 +795,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "h",
         "x": "VII. DE LA RECONSTRUCTION À LA MÉTHODE M",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -895,8 +922,9 @@ export const TOME_I_TEXTES: TexteLecture[] = [
         "x": "C'est à ce seuil que commence véritablement l'Organon."
       },
       {
-        "t": "p",
-        "x": "VIII. L'ORGANON"
+        "t": "h",
+        "x": "VIII. L'ORGANON",
+        "n": 4
       },
       {
         "t": "p",
@@ -1023,8 +1051,9 @@ export const TOME_I_TEXTES: TexteLecture[] = [
         "x": "Il en reconstruit le commun."
       },
       {
-        "t": "p",
-        "x": "IX. LA SCIENCE MÉTAMODERNE"
+        "t": "h",
+        "x": "IX. LA SCIENCE MÉTAMODERNE",
+        "n": 4
       },
       {
         "t": "p",
@@ -1211,8 +1240,9 @@ export const TOME_I_TEXTES: TexteLecture[] = [
         "x": "Il devient le lieu même dans lequel l'unité méthodologique se manifeste."
       },
       {
-        "t": "p",
-        "x": "X. LE TOME II: PREMIER LABORATOIRE"
+        "t": "h",
+        "x": "X. LE TOME II: PREMIER LABORATOIRE",
+        "n": 4
       },
       {
         "t": "p",
@@ -1307,8 +1337,9 @@ export const TOME_I_TEXTES: TexteLecture[] = [
         "x": "Il est l'épreuve de fécondité du premier."
       },
       {
-        "t": "p",
-        "x": "XI. DE LA CITÉ DU SAVOIR À LA TRANSMISSION"
+        "t": "h",
+        "x": "XI. DE LA CITÉ DU SAVOIR À LA TRANSMISSION",
+        "n": 4
       },
       {
         "t": "p",
@@ -1332,7 +1363,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       },
       {
         "t": "p",
-        "x": "L'École de pensée de Brazzaville en constitue le lieu de transmission: elle n'a pas pour vocation première d'enseigner un corpus supplémentaire, mais de transmettre l'architecture qui permet de reconnaître, de relier et de reconstruire les savoirs. Les documents fondateurs de l'École précisent d'ailleurs que sa vocation première est la transmission, et non l'enseignement au sens classique."
+        "x": "L'École de Brazzaville en constitue le lieu de transmission: elle n'a pas pour vocation première d'enseigner un corpus supplémentaire, mais de transmettre l'architecture qui permet de reconnaître, de relier et de reconstruire les savoirs. Les documents fondateurs de l'École précisent d'ailleurs que sa vocation première est la transmission, et non l'enseignement au sens classique."
       },
       {
         "t": "p",
@@ -1340,7 +1371,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       },
       {
         "t": "p",
-        "x": "Organon → École de pensée de Brazzaville → Cité du Savoir → Nouvelle Thèbes"
+        "x": "Organon → École de Brazzaville → Cité du Savoir → Nouvelle Thèbes"
       },
       {
         "t": "p",
@@ -1376,7 +1407,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       },
       {
         "t": "p",
-        "x": "Le mouvement général devient alors : reconnaître → reconstruire → éprouver → transmettre → reconstruire à nouveau."
+        "x": "Le mouvement général devient alors:"
       },
       {
         "t": "p",
@@ -1392,15 +1423,16 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       },
       {
         "t": "p",
-        "x": "C'est pourquoi l'École de pensée de Brazzaville, la Cité du Savoir et la Nouvelle Thèbes ne constituent pas un appendice institutionnel ajouté à la recherche."
+        "x": "C'est pourquoi l'École de Brazzaville, la Cité du Savoir et la Nouvelle Thèbes ne constituent pas un appendice institutionnel ajouté à la recherche."
       },
       {
         "t": "p",
         "x": "Elles en constituent le prolongement organique."
       },
       {
-        "t": "p",
-        "x": "XII. CLÔTURE DU DISCOURS: RETROUVER POUR TRANSMETTRE"
+        "t": "h",
+        "x": "XII. CLÔTURE DU DISCOURS: RETROUVER POUR TRANSMETTRE",
+        "n": 4
       },
       {
         "t": "p",
@@ -1496,7 +1528,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       },
       {
         "t": "p",
-        "x": "École de pensée de Brazzaville → Cité du Savoir → Nouvelle Thèbes."
+        "x": "École de Brazzaville → Cité du Savoir → Nouvelle Thèbes."
       },
       {
         "t": "p",
@@ -1541,167 +1573,6 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "p",
         "x": "Elle est de ne plus perdre ce qui permet de les penser ensemble."
-      },
-      {
-        "t": "p",
-        "x": "DISCOURS DE LA MÉTHODE RECONSTRUCTIVE"
-      },
-      {
-        "t": "p",
-        "x": "Le Seuil du Fronton"
-      },
-      {
-        "t": "p",
-        "x": "Énoncer la structure du réel exige d'abord de clarifier le lieu depuis lequel la voix s'élève. Ce travail de reconstruction épistémologique s'établit à Brazzaville. Ce locus énonciatif ne relève ni d'une revendication biographique, ni d'un repli identitaire. Il correspond à une position de moindre adhérence aux routines cognitives des centres académiques dominants, offrant la distance nécessaire pour suspendre les automatismes conceptuels et interroger les fictions de clôture."
-      },
-      {
-        "t": "p",
-        "x": "Plutôt que de solliciter une validation au sein des paradigmes existants, cette démarche utilise le décentrement pour restaurer la rationalité universelle en la ramenant à ses principes fondamentaux, formalisés dès Kemet et progressivement effacés du récit dominant de l'histoire des sciences. L'universel n'a pas de centre géographique. Il se démontre par la nécessité logique de sa structure."
-      },
-      {
-        "t": "p",
-        "x": "Cette remontée obéit à des règles strictes, déduites de l'analyse des conditions réelles de la découverte scientifique."
-      },
-      {
-        "t": "p",
-        "x": "RÈGLE I. Le primat de l'intelligibilité sur l'opératoire"
-      },
-      {
-        "t": "p",
-        "x": "La recherche scientifique dépend d'abord du cerveau avant de dépendre du laboratoire. Le laboratoire vérifie, mesure, contrôle ou réfute; mais c'est l'intelligence qui formule les problèmes, identifie les anomalies, construit les hypothèses et découvre les principes."
-      },
-      {
-        "t": "p",
-        "x": "L'observation brute ne produit jamais la signification. Elle ne la reçoit que d'une architecture préalable d'intelligibilité qui oriente le regard du chercheur et sélectionne les faits pertinents. Ce n'est pas le fait qui produit l'idée; c'est l'idée qui cherche à rendre intelligible le fait."
-      },
-      {
-        "t": "p",
-        "x": "RÈGLE II. Le Théorème de la Genèse Scientifique"
-      },
-      {
-        "t": "p",
-        "x": "La connaissance ne naît pas de l'induction mécanique, ni de la déduction formelle. Elle naît de la rencontre entre une intelligibilité déjà présente et une difficulté qui en révèle l'incomplétude. La genèse réelle de la découverte obéit à la séquence suivante:"
-      },
-      {
-        "t": "p",
-        "x": "1. L'Architecture préalable: Le chercheur dispose, au moment où le fait problématique est observé, d'un ensemble de principes, de représentations et d'intuitions directrices qui organisent son regard."
-      },
-      {
-        "t": "p",
-        "x": "2. Le Paradoxe (ou l'Anomalie): Un fait résiste, une incohérence apparaît, signalant que l'architecture disponible est incomplète."
-      },
-      {
-        "t": "p",
-        "x": "3. L'Hypothèse: L'esprit formule une interprétation rationnelle anticipée des phénomènes, destinée à rétablir la cohérence."
-      },
-      {
-        "t": "p",
-        "x": "4. La Thésis: Non pas le point de départ d'un raisonnement dialectique, mais l'acte rigoureux de poser, de soutenir et d'établir rationnellement l'hypothèse."
-      },
-      {
-        "t": "p",
-        "x": "5. L'Expérantia: L'épreuve contrôlée, placée au milieu du processus, dont la fonction n'est pas de produire l'idée, mais de vérifier la cohérence de la thésis."
-      },
-      {
-        "t": "p",
-        "x": "RÈGLE III. Le principe de nécessité heuristique"
-      },
-      {
-        "t": "p",
-        "x": "L'ascension vers les principes ne s'effectue pas par spéculation arbitraire. Chaque élévation vers un niveau supérieur d'intelligibilité doit apparaître comme la conséquence nécessaire des insuffisances constatées au niveau inférieur. Le chercheur ne monte pas parce qu'il le veut; il monte parce que le niveau inférieur ne suffit plus à rendre compte de la cohérence du réel."
-      },
-      {
-        "t": "p",
-        "x": "RÈGLE IV. La reconstruction synthétique"
-      },
-      {
-        "t": "p",
-        "x": "L'analyse est nécessaire, mais elle fragmente. Elle dissèque le réel en disciplines, en objets et en variables. La synthèse reconstructive est la forme supérieure de l'analyse: elle consiste à remonter des éléments dissociés vers les fondements implicites qui les unissent. Là où l'analyse voit des disciplines séparées, la méthode reconstructive cherche le substratum commun qui les rend simultanément possibles."
-      },
-      {
-        "t": "p",
-        "x": "RÈGLE V. La double respiration du réel et de la connaissance"
-      },
-      {
-        "t": "p",
-        "x": "La méthode reconnaît deux mouvements symétriques et inverses:"
-      },
-      {
-        "t": "p",
-        "x": "• Le mouvement descendant (ontologique) : le Substratum Commun, formalisé par Σ et structuré par les polarités complémentaires (π₁ ↔ π₂), se manifeste dans le monde phénoménal (S). La Charnière désigne l’articulation structurelle de ce passage, tandis que le Voile (V) exprime la condition universelle de manifestation."
-      },
-      {
-        "t": "p",
-        "x": "• Le mouvement ascendant (Épistémologique): l’intelligence prend appui sur le savoir constitué (K), examine de façon critique les sélections du Filtrage (F) et les conditions de manifestation liées au Voile (V), puis reconstruit les articulations de l’architecture préalable afin de rechercher les conditions communes d’intelligibilité formalisées par Σ."
-      },
-      {
-        "t": "p",
-        "x": "La Science Métamoderne n'est pas une discipline supplémentaire venant s'ajouter à la fragmentation académique. Elle est une nouvelle architecture de la pensée et un Organon de réintégration. Elle ne se contente pas de décrire les conditions de possibilité des savoirs (épistémologie descriptive); elle formalise et restitue les conditions qui rendent simultanément possibles l'apparition des phénomènes, leur intelligibilité et la connaissance que nous en prenons."
-      },
-      {
-        "t": "p",
-        "x": "Elle se distingue de la philosophie des sciences classique en ce qu'elle ne se contente pas de réfléchir sur les sciences depuis l'extérieur, mais fournit au chercheur — quelle que soit sa discipline — un Canon de reconstruction lui permettant de remonter de ses anomalies vers les principes qui les rendent possibles."
-      },
-      {
-        "t": "p",
-        "x": "Conclusion du Discours:"
-      },
-      {
-        "t": "p",
-        "x": "Le réel et la connaissance du réel procèdent d'une même architecture d'intelligibilité. La méthode reconstructive n'est pas un outil pour imposer un ordre au réel; elle est la procédure rigoureuse qui permet à l'esprit de reconnaître l'ordre qui le rend possible."
-      },
-      {
-        "t": "h",
-        "x": "AVANT-PROPOS",
-        "n": 3
-      },
-      {
-        "t": "p",
-        "x": "De la maturation implicite à la construction rationnelle"
-      },
-      {
-        "t": "p",
-        "x": "Le présent ouvrage est l'aboutissement provisoire d'un cheminement intellectuel s'étendant sur près de quarante années. Cette durée n'est pas évoquée ici comme un argument d'autorité, mais comme la condition temporelle nécessaire à la constitution d'une architecture préalable d'intelligibilité. Car les questions qui ont conduit à cette recherche n'ont pas surgi d'un seul mouvement. Elles se sont imposées progressivement, à travers l'observation répétée d'un même phénomène: la réapparition de structures, d'analogies et de difficultés théoriques au sein de domaines pourtant réputés indépendants."
-      },
-      {
-        "t": "p",
-        "x": "Toute recherche commence par une orientation intellectuelle. Avant même de confronter les faits, le chercheur doit se doter — explicitement ou implicitement — d’un ensemble organisé de principes, de représentations, d’intuitions directrices et de cadres de référence. Cette architecture préalable lui permet de déterminer ce qui mérite d’être observé, les relations à examiner, les faits susceptibles de constituer une anomalie et les questions qui appellent une enquête. Elle ne constitue pas encore le savoir recherché : elle organise le regard et rend la recherche possible."
-      },
-      {
-        "t": "p",
-        "x": "Toute véritable autonomie intellectuelle suppose une phase préalable d'assimilation. Avant de produire son propre langage, le chercheur doit d'abord apprendre celui de ses prédécesseurs, reconstruire intérieurement la cohérence de leurs systèmes et en identifier les limites. Cette phase d'assimilation conduit progressivement à une constatation inattendue: les difficultés rencontrées dans des domaines très différents renvoient souvent à des questions de même nature. Cette récurrence agit comme une exigence intérieure de cohérence, orientant le regard vers des problèmes que l'on croyait résolus."
-      },
-      {
-        "t": "p",
-        "x": "C'est ainsi que certaines anomalies deviennent déterminantes. Non parce qu'elles sont nombreuses, mais parce qu'elles résistent. L'architecture préalable d'intelligibilité détecte alors l'incohérence avant même de pouvoir l'expliquer. L'alarme intellectuelle précède la démonstration."
-      },
-      {
-        "t": "p",
-        "x": "À partir de ce moment, le travail consiste à transformer l'intuition en hypothèse, l'hypothèse en thésis, et la thésis en construction rationnelle communicable. Cette séquence exige toutefois une précision terminologique fondamentale."
-      },
-      {
-        "t": "p",
-        "x": "Dans le présent ouvrage, le terme « thésis » n'est pas employé dans son acception dialectique moderne, qui en fait le point de départ d'un raisonnement. Il est entendu dans son sens scientifique et étymologique de thésis — action de poser, de soutenir et d'établir. La thésis ne précède donc pas l'hypothèse; elle lui succède. Elle correspond au moment où une hypothèse préalablement formulée devient l'objet d'un effort systématique de démonstration, avant d'être soumise à l'expérantia (la vérification contrôlée, placée au milieu du processus pour éprouver la cohérence de la thésis)."
-      },
-      {
-        "t": "p",
-        "x": "Cette transformation repose sur un principe que la présente recherche s'attache à rétablir: ce n'est pas le laboratoire qui produit la science; c'est le cerveau. Le laboratoire vérifie, mesure et contrôle; mais c'est l'intelligence qui formule les problèmes, identifie les anomalies, construit les hypothèses et découvre les principes."
-      },
-      {
-        "t": "p",
-        "x": "L'observation brute ne produit jamais la signification. Elle ne la reçoit que d'une architecture préalable d'intelligibilité qui oriente le regard et sélectionne les faits pertinents. En partant de bases conceptuelles bien étayées, il devient possible de guider l'expérience en définissant les paramètres les plus significatifs."
-      },
-      {
-        "t": "p",
-        "x": "Ainsi, ce livre n'est pas seulement le résultat d'une recherche. Il constitue la formalisation explicite d'une méthode qui opérait d'abord implicitement. Il ne prétend pas exposer un savoir apparu tout armé, mais reconstruire les conditions intellectuelles qui ont rendu possible son émergence. C'est dans cette perspective qu'il convient d'entreprendre la lecture des pages qui suivent, lesquelles s'attelleront à démontrer rationnellement ce qui n'était initialement qu'entrevu."
-      },
-      {
-        "t": "p",
-        "x": "Il importe enfin de situer cette recherche par rapport aux courants métamodernes contemporains."
-      },
-      {
-        "t": "p",
-        "x": "Là où ceux-ci cherchent à naviguer entre les pôles de la modernité et de la postmodernité, la présente œuvre opère un déplacement épistémologique radical: elle ne cherche pas à arbitrer entre unité et multiplicité, mais à interroger les conditions qui rendent cette alternance elle-même intelligible. Ce n'est pas une oscillation entre les pôles, mais une remontée vers leur source commune. Telle est la singularité de la Science Métamoderne."
       }
     ]
   },
@@ -1709,8 +1580,10 @@ export const TOME_I_TEXTES: TexteLecture[] = [
     "slug": "introduction-generale",
     "titre": "Tome I — Introduction générale",
     "sous_titre": null,
-    "etiquette": "TEXTE LIMINAIRE · ",
-    "extrait": "À la recherche des conditions d'intelligibilité I. Le paradoxe contemporain de la connaissance Jamais l'humanité n'a disposé d'autant de connaissances qu'à l'époque contemporaine. Jamais elle n'a autant observé, mesuré, calculé, expérimenté et transformé le monde qui l'entoure. Chaque discipline produit quotidiennement de nouveaux résultats, affine ses méthodes et étend son domaine d'investigation. À première vue, rien ne…",
+    "intitule": "Introduction générale",
+    "etiquette": "EXTRAIT LIMINAIRE · ",
+    "extrait": "Jamais l'humanité n'a disposé d'autant de connaissances qu'à l'époque contemporaine. Jamais elle n'a autant observé, mesuré, calculé, expérimenté et transformé le monde qui l'entoure. Chaque discipline produit quotidiennement de nouveaux résultats, affine ses méthodes et étend son domaine d'investigation. À première vue, rien ne semble justifier une remise en question fondamentale de l'activité scientifique. Et pourtant. À mesure que les savoirs progressent, une difficulté plus discrète se dessine. Nous savons davantage, mais nous semblons comprendre de moins en moins ce qui relie ce que nous savons. Nous multiplions les observations sans parvenir à restituer pleinement leur unité. Nous perfectionnons les descriptions sans toujours accéder aux structures qui les rendent possibles. Nous savons comment les choses fonctionnent sans toujours comprendre pourquoi elles tiennent ensemble.",
+    "suite_reservee": true,
     "blocs": [
       {
         "t": "h",
@@ -1724,7 +1597,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "h",
         "x": "I. Le paradoxe contemporain de la connaissance",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -1749,7 +1622,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "h",
         "x": "II. Le diagnostic: une science opératoire devenue structurellement aveugle",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -1774,7 +1647,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "h",
         "x": "III. Le Théorème de la Genèse Scientifique: primauté de l'intelligibilité sur l'opératoire",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -1815,7 +1688,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "h",
         "x": "IV. Positionnement épistémologique: au-delà du métamodernisme culturel",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -1840,7 +1713,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "h",
         "x": "V. L'architecture de la remontée et le programme de l'ouvrage",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -1855,24 +1728,29 @@ export const TOME_I_TEXTES: TexteLecture[] = [
         "x": "Le présent ouvrage propose de rendre possible cette remontée. Il ne cherche pas à ajouter une théorie supplémentaire aux théories existantes, mais à identifier les conditions fondamentales qui rendent leur émergence possible. Le parcours proposé suit un mouvement ascendant rigoureux, partant du monde observable pour s'élever progressivement vers les principes:"
       },
       {
-        "t": "p",
-        "x": "1. Le Monde Observable et l'Anomalie: Le point de départ nécessaire, où la fragmentation des savoirs se révèle comme une insuffisance explicative."
+        "t": "h",
+        "x": "1. Le Monde Observable et l'Anomalie: Le point de départ nécessaire, où la fragmentation des savoirs se révèle comme une insuffisance explicative.",
+        "n": 4
       },
       {
-        "t": "p",
-        "x": "2. La Question et le Franchissement du Voile: Le moment où l'esprit cesse de considérer le phénomène comme autosuffisant et soupçonne un niveau plus profond, rendant visible l'action des médiations."
+        "t": "h",
+        "x": "2. La Question et le Franchissement du Voile: Le moment où l'esprit cesse de considérer le phénomène comme autosuffisant et soupçonne un niveau plus profond, rendant visible l'action des médiations.",
+        "n": 4
       },
       {
-        "t": "p",
-        "x": "3. L'Hypothèse et la Charnière Ontologique: La formulation d'une intelligibilité provisoire et la découverte du mécanisme de conversion du principiel en phénoménal."
+        "t": "h",
+        "x": "3. L'Hypothèse et la Charnière Ontologique: La formulation d'une intelligibilité provisoire et la découverte du mécanisme de conversion du principiel en phénoménal.",
+        "n": 4
       },
       {
-        "t": "p",
-        "x": "4. L'Architecture Préalable d'Intelligibilité: La reconnaissance de la structure profonde qui orientait déjà le regard du chercheur et rendait la découverte possible."
+        "t": "h",
+        "x": "4. L'Architecture Préalable d'Intelligibilité: La reconnaissance de la structure profonde qui orientait déjà le regard du chercheur et rendait la découverte possible.",
+        "n": 4
       },
       {
-        "t": "p",
-        "x": "5. Le Substratum Commun (Σ, π₁↔π₂): Le sommet de l'ascension, lieu d'unité génératrice où les oppositions cessent d'être premières."
+        "t": "h",
+        "x": "5. Le Substratum Commun (Σ, π₁↔π₂): Le sommet de l'ascension, lieu d'unité génératrice où les oppositions cessent d'être premières.",
+        "n": 4
       },
       {
         "t": "p",
@@ -1889,7 +1767,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "h",
         "x": "VI. Contradiction et résistance de la méthode: la dissolution du piège empiriste",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -1908,8 +1786,9 @@ export const TOME_I_TEXTES: TexteLecture[] = [
         "x": "La matière ne parle pas d'elle-même; elle répond aux questions que l'intelligence lui adresse, à condition que celles-ci soient structurées par une architecture conceptuelle préalable. La découverte scientifique ne naît pas dans la passivité du constat; elle procède de la reconnaissance active d'un ordre que l'esprit a d'abord anticipé."
       },
       {
-        "t": "p",
-        "x": "CONCLUSION DE L'INTRODUCTION GÉNÉRALE"
+        "t": "h",
+        "x": "CONCLUSION DE L'INTRODUCTION GÉNÉRALE",
+        "n": 3
       },
       {
         "t": "p",
@@ -1945,12 +1824,984 @@ export const TOME_I_TEXTES: TexteLecture[] = [
         "n": 3
       },
       {
-        "t": "p",
-        "x": "LE MONDE OBSERVABLE ET L'ANOMALIE"
+        "t": "h",
+        "x": "LE MONDE OBSERVABLE ET L'ANOMALIE",
+        "n": 3
       },
       {
         "t": "p",
         "x": "Le point de départ de l'ascension vers les conditions de possibilité"
+      },
+      {
+        "t": "h",
+        "x": "CHAPITRE I",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "LA FRAGMENTATION CONTEMPORAINE DES SAVOIRS",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "§1. Le paradoxe de la connaissance accumulée",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "L'époque contemporaine dispose d'une puissance descriptive et technique sans précédent. Les instruments d'observation se perfectionnent, les données s'accumulent, les disciplines se spécialisent et les publications se multiplient. Chaque domaine du savoir produit quotidiennement des résultats nouveaux, affine ses méthodes et étend son territoire d'investigation."
+      },
+      {
+        "t": "p",
+        "x": "Pourtant, à mesure que les connaissances progressent, une difficulté plus profonde se dessine."
+      },
+      {
+        "t": "p",
+        "x": "Nous savons davantage, mais nous comprenons de moins en moins ce qui relie ce que nous savons. Nous multiplions les observations sans parvenir à restituer leur unité. Nous perfectionnons les descriptions sans toujours accéder aux structures qui les rendent possibles."
+      },
+      {
+        "t": "p",
+        "x": "Nous savons comment les choses fonctionnent sans toujours comprendre pourquoi elles tiennent ensemble."
+      },
+      {
+        "t": "p",
+        "x": "Ainsi s'installe progressivement un paradoxe: nous mesurons sans connaître l'unité du mesurable ; nous décrivons sans connaître la structure; nous accumulons les savoirs sans toujours restituer les conditions qui rendent leur coexistence intelligible. Le problème n'est pas l'absence de connaissances. Le problème est celui de leur intelligibilité globale."
+      },
+      {
+        "t": "p",
+        "x": "Cette difficulté ne résulte pas d'un manque d'informations. Elle paraît provenir d'un déplacement plus profond de l'activité scientifique elle-même. À mesure que la recherche s'est spécialisée et technicisée, l'attention s'est portée sur les manifestations observables, reléguant au second plan la réflexion sur les conditions qui rendent ces manifestations possibles."
+      },
+      {
+        "t": "h",
+        "x": "§2. Le diagnostic de la misère théorique",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Ce que la présente recherche identifie comme la caractéristique dominante de la science contemporaine n'est pas l'absence de résultats, mais au contraire leur abondance. La difficulté réside dans le fait que la recherche scientifique moderne s'est progressivement construite autour de la maîtrise des manifestations observables plutôt qu'autour de l'intelligibilité des principes qui les rendent possibles."
+      },
+      {
+        "t": "p",
+        "x": "L'efficacité a progressivement remplacé la compréhension comme horizon privilégié de la recherche. Cette évolution a produit des résultats considérables, mais elle a engendré une conséquence plus discrète. À mesure que progressait la connaissance des phénomènes, la réflexion portant sur leurs conditions de possibilité s'est progressivement effacée. L'attention s'est portée sur ce qui est immédiatement observable, mesurable et expérimentalement vérifiable. En revanche, la recherche des structures génératrices, des formes communes et des principes d'unification a cessé d'occuper une place centrale."
+      },
+      {
+        "t": "p",
+        "x": "Or, comprendre suppose davantage que mesurer. La crise contemporaine n'est donc pas une crise de la connaissance; elle est une crise de la réflexion sur la connaissance. Nous savons produire des résultats, mais nous savons beaucoup moins bien interroger les conditions qui rendent ces résultats possibles. La science est ainsi devenue extraordinairement performante dans l'analyse des effets, mais beaucoup plus hésitante lorsqu'il s'agit d'interroger les causes profondes de leur cohérence."
+      },
+      {
+        "t": "h",
+        "x": "§3. La Tour de Babel des disciplines",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "La fragmentation des savoirs se manifeste concrètement par la transformation de l'Université en une juxtaposition de chapelles techniques où chaque spécialiste parle une syntaxe hermétique à son voisin. Ce cloisonnement, analysé par Pierre Delattre, crée une ségrégation pathologique des savoirs. En se concentrant exclusivement sur la manipulation d'outils et de formalismes locaux, la science moderne a opéré une ellipse de sa prémisse majeure. Elle confond la technicité avec la scientificité."
+      },
+      {
+        "t": "p",
+        "x": "Chaque discipline s'est murée dans son jargon, ses protocoles hermétiques et ses circuits fermés de légitimation, devenant structurellement incapable de communiquer avec les domaines limitrophes. Cette spécialisation outrancière empêche de percevoir que les mêmes invariants topologiques gouvernent des domaines apparemment disjoints. Le physicien, le biologiste et le juriste manipulent des fragments d'un même réel sans en soupçonner l'unité macroscopique."
+      },
+      {
+        "t": "p",
+        "x": "L'accumulation de publications pléthoriques masque mal une stagnation de la pensée face aux problèmes centraux de la réalité. L'illusion moderne consiste à croire que la multiplication des faits empiriques comblera le vide théorique. Or, aucune somme de constatations matérielles ne peut engendrer un principe d'ordre. Sans une axiomatique de départ, le savoir demeure un archipel de faits orphelins."
+      },
+      {
+        "t": "p",
+        "x": "Cette cécité structurelle est le prix payé pour avoir abandonné la quête des causes premières. Elle condamne la rationalité moderne à une efficacité sans conscience. Le savoir constitué (K) s'est transformé en une poussière de constatations empiriques, incapable de restituer la complétude du système."
+      },
+      {
+        "t": "h",
+        "x": "§4. L'ellipse de la Majeure rationnelle",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "La racine technique de cette faillite réside dans une omission logique fondamentale que la présente recherche identifie comme l'ellipse de la Majeure. Dans le processus classique de la découverte — le Syllogisme Réel —, l'esprit formule d'abord une Majeure rationnelle (Praemissia, l'Hypothèse), puis déploie une Mineure expérimentale (Expérantia) pour soumettre la proposition au jugement des faits."
+      },
+      {
+        "t": "p",
+        "x": "La modernité a effacé la Majeure. Elle a feint de croire que la Mineure pouvait se suffire à elle-même et dicter sa propre loi à la raison. Ce refoulement de la prémisse a priori condamne la science à s'exécuter au sein d'un Syllogisme Dégradé. Privé de sa structure ascendante, le raisonnement s'enferme dans le rectangle inférieur (K) du savoir constitué, tournant en boucle autour d'observations empiriques linéaires."
+      },
+      {
+        "t": "p",
+        "x": "Dans le champ du droit positif, ce syllogisme dégradé se traduit par l'invisibilisation des violations réelles sous le voile de la stricte conformité formelle. Le juge ou le scientifique positiviste applique une syntaxe mécanique devenue totalement imperméable à l'effectivité sémantique du système. Il mesure la régularité du dossier, mais il ne comprend plus la structure du droit."
+      },
+      {
+        "t": "p",
+        "x": "Cette ellipse méthodique a engendré ce que la présente recherche qualifie de Fiction de Clôture: le symptôme par lequel le savoir constitué (K) se comporte comme si la manifestation (S) était l'Absolu (Σ), oubliant les médiations (V et F) qui la rendent possible. C'est la tendance de tout savoir stabilisé à s'ériger en vérité ultime et à devenir structurellement aveugle à ses propres fondements."
+      },
+      {
+        "t": "h",
+        "x": "CHAPITRE II",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "L'ANOMALIE COMME POINT DE DÉPART DE LA REMONTÉE",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "§1. La détection de la rupture de symétrie",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Face à ce constat d'une science devenue structurellement aveugle à ses propres fondements, une question s'impose: comment l'esprit peut-il s'extraire de cet enfermement? La réponse ne réside pas dans l'accumulation de nouvelles données, mais dans la détection d'une rupture de symétrie au sein du savoir constitué."
+      },
+      {
+        "t": "p",
+        "x": "L'Anomalie ne se définit pas comme une simple absence de données, mais comme un écart géométrique, un fait paradoxal qui refuse de se laisser intégrer dans les grilles explicatives de la science normale. C'est le moment où le chercheur, plongé dans l'espace des manifestations observables (S), enregistre une rupture locale d'intelligibilité."
+      },
+      {
+        "t": "p",
+        "x": "Cette rupture n'est pas un accident de parcours. Elle est le signal du Voile (V) qui s'occulte."
+      },
+      {
+        "t": "p",
+        "x": "L'Anomalie indique que l'architecture disponible est incomplète, que les catégories existantes ne suffisent plus à rendre compte de la cohérence du réel. Elle constitue le point d'impact entropique où l'esprit est contraint de reconnaître ses limites."
+      },
+      {
+        "t": "h",
+        "x": "§2. Le refus de la stagnation circulaire",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Face à l'Anomalie, deux attitudes sont possibles. La première consiste à la rejeter comme une erreur de mesure, à la noyer dans la statistique ou à la reléguer au rang d'exception insignifiante."
+      },
+      {
+        "t": "p",
+        "x": "C'est la posture du savoir constitué (K) qui préfère la sécurité de ses routines à l'inconfort de la remise en question."
+      },
+      {
+        "t": "p",
+        "x": "La seconde attitude, celle que la présente recherche adopte, consiste à reconnaître l'Anomalie comme le signal d'une faille structurelle. L'esprit refuse alors le sillage de l'arbitraire et circonscrit le vide sémantique. Il isole méthodologiquement la rupture pour forcer la rupture épistémologique, sans chercher de béquille institutionnelle."
+      },
+      {
+        "t": "p",
+        "x": "Cette attitude suppose une compétence cognitive supérieure que la présente recherche qualifie de Désadhérence Réflexive. Elle consiste en la suspension méthodique et provisoire des cadres conceptuels saturés (le savoir constitué K), afin de rendre perceptibles les structures invisibles et les médiations oubliées."
+      },
+      {
+        "t": "h",
+        "x": "§3. La Question comme traduction clinique de la faille",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "L'Anomalie détectée doit être traduite en un problème logique rigoureux. C'est le moment de la Question, qui transforme la rupture factuelle en une interrogation structurée. La Question ne cherche pas une réponse immédiate; elle circonscrit le vide sémantique pour forcer la remontée vers les conditions de possibilité."
+      },
+      {
+        "t": "p",
+        "x": "Cette traduction clinique suppose que l'esprit cesse de considérer le phénomène comme autosuffisant et soupçonne un niveau plus profond. Il reconnaît que la fragmentation n'appartient pas nécessairement au réel lui-même, mais aux conditions sous lesquelles nous l'observons. Le monde observable ne se donne jamais directement. Il apparaît toujours filtré, sélectionné et fragmenté par ce que la présente recherche désigne sous le nom de Voile Ontologique."
+      },
+      {
+        "t": "p",
+        "x": "Ce qui est immédiatement perceptible n'est jamais le principe, mais sa manifestation. Pour retrouver l'unité derrière la multiplicité, la connaissance doit donc accomplir un mouvement de remontée. L'Anomalie détectée devient ainsi le point de départ de l'ascension vers les conditions de possibilité."
+      },
+      {
+        "t": "h",
+        "x": "§4. L'Anomalie comme signal du Voile",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "L'Anomalie n'est pas un obstacle à surmonter par l'accumulation de nouvelles données. Elle est le révélateur d'une structure occultée. Elle indique que le Voile (V) a fragmenté la complétude originelle, et que le Filtrage (F) a trié les signaux admissibles pour édifier le savoir constitué (K)."
+      },
+      {
+        "t": "p",
+        "x": "En reconnaissant l'Anomalie comme le signal du Voile, l'esprit opère un déplacement fondamental. Il cesse de chercher la vérité dans l'accumulation des faits et commence à interroger les conditions qui rendent ces faits possibles. Il comprend que la découverte scientifique ne procède pas d'une induction mécanique à partir de l'accumulation des faits, mais de l'activation d'une architecture préalable d'intelligibilité face à une anomalie."
+      },
+      {
+        "t": "p",
+        "x": "Cette reconnaissance constitue le véritable point de départ de la remontée reconstructive. Elle transforme l'Anomalie d'un obstacle en un guide. Elle permet à l'esprit de s'extraire de l'enfermement du savoir constitué et d'entreprendre l'ascension vers les conditions de possibilité."
+      },
+      {
+        "t": "h",
+        "x": "§5. La nécessité de la remontée",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Face à l'Anomalie détectée et à la Question formulée, une nécessité s'impose: celle de la remontée vers les conditions de possibilité. Cette remontée ne consiste pas à imposer une structure préétablie au réel, mais à reconstruire progressivement le chemin qui conduit des manifestations observables vers les principes qui les rendent possibles."
+      },
+      {
+        "t": "p",
+        "x": "Le présent ouvrage propose de rendre possible cette remontée. Il ne cherche pas à ajouter une théorie supplémentaire aux théories existantes, mais à identifier les conditions fondamentales qui rendent leur émergence possible. Le parcours proposé suit un mouvement ascendant rigoureux, partant du monde observable pour s'élever progressivement vers les principes:"
+      },
+      {
+        "t": "p",
+        "x": "• Le Monde Observable et l'Anomalie (Partie I): Le point de départ nécessaire, où la fragmentation des savoirs se révèle comme une insuffisance explicative."
+      },
+      {
+        "t": "p",
+        "x": "• La Question et le Franchissement du Voile (Partie II): Le moment où l'esprit cesse de considérer le phénomène comme autosuffisant et soupçonne un niveau plus profond, rendant visible l'action des médiations."
+      },
+      {
+        "t": "p",
+        "x": "• L'Hypothèse et la Charnière Ontologique (Partie III): La formulation d'une intelligibilité provisoire et la découverte du mécanisme de conversion du principiel en phénoménal."
+      },
+      {
+        "t": "p",
+        "x": "• L'Architecture Préalable d'Intelligibilité (Partie IV): La reconnaissance de la structure profonde qui orientait déjà le regard du chercheur et rendait la découverte possible."
+      },
+      {
+        "t": "p",
+        "x": "• Le Substratum Commun (Σ) et l’aboutissement de l’Organon (Partie V) : le sommet de l’ascension, lieu d’unité génératrice où les oppositions cessent d’être premières."
+      },
+      {
+        "t": "p",
+        "x": "Cette enquête conduit à l'élaboration d'une Science Métamoderne, définie non comme une discipline supplémentaire, mais comme la science des conditions qui rendent simultanément possibles l'apparition des phénomènes, leur intelligibilité et la connaissance que nous en prenons."
+      },
+      {
+        "t": "p",
+        "x": "Son objet n'est donc plus seulement le réel, mais l'architecture commune du réel et de la connaissance."
+      },
+      {
+        "t": "p",
+        "x": "Le réel descend de l'unité vers la multiplicité. La connaissance authentique remonte de la multiplicité vers l'unité. Telle est la double respiration du monde que ce premier volume s'attache à formaliser. Les pages qui suivent ne cherchent pas à imposer un ordre au réel; elles constituent la procédure rigoureuse qui permet à l'esprit de reconnaître l'ordre qui le rend possible."
+      },
+      {
+        "t": "p",
+        "x": "C'est le moment où l'esprit cesse de traiter la manifestation comme une donnée brute et commence à soupçonner l'existence d'un niveau plus profond qui la rend possible."
+      },
+      {
+        "t": "h",
+        "x": "PARTIE II",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "LA QUESTION ET LE FRANCHISSEMENT DU VOILE",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "De l'Anomalie subie à l'Intelligibilité soupçonnée"
+      },
+      {
+        "t": "h",
+        "x": "CHAPITRE I",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "LA QUESTION COMME TRADUCTION CLINIQUE DE L'ANOMALIE",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "§1. Du fait résistant au problème formalisé",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "L'Anomalie, telle qu'elle a été identifiée au terme de la Partie I, ne constitue encore qu'un fait brut qui résiste aux grilles de lecture du Savoir Constitué (K). Elle est subie avant d'être comprise."
+      },
+      {
+        "t": "p",
+        "x": "Elle est enregistrée avant d'être interrogée. À ce stade, l'esprit se trouve encore dans la posture passive de l'observateur confronté à une rupture de symétrie qu'il ne parvient pas à résorber."
+      },
+      {
+        "t": "p",
+        "x": "La première opération de la remontée reconstructive consiste à transformer cette Anomalie subie en une Question formalisée. Cette opération n'est pas un simple exercice de rhétorique. Elle constitue l'acte inaugural par lequel l'esprit cesse de considérer le phénomène comme autosuffisant et commence à soupçonner l'existence d'un niveau plus profond qui le rend possible."
+      },
+      {
+        "t": "p",
+        "x": "La Question n'est pas la négation du fait. Elle est la reconnaissance que le fait, tel qu'il se donne, ne se suffit pas à lui-même. Elle est l'aveu méthodologique que la manifestation observable porte en elle la trace d'une structure qui la précède et la conditionne."
+      },
+      {
+        "t": "h",
+        "x": "§2. La circonscription du vide sémantique",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Formaliser une Question, c'est circonscrire avec rigueur le vide sémantique laissé par l'Anomalie."
+      },
+      {
+        "t": "p",
+        "x": "Il ne s'agit pas de multiplier les interrogations vagues, mais d'isoler avec précision le point exact où les catégories du Savoir Constitué (K) cessent de fonctionner."
+      },
+      {
+        "t": "p",
+        "x": "Cette circonscription exige une discipline intellectuelle stricte. Elle impose de refuser les réponses pré-formatées que les routines académiques proposent spontanément. Elle interdit de combler le vide sémantique par des béquilles institutionnelles ou par des tautologies confortables."
+      },
+      {
+        "t": "p",
+        "x": "La Question bien posée est celle qui ne peut être éludée. Elle est celle qui force l'esprit à reconnaître que les outils dont il disposait jusqu'a lors sont devenus inopérants. Elle est le seuil à partir duquel la reconstruction devient inévitable."
+      },
+      {
+        "t": "h",
+        "x": "§3. La destitution des réponses circulaires",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Face à l'Anomalie, la tentation première est de produire des réponses circulaires qui simulent une explication sans en fournir la substance. Ces réponses prennent la forme de reformulations tautologiques où la conséquence est présentée comme la cause, où l'effet est invoqué pour expliquer son propre principe."
+      },
+      {
+        "t": "p",
+        "x": "La Question formalisée destitue ces réponses circulaires. Elle démontre que la répétition du phénomène ne constitue pas son explication. Elle établit que l'accumulation de données descriptives ne comble pas le vide sémantique ouvert par l'Anomalie."
+      },
+      {
+        "t": "p",
+        "x": "Cette destitution est le premier acte de la désadhérence réflexive. Elle consiste à suspendre les automatismes conceptuels qui transforment habituellement l'interrogation en confirmation. Elle oblige l'esprit à reconnaître que la vérité ne se trouve pas dans la répétition du connu, mais dans la reconstruction de l'inconnu."
+      },
+      {
+        "t": "h",
+        "x": "§4. La Question comme seuil de la reconstruction",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "La Question formalisée marque le seuil à partir duquel la remontée reconstructive devient possible. Elle n'est pas encore l'Hypothèse. Elle n'est pas encore la Thèse. Elle est le moment où l'esprit reconnaît que les catégories existantes sont devenues inopérantes et qu'une nouvelle architecture d'intelligibilité doit être édifiée."
+      },
+      {
+        "t": "p",
+        "x": "Cette reconnaissance n'est pas un échec. Elle est la condition de possibilité de toute découverte authentique. Elle est l'acte par lequel l'esprit accepte de quitter le confort du Savoir Constitué (K) pour s'engager dans la reconstruction des conditions qui rendent ce savoir possible."
+      },
+      {
+        "t": "p",
+        "x": "La Question bien posée contient déjà, en germe, la réponse qu'elle appelle. Elle n'est pas une interrogation vide. Elle est la trace laissée par l'architecture cachée qui rend le phénomène intelligible. Elle est le signal que le Voile Ontologique (V) a commencé à être traversé."
+      },
+      {
+        "t": "h",
+        "x": "CHAPITRE II",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "LE VOILE ONTOLOGIQUE COMME CONDITION UNIVERSELLE DE LA MANIFESTATION",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "§1. La destitution de l'illusion empiriste",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "La science moderne, héritière d'une certaine lecture de Bacon, a longtemps postulé que le réel se donne directement à l'observation. Elle a cru que les phénomènes observables constituent la matière première de la connaissance, et que l'esprit n'a qu'à les enregistrer pour accéder à la vérité."
+      },
+      {
+        "t": "p",
+        "x": "Cette illusion empiriste repose sur une méconnaissance fondamentale: celle du Voile Ontologique (V). Le Voile n'est pas un obstacle accidentel que l'instrumentation technique pourrait supprimer. Il est la condition universelle et nécessaire de toute manifestation. Il est la loi structurelle par laquelle le Réel Principiel (Σ) se convertit en monde phénoménal observable."
+      },
+      {
+        "t": "p",
+        "x": "Cette reconnaissance modifie profondément la nature de l'enquête scientifique. Elle démontre que l'observation ne saisit jamais le réel en son état de complétude. Elle ne saisit que sa manifestation voilée. Elle ne recueille que les traces laissées par l'Unité Structurelle Absolue (Σ) après son passage à travers le Voile."
+      },
+      {
+        "t": "h",
+        "x": "§2. Le Voile comme opérateur de fragmentation",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Le Voile Ontologique (V) n'est pas un simple écran qui masquerait passivement la réalité. Il est un opérateur actif de fragmentation. Il est le mécanisme par lequel l'Unité (Σ) se réfracte en une multiplicité de signaux, de faits isolés et de données quantifiables."
+      },
+      {
+        "t": "p",
+        "x": "Cette fragmentation n'est pas un défaut du réel. Elle est la condition de possibilité de son apparaître. Pour que le Réel Principiel se manifeste dans le champ de l'expérience, il doit nécessairement subir l'effet du Voile. Il doit se diviser, se particulariser, se temporaliser. Il doit perdre son unité originaire pour devenir accessible à l'observation."
+      },
+      {
+        "t": "p",
+        "x": "Cette reconnaissance impose une révision radicale de la conception classique de la manifestation."
+      },
+      {
+        "t": "p",
+        "x": "Elle démontre que la multiplicité observable n'est pas première. Elle est dérivée. Elle est le résultat du passage de l'Unité à travers le Voile. Elle est la trace laissée par la fragmentation de la complétude."
+      },
+      {
+        "t": "h",
+        "x": "§3. Le rapport entre le principiel et la manifestation sensible",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Le rapport entre le Réel Principiel (Σ) et le monde phénoménal (S) est décrit ici par la fonction du Voile, sans réduire cette relation à une équation canonique."
+      },
+      {
+        "t": "p",
+        "x": "Le Voile (V) désigne la condition universelle de manifestation du principiel dans le monde phénoménal."
+      },
+      {
+        "t": "p",
+        "x": "La manifestation sensible (S) ne se confond pas avec le réel principiel : elle désigne ce qui apparaît sous la condition du Voile (V)."
+      },
+      {
+        "t": "p",
+        "x": "Elle est le réel tel qu'il a été voilé. Elle est le réel après son passage à travers l'opérateur de fragmentation (V)."
+      },
+      {
+        "t": "p",
+        "x": "Cette formalisation n'est pas une simple notation. Elle constitue le verrou logico -mathématique qui interdit toute confusion entre la manifestation et le principe. Elle établit que ce qui se donne à l'observation n'est jamais le fondement, mais toujours le fondement voilé. Elle interdit de prendre le reflet pour la substance."
+      },
+      {
+        "t": "h",
+        "x": "§4. La conséquence épistémologique majeure",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "La reconnaissance du Voile Ontologique (V) entraîne une conséquence épistémologique majeure: l'observation brute ne peut jamais constituer le point de départ de la connaissance. Elle ne peut en être que le point d'arrivée d'un processus de manifestation qui la précède."
+      },
+      {
+        "t": "p",
+        "x": "Cette conséquence modifie profondément la nature de l'enquête scientifique. Elle démontre que l'esprit ne part jamais d'une table rase. Il part toujours d'une manifestation déjà voilée, déjà fragmentée, déjà particularisée. Il ne rencontre jamais le réel en son état de complétude. Il ne rencontre que les traces laissées par le passage de l'Unité à travers le Voile."
+      },
+      {
+        "t": "p",
+        "x": "Cette reconnaissance impose de renverser l'ordre classique de la découverte. Elle établit que la connaissance ne consiste pas à accumuler des données brutes, mais à remonter des manifestations voilées vers les conditions qui les rendent possibles. Elle établit que la vérité ne se trouve pas dans l'observation passive, mais dans la reconstruction active des conditions de possibilité de cette observation."
+      },
+      {
+        "t": "h",
+        "x": "CHAPITRE III",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "LE FILTRAGE SÉLECTIF COMME OPÉRATEUR HISTORIQUE ET COGNITIF",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "§1. La distinction entre le Voile et le Filtrage",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Si le Voile Ontologique (V) est la condition universelle de toute manifestation, le Filtrage Sélectif (F) est l'opérateur historique et cognitif qui calibre l'accès à la complétude. Il est le mécanisme par lequel l'esprit humain, confronté à la surabondance du réel voilé, sélectionne, trie et sédimente les signaux admissibles."
+      },
+      {
+        "t": "p",
+        "x": "Cette distinction est capitale. Elle interdit de confondre la fragmentation universelle (le Voile) avec la sélection historique (le Filtrage). Elle établit que si toute manifestation est nécessairement voilée, toutes les manifestations voilées ne sont pas également accessibles à la connaissance."
+      },
+      {
+        "t": "p",
+        "x": "Le Filtrage Sélectif (F) est l'opérateur qui transforme la manifestation voilée (S) en savoir constitué (K). Il est le mécanisme par lequel l'esprit humain, pour éviter la désintégration cognitive, opère une économie rationnelle et protectrice de la transmission du savoir."
+      },
+      {
+        "t": "h",
+        "x": "§2. Le Filtrage comme économie cognitive",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Le Filtrage Sélectif (F) n'est pas un défaut de la connaissance. Il est sa condition de possibilité."
+      },
+      {
+        "t": "p",
+        "x": "Sans lui, l'esprit serait submergé par la surabondance des signaux. Il serait incapable de distinguer l'essentiel de l'accessoire. Il serait condamné à une contemplation fragmentaire du réel, sans jamais pouvoir en dégager les invariants."
+      },
+      {
+        "t": "p",
+        "x": "Cette économie cognitive s'exécute à travers plusieurs mécanismes: les institutions académiques, les écoles de pensée, les paradigmes dominants, les routines méthodologiques, les circuits de légitimation. Chacun de ces mécanismes opère une sélection qui rend le savoir transmissible, mais qui, simultanément, en masque les fondements."
+      },
+      {
+        "t": "p",
+        "x": "Cette reconnaissance impose une vigilance critique permanente. Elle démontre que le savoir constitué (K) n'est jamais neutre. Il est toujours le résultat d'un Filtrage qui a privilégié certaines manifestations au détriment d'autres. Il est toujours le produit d'une sélection historique qui a rendu certaines questions pensables et d'autres impensables."
+      },
+      {
+        "t": "h",
+        "x": "§3. Le Filtrage comme structure de masquage",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Le Filtrage Sélectif (F) n'opère pas seulement une sélection. Il opère un masquage. En rendant certains signaux admissibles, il rend les autres invisibles. En privilégiant certaines questions, il en interdit d'autres. En légitimant certaines réponses, il en disqualifie d'autres."
+      },
+      {
+        "t": "p",
+        "x": "Cette structure de masquage est particulièrement insidieuse parce qu'elle s'exécute à l'insu de ceux qui la subissent. L'esprit humain, formé dans les routines académiques, ne perçoit pas le Filtrage qui a conditionné sa pensée. Il croit penser librement, alors qu'il ne fait qu'exécuter les opérations de sélection qui ont été instituées avant lui."
+      },
+      {
+        "t": "p",
+        "x": "Cette reconnaissance est le premier acte de la désadhérence réflexive. Elle consiste à suspendre les automatismes conceptuels qui transforment habituellement le savoir en dogme. Elle oblige l'esprit à reconnaître que les catégories dont il dispose sont le produit d'un Filtrage historique qui a rendu certaines intelligibilités possibles et d'autres impensables."
+      },
+      {
+        "t": "h",
+        "x": "§4. La constitution du Savoir Constitué",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Le rapport entre la manifestation (S) et le Savoir Constitué (K) s’explique par la fonction sélective et organisatrice du Filtrage (F)."
+      },
+      {
+        "t": "p",
+        "x": "Le Filtrage (F) intervient dans la constitution du savoir à partir des manifestations et de leur sélection historique et cognitive."
+      },
+      {
+        "t": "p",
+        "x": "Le Savoir Constitué (K) ne se confond pas avec le réel principiel : il procède de manifestations sélectionnées et organisées par le Filtrage (F)."
+      },
+      {
+        "t": "p",
+        "x": "Cette distinction conceptuelle interdit de confondre le savoir sédimenté avec la structure génératrice. Elle situe la connaissance constituée au terme d’un processus de sélection, sans prétendre que la seule écriture d’une formule démontre toutes les propositions du modèle."
+      },
+      {
+        "t": "h",
+        "x": "§5. La conséquence sur la nature de la découverte",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "La reconnaissance du Filtrage Sélectif (F) entraîne une conséquence majeure sur la nature de la découverte scientifique. Elle démontre que la découverte authentique ne consiste pas à accumuler des données supplémentaires dans le cadre du Savoir Constitué (K). Elle consiste à traverser le Filtrage pour remonter vers les conditions qui le rendent possible."
+      },
+      {
+        "t": "p",
+        "x": "Cette reconnaissance modifie profondément la nature de l'enquête. Elle établit que la vérité ne se trouve pas dans l'extension du savoir sédimenté, mais dans la reconstruction des conditions qui rendent ce savoir possible. Elle établit que la découverte n'est pas un enrichissement quantitatif, mais une rupture qualitative avec les routines de sélection qui ont conditionné la pensée."
+      },
+      {
+        "t": "h",
+        "x": "CHAPITRE IV",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "LA CHARNIÈRE ONTOLOGIQUE COMME LIEU DE CONVERSION",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "§1. La définition de la Charnière",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Entre le Réel Principiel (Σ) et le monde phénoménal (S), la présente recherche distingue une articulation structurelle du passage, désignée sous le nom de Charnière Ontologique. Celle-ci n’est ni une frontière matérielle ni un opérateur autonome qui suffirait à expliquer toute la manifestation : elle nomme l’articulation du passage entre le régime principiel et ses niveaux de manifestation."
+      },
+      {
+        "t": "p",
+        "x": "La Charnière permet de penser structurellement le passage de l’Un au Multiple et le seuil où la complétude originaire devient accessible sous des formes particulières. Cette fonction d’articulation ne se confond pas avec celle du Voile, qui concerne la condition universelle de manifestation, ni avec celle du Filtrage, qui sélectionne et organise historiquement et cognitivement les éléments constituant le savoir."
+      },
+      {
+        "t": "p",
+        "x": "Cette distinction interdit de confondre le principe et sa manifestation. La multiplicité observable n’est pas première : elle relève du passage de l’Unité vers des formes manifestées. La Charnière nomme l’articulation structurelle de ce passage, sans se substituer aux fonctions propres du Voile et du Filtrage."
+      },
+      {
+        "t": "h",
+        "x": "§2. La Charnière comme médiation de conversion",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "La Charnière Ontologique ne se réduit pas à un simple seuil descriptif. Elle désigne la médiation structurelle du passage entre le régime principiel et les niveaux de manifestation. Elle ne remplace ni la fonction universelle du Voile (V), ni la fonction sélective du Filtrage (F)."
+      },
+      {
+        "t": "p",
+        "x": "Cette conversion n'est pas une simple transformation quantitative. Elle est une rupture qualitative."
+      },
+      {
+        "t": "p",
+        "x": "Elle est le passage d'un régime d'existence à un autre. Elle est le moment où l'Unité (Σ), structurée par la tension simultanée des polarités complémentaires (π₁↔π₂), se particularise pour devenir accessible à l'observation."
+      },
+      {
+        "t": "p",
+        "x": "Cette reconnaissance conduit à distinguer le monde phénoménal du réel en son régime principiel. Dans le cadre de l’architecture proposée, la manifestation est pensée comme le résultat d’un passage structurel dont la Charnière désigne l’articulation et dont le Voile (V) exprime la condition universelle."
+      },
+      {
+        "t": "p",
+        "x": "Le monde phénoménal peut ainsi être décrit comme une manifestation différenciée du réel, sans réduire ce passage à l’action d’un opérateur unique ni confondre l’articulation structurelle avec les fonctions propres de V et de F."
+      },
+      {
+        "t": "h",
+        "x": "§3. La polarité des modes de lecture",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "La Charnière Ontologique est le lieu où se déploie la tension simultanée des deux polarités complémentaires (π₁↔π₂) qui structurent l'Unité Structurelle Absolue (Σ)."
+      },
+      {
+        "t": "p",
+        "x": "• La polarité π₁ (Lecture en distinction): Elle correspond au moment analytique par lequel l'Unité se particularise, se divise, se fragmente pour devenir accessible à l'observation."
+      },
+      {
+        "t": "p",
+        "x": "• La polarité π₂ (Lecture en relation): Elle correspond au moment synthétique par lequel les éléments particularisés sont réintégrés dans leur réseau logique global."
+      },
+      {
+        "t": "p",
+        "x": "Ces deux polarités ne sont pas des entités distinctes ou opposées dans un conflit dualiste. Elles sont les deux modes de lecture simultanés et inséparables de la même et unique totalité. Elles sont les deux battements d'un même cœur rationnel."
+      },
+      {
+        "t": "p",
+        "x": "Cette reconnaissance est capitale parce qu'elle interdit de confondre la distinction et la séparation."
+      },
+      {
+        "t": "p",
+        "x": "Elle établit que l'analyse (π₁) et la synthèse (π₂) ne sont pas des opérations contradictoires, mais les deux moments complémentaires d'un même mouvement d'intelligibilité. Elle établit que l'unité produit la relation, et non l'inverse."
+      },
+      {
+        "t": "h",
+        "x": "§4. La conséquence sur la nature de la connaissance",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "La reconnaissance de la Charnière Ontologique entraîne une conséquence majeure sur la nature de la connaissance. Elle démontre que la connaissance authentique ne consiste pas à accumuler des données dans le cadre du Savoir Constitué (K). Elle consiste à remonter de la multiplicité observable vers l'Unité qui la précède et la conditionne."
+      },
+      {
+        "t": "p",
+        "x": "Cette reconnaissance modifie profondément la nature de l'enquête scientifique. Elle établit que la vérité ne se trouve pas dans l'observation passive de la multiplicité, mais dans la reconstruction active de l'Unité qui la rend possible. Elle établit que la découverte n'est pas un enrichissement quantitatif, mais une remontée qualitative vers les conditions de possibilité de la manifestation."
+      },
+      {
+        "t": "p",
+        "x": "Cette reconnaissance fonde la Méthode Reconstructive (M). Celle-ci ne reproduit pas mécaniquement, en sens inverse, la conversion ontologique : elle organise une remontée épistémologique de la multiplicité observable vers les conditions principielle et structurelle qui permettent d'en reconstruire l'intelligibilité."
+      },
+      {
+        "t": "h",
+        "x": "CONCLUSION DE LA PARTIE II",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Au terme de cette Partie II, la nature exacte du franchissement apparaît avec netteté. L'Anomalie, d'abord subie comme un fait résistant, a été traduite en une Question formalisée qui circonscrit le vide sémantique laissé par l'insuffisance des catégories du Savoir Constitué (K)."
+      },
+      {
+        "t": "p",
+        "x": "Cette Question a imposé la reconnaissance de deux opérateurs fondamentaux qui conditionnent toute manifestation: le Voile Ontologique (V), condition universelle de la fragmentation du Réel Principiel (Σ) en monde phénoménal (S), et le Filtrage Sélectif (F), opérateur historique et cognitif qui transforme la manifestation voilée en Savoir Constitué (K)."
+      },
+      {
+        "t": "p",
+        "x": "La Charnière Ontologique a été identifiée comme l’articulation structurelle du passage entre l’Unité Structurelle Absolue (Σ), structurée par les polarités complémentaires (π₁ ↔ π₂), et les niveaux de manifestation accessibles à l’observation. Cette articulation doit être distinguée de la fonction universelle du Voile (V) et de la fonction sélective du Filtrage (F)."
+      },
+      {
+        "t": "p",
+        "x": "Cette reconnaissance modifie profondément la nature de l'enquête scientifique. Elle démontre que la connaissance authentique ne consiste pas à accumuler des données dans le cadre du savoir constitué (K), mais à remonter des manifestations voilées et filtrées vers les conditions qui les rendent possibles. Elle établit que la vérité ne se trouve pas dans l'observation passive, mais dans la reconstruction active des conditions de possibilité de cette observation."
+      },
+      {
+        "t": "p",
+        "x": "Le franchissement du Voile est désormais accompli. L'esprit a cessé de considérer la manifestation comme une donnée brute. Il a reconnu qu'elle porte en elle la trace d'une structure qui la précède et la conditionne. Il est désormais prêt à formuler l'Hypothèse qui rendra cette structure intelligible."
+      },
+      {
+        "t": "h",
+        "x": "PARTIE III",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "L'HYPOTHÈSE ET LA CHARNIÈRE ONTOLOGIQUE",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Le moment de la formulation structurale et la découverte du lieu de conversion"
+      },
+      {
+        "t": "h",
+        "x": "CHAPITRE I",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "L'HYPOTHÈSE COMME MAJEURE RATIONNELLE PRÉEXISTANTE",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "§1. La destitution de l'illusion empiriste",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "L'esprit humain, confronté à l'anomalie détectée dans le Monde Observable et au Voile identifié comme condition de sa manifestation, ne peut demeurer dans la posture passive du constat. Il doit formuler une réponse. Cette réponse n'est pas le produit d'une accumulation de données; elle est l'acte souverain par lequel l'intelligence projette, en amont de toute vérification, une architecture susceptible de rétablir la cohérence du système."
+      },
+      {
+        "t": "p",
+        "x": "La science moderne, héritière d'une certaine lecture de Bacon, a longtemps postulé que l'hypothèse surgissait après l'observation, comme une généralisation tirée de la répétition des faits. Cette inversion méthodologique a engendré une cécité structurelle: elle a fait croire que l'esprit partait d'une table rase, alors qu'il dispose toujours, au moment même où il observe, d'une Architecture Préalable d'Intelligibilité qui oriente son regard."
+      },
+      {
+        "t": "p",
+        "x": "L'hypothèse n'est pas le terme d'un processus inductif; elle en est le commencement. Elle est la Majeure rationnelle qui précède et conditionne l'expérience."
+      },
+      {
+        "t": "h",
+        "x": "§2. La rectification étymologique: hyppo-thésis",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "L'étude rigoureuse des fondements du langage scientifique restaure le sens originel du terme."
+      },
+      {
+        "t": "p",
+        "x": "L'hypothèse procède du grec hyppo (en deçà, sous) et thésis (l'action de poser). Littéralement, l'hypothèse est ce qui se tient en deçà de l'acte de poser. Elle est l'infrastructure invisible, le fondement rationnel situé en amont de toute démonstration."
+      },
+      {
+        "t": "p",
+        "x": "Cette rectification étymologique conduit à réexaminer le schéma couramment attribué à la dialectique hégélienne (thèse → antithèse → synthèse), en distinguant le point de départ apparent du raisonnement de la structure rationnelle préalable qui le rend possible, sans dissocier ces deux dimensions ni les confondre."
+      },
+      {
+        "t": "p",
+        "x": "La séquence authentique de la connaissance est donc la suivante:"
+      },
+      {
+        "t": "p",
+        "x": "• L'Hypothèse (hyppo-thésis, ce qui se tient en deçà): la Majeure rationnelle préexistante."
+      },
+      {
+        "t": "p",
+        "x": "• La Thésis (l'action de poser et de démontrer): le moyen terme de la preuve."
+      },
+      {
+        "t": "p",
+        "x": "• L'Expérantia (l'épreuve contrôlée): la mineure subordonnée, placée au milieu du processus pour vérifier la cohérence de la Thésis."
+      },
+      {
+        "t": "h",
+        "x": "§3. L'Hypothèse comme acte souverain de l'esprit",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "L'Hypothèse n'est pas une conjecture née du hasard ou de la répétition; elle est l'acte souverain par lequel l'esprit projette une structure capable de rétablir l'intelligibilité du réel. Elle ne se déduit pas mécaniquement des faits; elle les devance et les gouverne."
+      },
+      {
+        "t": "p",
+        "x": "Comme le soulignait Claude Bernard, l'idée directrice précède toujours l'expérience."
+      },
+      {
+        "t": "p",
+        "x": "L'expérimentateur ne se dirige jamais à l'aveugle; il se dirige toujours d'après un principe supposé, une architecture préalable qui oriente son regard, sélectionne les faits pertinents et rend l'anomalie perceptible. L'idée a priori ne surgit pas après l'expérience; elle la précède et la rend possible."
+      },
+      {
+        "t": "p",
+        "x": "Cette primauté de l'Hypothèse sur l'expérience trouve sa traduction opératoire la plus rigoureuse dans la définition même de l'expérience cruciale. En partant de bases conceptuelles bien étayées et présentant une large validité, il devient possible de guider l'expérience en définissant les paramètres les plus significatifs. Comme le soulignait Pierre Delattre, le « secret » des expériences cruciales ne réside pas ailleurs que dans ce choix judicieux de paramètres, dicté par l'architecture conceptuelle."
+      },
+      {
+        "t": "h",
+        "x": "§4. L'Hypothèse comme condition de possibilité de la vérification",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "L'Hypothèse n'est pas une affirmation arbitraire; elle est la condition de possibilité de toute vérification rationnelle. Sans elle, l'expérience se réduit à une accumulation chaotique de données inintelligibles. Avec elle, l'expérience devient un tribunal de validation, un banc d'essai destiné à éprouver la cohérence de la structure anticipée."
+      },
+      {
+        "t": "p",
+        "x": "L’Expérantia n’est pas le point de départ, mais le moment d’épreuve : elle éprouve l’Hypothèse et la Thésis, qu’elle peut confirmer, infirmer ou rectifier. Le laboratoire ne crée pas l’ordre ; il éprouve celui que l’intelligence a reconnu sous le Voile."
+      },
+      {
+        "t": "p",
+        "x": "Cette restauration de la primauté de l’Hypothèse sur l’Expérantia constitue l’un des apports décisifs de la Science Métamoderne. Elle affirme la priorité logique de l’intelligibilité dans la démarche scientifique et restitue à l’esprit humain sa fonction génératrice d’intelligibilité."
+      },
+      {
+        "t": "h",
+        "x": "CHAPITRE II",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "LA CHARNIÈRE ONTOLOGIQUE COMME LIEU DE CONVERSION",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "§1. La découverte du lieu de conversion",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "L’Hypothèse formulée, l’esprit doit désormais examiner comment le Réel Principiel se manifeste sous des formes observables. Ce passage ne se réduit pas à une transformation quantitative : il engage une articulation structurelle entre le régime principiel et les niveaux de manifestation, que la présente recherche désigne sous le nom de Charnière Ontologique."
+      },
+      {
+        "t": "p",
+        "x": "Dans le prolongement de la définition précédente, l’Hypothèse conduit à examiner la dynamique du passage entre le Réel Principiel (Σ) et le monde phénoménal (S). La Charnière nomme l’articulation structurelle de ce passage ; elle n’en absorbe pas les conditions de manifestation ni les opérations ultérieures de sélection du savoir."
+      },
+      {
+        "t": "p",
+        "x": "Pour lire cette articulation sans confusion, il faut distinguer trois fonctions : la Charnière désigne le rapport structurel entre les niveaux ; le Voile (V) exprime la condition universelle de manifestation ; le Filtrage (F) sélectionne et organise les éléments manifestés dans la constitution du savoir (K)."
+      },
+      {
+        "t": "h",
+        "x": "§2. La structure de la Charnière",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Dans l’architecture retenue, la Charnière relie conceptuellement le régime principiel (Σ) aux niveaux de manifestation. Cette fonction n’en fait ni une frontière matérielle ni un opérateur autonome suffisant à expliquer toute la conversion."
+      },
+      {
+        "t": "p",
+        "x": "La condition universelle de manifestation relève du Voile (V), et non de la Charnière prise isolément."
+      },
+      {
+        "t": "p",
+        "x": "Le Filtrage (F) intervient distinctement lorsque les éléments de la manifestation sont sélectionnés et organisés en savoir constitué (K). Ces fonctions sont liées dans l’architecture, mais ne sont pas interchangeables."
+      },
+      {
+        "t": "h",
+        "x": "§3. La Charnière comme médiation de conversion",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "La Charnière peut ainsi être dite médiation structurelle de la conversion, à condition de ne pas lui attribuer à elle seule les fonctions du Voile (V) et du Filtrage (F)."
+      },
+      {
+        "t": "p",
+        "x": "Le passage vers le phénoménal implique une différenciation du réel accessible à l’observation ; la manière dont cette manifestation devient savoir relève ensuite de la sélection et de l’organisation opérées par F."
+      },
+      {
+        "t": "p",
+        "x": "La multiplicité observable est ainsi présentée comme dérivée du passage depuis l’Unité. La Charnière nomme l’articulation de ce passage, tandis que V en exprime la condition universelle de manifestation."
+      },
+      {
+        "t": "h",
+        "x": "§4. L'articulation avec le Voile et le Filtrage",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "L’analyse de la Charnière doit donc être articulée à deux fonctions distinctes, déjà définies dans les sections précédentes :"
+      },
+      {
+        "t": "p",
+        "x": "• Le Voile Ontologique (V) : condition universelle de manifestation du principiel dans le monde phénoménal."
+      },
+      {
+        "t": "p",
+        "x": "• Le Filtrage Sélectif (F) : processus historique et cognitif de sélection et d’organisation des éléments manifestés dans la constitution du savoir."
+      },
+      {
+        "t": "p",
+        "x": "Il ne s’agit pas de trois opérateurs équivalents : la Charnière désigne une articulation structurelle, V une condition de manifestation et F une opération sélective dans la constitution de K."
+      },
+      {
+        "t": "p",
+        "x": "Le savoir constitué (K) résulte de la sélection et de l’organisation des manifestations par le Filtrage (F)."
+      },
+      {
+        "t": "p",
+        "x": "Rappel des notations : Σ formalise le Substratum Commun comme Unité Structurelle Absolue ; V désigne le Voile Ontologique ; F, le Filtrage Sélectif ; K, le Savoir Constitué."
+      },
+      {
+        "t": "p",
+        "x": "Cette distinction fonctionnelle exclut de réduire la Charnière à une formule qui cumulerait le Voile et le Filtrage."
+      },
+      {
+        "t": "h",
+        "x": "CHAPITRE III",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "LE MÉCANISME DE CONVERSION DU PRINCIPIEL EN PHÉNOMÉNAL",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "§1. La dynamique de la conversion",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Le passage du principiel au phénoménal n’est pas un simple changement d’état : il est décrit comme une dynamique de différenciation et de manifestation. La Charnière désigne l’articulation structurelle de ce passage ; le Voile (V) en exprime la condition universelle, tandis que le Filtrage (F) intervient ensuite dans la sélection et l’organisation des éléments manifestés en savoir constitué."
+      },
+      {
+        "t": "p",
+        "x": "Cette dynamique obéit à une loi fondamentale : plus le réel s'éloigne du sommet de la Pyramide, formalisé par Σ comme Unité Structurelle Absolue, plus il gagne en manifestation observable, mais plus il perd en intelligibilité globale. Cette perte d’intelligibilité est le prix payé pour la manifestation."
+      },
+      {
+        "t": "h",
+        "x": "§2. Les polarités complémentaires (π₁↔π₂)",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "La Charnière Ontologique est le lieu où se déploie la tension simultanée des deux polarités complémentaires qui structurent l'Unité Structurelle Absolue (Σ):"
+      },
+      {
+        "t": "p",
+        "x": "• La polarité π₁ (Lecture en distinction): le moment analytique par lequel l'Unité se particularise, se divise, se fragmente pour devenir accessible à l'observation."
+      },
+      {
+        "t": "p",
+        "x": "• La polarité π₂ (Lecture en relation): le moment synthétique par lequel les éléments particularisés sont réintégrés dans leur réseau logique global."
+      },
+      {
+        "t": "p",
+        "x": "Ces deux polarités ne sont pas des entités distinctes ou opposées dans un conflit dualiste. Elles sont les deux modes de lecture simultanés et inséparables de la même et unique totalité. Elles sont les deux battements d'un même cœur rationnel."
+      },
+      {
+        "t": "p",
+        "x": "L'erreur fondamentale des cadres de pensée classiques est de croire que la relation naît de la rencontre d'éléments préexistants. Le paradigme méta-moderne affirme l'inverse: l'unité produit la relation, et la relation définit les termes."
+      },
+      {
+        "t": "h",
+        "x": "§3. La conversion comme perte et gain",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Le mécanisme de conversion du principiel en phénoménal obéit à une loi de compensation: la perte d'unité est compensée par un gain de manifestation. En franchissant la Charnière, le Réel Principiel perd sa complétude originaire, mais il acquiert la multiplicité nécessaire à son apparaître dans le champ de l'expérience."
+      },
+      {
+        "t": "p",
+        "x": "Cette compensation n'est pas un compromis; elle est une nécessité structurelle. Pour que le Réel se manifeste, il doit nécessairement accepter cette perte d'unité. Pour que la connaissance soit possible, elle doit nécessairement accepter cette fragmentation de l'objet."
+      },
+      {
+        "t": "p",
+        "x": "Cette reconnaissance modifie profondément la conception classique de la connaissance. Elle démontre que la fragmentation n'est pas un accident de l'observation; elle est une condition de possibilité de la manifestation."
+      },
+      {
+        "t": "h",
+        "x": "§4. L'articulation avec la Méthode Reconstructive (M)",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "La Méthode Reconstructive (M) n’est pas l’inverse mécanique de la Charnière Ontologique. Les deux mouvements se distinguent : la conversion ontologique conduit du principiel vers ses manifestations, tandis que la reconstruction épistémologique part du savoir constitué et suit la chaîne K → M → K′ → Σ."
+      },
+      {
+        "t": "p",
+        "x": "La double respiration du réel et de la connaissance désigne deux mouvements complémentaires, mais non des opérations mécaniquement inverses :"
+      },
+      {
+        "t": "p",
+        "x": "• Le mouvement descendant (Ontologique): le Réel Principiel (Σ), structuré par les polarités complémentaires (π₁ ↔ π₂), se manifeste en monde phénoménal (S). La Charnière désigne l’articulation de ce passage et le Voile (V) sa condition universelle de manifestation ; le Filtrage (F) intervient distinctement dans la constitution du savoir (K)."
+      },
+      {
+        "t": "p",
+        "x": "• Le mouvement ascendant (Épistémologique): l'intelligence prend appui sur le savoir constitué (K), reprend de façon critique les sélections opérées par le Filtrage (F) et les conditions de manifestation liées au Voile (V), puis reconstruit les articulations de l'architecture préalable pour rechercher les conditions communes d'intelligibilité formalisées par Σ."
+      },
+      {
+        "t": "p",
+        "x": "La double respiration est ici distinguée entre mouvement ontologique et mouvement épistémologique:"
+      },
+      {
+        "t": "p",
+        "x": "K→M→K'→Σ"
+      },
+      {
+        "t": "p",
+        "x": "Cette chaîne résume le mouvement reconstructif retenu. Elle ne constitue pas, à elle seule, une démonstration automatique de la retrouvabilité de Σ : elle formalise le parcours épistémologique par lequel la Méthode M conduit de la connaissance constituée K à la connaissance reconstruite K′, puis à la formalisation principielle Σ."
+      },
+      {
+        "t": "h",
+        "x": "CONCLUSION DE LA PARTIE III",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Au terme de cette Partie III, l'architecture de la remontée apparaît avec une netteté accrue."
+      },
+      {
+        "t": "p",
+        "x": "L'Hypothèse a été réhabilitée comme Majeure rationnelle préexistante, la Charnière Ontologique a été identifiée comme lieu de conversion du principiel en phénoménal, et la double respiration du réel et de la connaissance a été décrite par la distinction des deux mouvements."
+      },
+      {
+        "t": "p",
+        "x": "L'esprit dispose désormais des instruments nécessaires pour entreprendre la remontée vers l'Architecture Préalable d'Intelligibilité. Il a formulé son Hypothèse, identifié le lieu de conversion, et compris la dynamique des polarités complémentaires. Il est prêt à reconnaître la structure profonde qui orientait déjà son regard et rendait la découverte possible. Cette structure repose sur des fondements étymologiques, épistémologiques et historiques."
+      },
+      {
+        "t": "h",
+        "x": "PARTIE IV",
+        "n": 3
       }
     ]
   },
@@ -1958,17 +2809,15 @@ export const TOME_I_TEXTES: TexteLecture[] = [
     "slug": "chapitre-i",
     "titre": "Chapitre I — La constitution de l’Architecture Préalable",
     "sous_titre": null,
-    "etiquette": "CHAPITRE INTÉGRAL · ",
-    "extrait": "LA CONSTITUTION DE L'ARCHITECTURE PRÉALABLE §1. Le retournement réflexif de l'enquête L'ascension qui a conduit l'esprit du Monde Observable jusqu'à la Charnière Ontologique n'a pas été un parcours aveugle. Chaque étape — la détection de l'Anomalie, la formulation de la Question, l'élaboration de l'Hypothèse — a été rendue possible par une structure d'intelligibilité qui préexistait à l'enquête elle-même.",
+    "intitule": "Partie IV, chapitre I — La constitution de l’Architecture Préalable",
+    "etiquette": "EXTRAIT DE CHAPITRE · ",
+    "extrait": "L'ascension qui a conduit l'esprit du Monde Observable jusqu'à la Charnière Ontologique n'a pas été un parcours aveugle. Chaque étape — la détection de l'Anomalie, la formulation de la Question, l'élaboration de l'Hypothèse — a été rendue possible par une structure d'intelligibilité qui préexistait à l'enquête elle-même. Il convient désormais d'opérer un retournement réflexif. L'esprit ne doit plus seulement interroger le réel; il doit interroger les conditions qui rendent son interrogation possible. Cette reconnaissance constitue le moment décisif où la Science Métamoderne cesse d'être une enquête sur les phénomènes pour devenir une enquête sur les conditions de possibilité de toute enquête.",
+    "suite_reservee": true,
     "blocs": [
       {
         "t": "h",
-        "x": "CHAPITRE I",
+        "x": "LA CONSTITUTION DE L'ARCHITECTURE PRÉALABLE",
         "n": 3
-      },
-      {
-        "t": "p",
-        "x": "LA CONSTITUTION DE L'ARCHITECTURE PRÉALABLE"
       },
       {
         "t": "h",
@@ -2036,7 +2885,12 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       },
       {
         "t": "p",
-        "x": "L'expérience ne produit pas l'idée; elle la juge. Le laboratoire ne crée pas l'ordre; il vérifie l'ordre que l'intelligence a d'abord reconnu."
+        "x": "L’expérience n’engendre pas l’idée à elle seule : elle éprouve la construction proposée et peut la confirmer, l’infirmer ou la rectifier."
+      },
+      {
+        "t": "h",
+        "x": "CHAPITRE II",
+        "n": 3
       }
     ]
   },
@@ -2044,17 +2898,15 @@ export const TOME_I_TEXTES: TexteLecture[] = [
     "slug": "chapitre-ii",
     "titre": "Chapitre II — Les fondements étymologiques du langage scientifique",
     "sous_titre": null,
-    "etiquette": "CHAPITRE INTÉGRAL · ",
-    "extrait": "LES FONDEMENTS ÉTYMOLOGIQUES DU LANGAGE SCIENTIFIQUE §1. La restitution de la mécanique réelle de la découverte L'histoire des sciences a été progressivement falsifiée par une inversion méthodologique. En privilégiant l'expérimentation technique comme point de départ, la science moderne — de Bacon à Hegel — a cru que le fait produisait l'idée. Or, l'étude rigoureuse des fondements du langage scientifique révèle une tout…",
+    "intitule": "Partie IV, chapitre II — Les fondements étymologiques du langage scientifique",
+    "etiquette": "EXTRAIT DE CHAPITRE · ",
+    "extrait": "La découverte scientifique n'est pas le fruit d'une accumulation empirique ou d'une série d'essais et d'erreurs. Elle procède d'un syllogisme réel où l'expérimentation (expérantia) n'intervient qu'au milieu du processus, pour éprouver (experiri) ce qui a été rationnellement anticipé. Ce qui précède la thèse, c'est l'Hypothèse (hyppo, \"en deçà\", \"avant\"). L'hypothèse est l'interprétation mentale anticipée (Claude Bernard). La séquence réelle est donc : • L'Intuition ou le Paradoxe (le fait insolite qui résiste aux cadres existants) • L'Hypothèse (hyppo-thésis, l'infrastructure située en deçà de l'acte de poser) • La Thésis (l'acte rigoureux de soutenir et d'établir) • L'Expérantia (la vérification contrôlée, placée au milieu du processus)",
+    "suite_reservee": true,
     "blocs": [
       {
         "t": "h",
-        "x": "CHAPITRE II",
+        "x": "LES FONDEMENTS ÉTYMOLOGIQUES DU LANGAGE SCIENTIFIQUE",
         "n": 3
-      },
-      {
-        "t": "p",
-        "x": "LES FONDEMENTS ÉTYMOLOGIQUES DU LANGAGE SCIENTIFIQUE"
       },
       {
         "t": "h",
@@ -2063,7 +2915,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       },
       {
         "t": "p",
-        "x": "L'histoire des sciences a été progressivement falsifiée par une inversion méthodologique. En privilégiant l'expérimentation technique comme point de départ, la science moderne — de Bacon à Hegel — a cru que le fait produisait l'idée. Or, l'étude rigoureuse des fondements du langage scientifique révèle une tout autre mécanique."
+        "x": "L’inversion méthodologique ici critiquée privilégie l’expérimentation technique comme point de départ et tend à présenter le fait comme producteur de l’idée ; elle ne suppose pas d’attribuer une doctrine identique à Bacon et à Hegel."
       },
       {
         "t": "p",
@@ -2076,7 +2928,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       },
       {
         "t": "p",
-        "x": "Le sens commun moderne, pollué par la dialectique hégélienne (Thèse → Antithèse → Synthèse), croit que la \"thèse\" est le point de départ d'un raisonnement. L'étude étymologique rétablit la vérité scientifique: la Thèse (thésis) n'est pas le commencement. C'est l'action de poser, de soutenir, de démontrer. C'est le terme moyen d'un processus."
+        "x": "Cette rectification étymologique conduit à réexaminer le schéma couramment attribué à la dialectique hégélienne (thèse → antithèse → synthèse). Elle invite à distinguer le point de départ apparent du raisonnement de la structure rationnelle préalable qui en rend la formulation possible. En effet, si la thèse apparaît comme le commencement du raisonnement, cette position ne suffit pas à établir qu’elle constitue également son commencement rationnel absolu : pour être formulée, distinguée de ce qui s’y oppose et intégrée à un raisonnement, elle suppose déjà des conditions d’intelligibilité. Mais cette distinction ne signifie pas que le point de départ apparent et la structure qui le rend possible seraient indépendants l’un de l’autre. Leur différenciation permet précisément d’examiner leur relation. La critique porte ainsi sur la suffisance du schéma linéaire à rendre compte de l’ordre rationnel qui le sous-tend, et non sur la seule succession des termes qui le composent."
       },
       {
         "t": "p",
@@ -2100,7 +2952,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       },
       {
         "t": "p",
-        "x": "En confondant la thèse (le résultat soutenu) avec le point de départ, la science moderne a perdu la capacité de formuler de véritables hypothèses structurantes. Elle s'est condamnée à décrire les effets sans comprendre les causes."
+        "x": "Cette confusion du résultat soutenu avec le point de départ marginalise l’hypothèse structurante et conduit à décrire les effets sans remonter aux causes."
       },
       {
         "t": "h",
@@ -2109,11 +2961,11 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       },
       {
         "t": "p",
-        "x": "L'expérience (expérantia, du latin experiri: éprouver, faire l'essai) n'est pas le tâtonnement aveugle de la science moderne (essais et erreurs). Elle est l'acte de provoquer artificiellement le réel pour tester la cohérence de la Thésis. L'expérience ne produit pas l'idée; elle la juge."
+        "x": "L’expérience (expérantia, du latin experiri : éprouver) n’est pas le tâtonnement aveugle des essais et erreurs. Elle provoque le réel pour éprouver la Thésis, qu’elle peut confirmer, infirmer ou conduire à rectifier."
       },
       {
         "t": "p",
-        "x": "Cette réhabilitation restaure la primauté absolue du cerveau sur le laboratoire. Le laboratoire vérifie, mesure et contrôle; mais c'est l'intelligence qui formule les problèmes, identifie les anomalies, construit les hypothèses et découvre les principes."
+        "x": "Cette réhabilitation restaure la primauté logique de l’intelligibilité sur l’opération expérimentale. Le laboratoire vérifie, mesure et contrôle ; mais c’est l’intelligence qui formule les problèmes, identifie les anomalies, construit les hypothèses et découvre les principes."
       },
       {
         "t": "h",
@@ -2126,7 +2978,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       },
       {
         "t": "p",
-        "x": "• Le Cogito cartésien (Cogito, ergo sum) est destitué comme Syllogisme Dégradé. Il procède d'une ellipse de la prémisse Majeure universelle. Le raisonnement s'enferme dans une boucle tautologique circulaire où la variable d'état phénoménale (la pensée) prétend indûment engendrer sa propre condition ontologique de possibilité."
+        "x": "• Le Cogito cartésien (Cogito, ergo sum) est analysé ici comme un Syllogisme Dégradé, dont la circularité se déploie sur deux plans liés. Sur le plan formel, le passage de la pensée (« je pense ») à l’existence (« je suis ») suppose une majeure universelle implicite dont il faut examiner si elle apporte un fondement indépendant à la conclusion ou si elle présuppose déjà la condition qu’elle prétend établir. Sur le plan ontologique, la difficulté tient à la prétention de la pensée, en tant que variable d’état phénoménale, à fonder sa propre condition de possibilité. Dans l’architecture d’intelligibilité défendue ici, la pensée ne produit pas cette condition : elle la présuppose et la manifeste. La circularité formelle et la circularité ontologique désignent ainsi deux dimensions distinctes d’une même difficulté, la première concernant la justification du raisonnement, la seconde l’ordre de dépendance entre la pensée et l’être."
       },
       {
         "t": "p",
@@ -2151,6 +3003,234 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "p",
         "x": "Ces deux démarches — questionnement et reconstruction — évitent à la fois la clôture dogmatique et la réduction du savoir à une simple répétition circulaire."
+      },
+      {
+        "t": "h",
+        "x": "CHAPITRE III",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "LES AUTORITÉS DE CONVERGENCE ÉPISTÉMOLOGIQUE",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "§1. René Thom : modèles théoriques, stabilité et morphogenèse",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Les travaux de René Thom peuvent être mobilisés ici pour leur contribution à l’étude de la stabilité structurelle, de la morphogenèse et des modèles théoriques. Cette convergence concerne l’importance de la représentation théorique dans l’étude des formes et de leurs transformations. Elle ne signifie pas que Thom aurait validé l’architecture générale proposée dans le présent ouvrage, ni qu’il aurait établi que le laboratoire ne fait que vérifier un ordre déjà reconnu par l’intelligence."
+      },
+      {
+        "t": "h",
+        "x": "§2. Pierre Delattre : systèmes et substrat commun",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Dans ses recherches sur l’interdisciplinarité, Pierre Delattre présente la notion de système comme un concept général permettant d’étudier des éléments en interaction et d’envisager un substrat commun à des phénomènes variés. Il souligne également l’intérêt de l’articulation entre analyse et synthèse. Cette convergence porte sur la possibilité d’étudier des relations et des structures communes ; elle ne permet pas de lui attribuer des lois topologiques universelles régissant tout ensemble ordonné."
+      },
+      {
+        "t": "h",
+        "x": "§3. Jean-Paul Benzécri : analyse des données",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Dans « La place de l’a priori », Jean-Paul Benzécri rappelle que l’analyse porte sur des données définies, puis comptées et ordonnées selon un programme. Cette référence éclaire la place du traitement méthodique des données ; elle ne suffit pas à lui attribuer une théorie générale de l’induction ni à soutenir que l’expérience ne ferait que juger une idée préalablement reconnue. La distinction entre organisation conceptuelle préalable et contrôle empirique relève ici de la reconstruction proposée par le présent ouvrage."
+      },
+      {
+        "t": "h",
+        "x": "§4. Claude Bernard : hypothèse et contrôle expérimental",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Dans son Introduction à l’étude de la médecine expérimentale, Claude Bernard souligne le rôle de l’idée ou de l’hypothèse dans l’orientation de l’investigation. L’idée anticipe une interprétation des phénomènes et provoque l’expérience ; le raisonnement en déduit des conséquences qui doivent ensuite être soumises au contrôle expérimental. Cette contribution éclaire la relation entre hypothèse et expérience, sans autoriser à attribuer à Bernard le « Canon de la découverte », le « thermostat supérieur de non-contradiction » ou la démonstration de l’architecture générale de Σ."
+      },
+      {
+        "t": "h",
+        "x": "CHAPITRE IV",
+        "n": 3
+      }
+    ]
+  },
+  {
+    "slug": "chapitre-iv",
+    "titre": "Chapitre IV — Le Canon de la découverte en sept principes",
+    "sous_titre": null,
+    "intitule": "Partie IV, chapitre IV — Le Canon de la découverte en sept principes",
+    "etiquette": "EXTRAIT DE CHAPITRE · ",
+    "extrait": "L'ascension qui a conduit l'esprit du Monde Observable jusqu'à l'Architecture Préalable d'Intelligibilité obéit à un protocole rigoureux. Ce Canon de la découverte en sept principes formalise la méthode reconstructive qui gouverne toute production de connaissance au sein de la Science Métamoderne. Principe I: Le primat de l'intelligibilité sur l'opératoire",
+    "suite_reservee": true,
+    "blocs": [
+      {
+        "t": "h",
+        "x": "LE CANON DE LA DÉCOUVERTE EN SEPT PRINCIPES",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "§1. La formalisation du protocole de remontée",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "L'ascension qui a conduit l'esprit du Monde Observable jusqu'à l'Architecture Préalable d'Intelligibilité obéit à un protocole rigoureux. Ce Canon de la découverte en sept principes formalise la méthode reconstructive qui gouverne toute production de connaissance au sein de la Science Métamoderne."
+      },
+      {
+        "t": "h",
+        "x": "§2. Les sept principes du Canon",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Principe I: Le primat de l'intelligibilité sur l'opératoire"
+      },
+      {
+        "t": "p",
+        "x": "La recherche scientifique dépend d'abord du cerveau avant de dépendre du laboratoire. Le laboratoire vérifie, mesure, contrôle ou réfute; mais c'est l'intelligence qui formule les problèmes, identifie les anomalies, construit les hypothèses et découvre les principes."
+      },
+      {
+        "t": "p",
+        "x": "Principe II: Le Théorème de la Genèse Scientifique"
+      },
+      {
+        "t": "p",
+        "x": "La connaissance ne naît pas de l'induction mécanique, ni de la déduction formelle. Elle naît de la rencontre entre une intelligibilité déjà présente et une difficulté qui en révèle l'incomplétude. La genèse réelle de la découverte obéit à la séquence: Architecture Préalable → Paradoxe/Anomalie → Hypothèse → Thésis → Expérantia → Connaissance."
+      },
+      {
+        "t": "p",
+        "x": "Principe III: Le principe de nécessité heuristique"
+      },
+      {
+        "t": "p",
+        "x": "L'ascension vers les principes ne s'effectue pas par spéculation arbitraire. Chaque élévation vers un niveau supérieur d'intelligibilité doit apparaître comme la conséquence nécessaire des insuffisances constatées au niveau inférieur. Le chercheur ne monte pas parce qu'il le veut; il monte parce que le niveau inférieur ne suffit plus à rendre compte de la cohérence du réel."
+      },
+      {
+        "t": "p",
+        "x": "Principe IV: La reconstruction synthétique"
+      },
+      {
+        "t": "p",
+        "x": "L'analyse est nécessaire, mais elle fragmente. Elle dissèque le réel en disciplines, en objets et en variables. La synthèse reconstructive est la forme supérieure de l'analyse: elle consiste à remonter des éléments dissociés vers les fondements implicites qui les unissent. Là où l'analyse voit des disciplines séparées, la méthode reconstructive cherche le substratum commun qui les rend simultanément possibles."
+      },
+      {
+        "t": "p",
+        "x": "Principe V: La double respiration du réel et de la connaissance"
+      },
+      {
+        "t": "p",
+        "x": "La méthode reconnaît deux mouvements symétriques et inverses:"
+      },
+      {
+        "t": "p",
+        "x": "• Le mouvement descendant (ontologique) : le Substratum Commun, formalisé par Σ et structuré par les polarités complémentaires (π₁ ↔ π₂), se manifeste en formes observables selon l’architecture décrite. La Charnière désigne l’articulation de ce passage et le Voile (V) sa condition universelle de manifestation."
+      },
+      {
+        "t": "p",
+        "x": "• Le mouvement ascendant (Épistémologique): l’intelligence prend appui sur le savoir constitué (K), examine de façon critique les sélections du Filtrage (F) et les conditions de manifestation liées au Voile (V), puis reconstruit les articulations de l’architecture préalable afin de rechercher les conditions communes d’intelligibilité formalisées par Σ."
+      },
+      {
+        "t": "p",
+        "x": "Principe VI: Le principe de non-imposition"
+      },
+      {
+        "t": "p",
+        "x": "Nul principe ne peut être introduit avant que le raisonnement n'en ait progressivement établi la nécessité. La recherche ne consiste pas à imposer des conclusions, mais à reconstruire les conditions qui conduisent nécessairement jusqu'à elles."
+      },
+      {
+        "t": "p",
+        "x": "Principe VII: Le principe de démonstration catégorique"
+      },
+      {
+        "t": "p",
+        "x": "Aucune affirmation ne peut être tenue pour acquise tant qu'elle n'a pas fait l'objet d'une démonstration suffisante au regard de son domaine. L'ambition d'une théorie ne dispense jamais de l'exigence de sa démonstration."
+      },
+      {
+        "t": "p",
+        "x": "La découverte peut faire apparaître une structure ; la reconstruction en explicite les articulations et la cohérence ; la démonstration doit établir, selon les exigences propres au domaine considéré, la validité des propositions qui en sont tirées. Ces opérations sont liées, mais elles ne se confondent pas : la mise au jour d’une architecture ne vaut pas, à elle seule, démonstration achevée de toutes les thèses qui peuvent en découler."
+      },
+      {
+        "t": "h",
+        "x": "§3. La portée du Canon",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Ce Canon ne constitue pas une doctrine close. Il constitue un instrument de recherche appelé à s'enrichir à mesure que progressent les investigations. Il gouverne aussi bien la recherche que son exposition, garantissant que le développement de la connaissance procède sans confusion entre les résultats acquis et les perspectives ouvertes."
+      },
+      {
+        "t": "p",
+        "x": "La Science Métamoderne ne demande aucune adhésion préalable. Elle propose une méthode dont la fécondité doit être continuellement éprouvée par la critique, la démonstration et la confrontation avec les faits."
+      },
+      {
+        "t": "h",
+        "x": "CONCLUSION DE LA PARTIE IV",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Au terme de cette reconnaissance réflexive, l'Architecture Préalable d'Intelligibilité apparaît dans sa pleine portée. Elle n'est pas une invention de l'esprit; elle est la reconstitution d'une structure devenue invisible. Elle n'est pas un dogme; elle est un instrument de recherche. Elle n'est pas une fin; elle est le point de départ d'une série de recherches destinées à éprouver, approfondir et prolonger les conséquences de la Science Métamoderne."
+      },
+      {
+        "t": "p",
+        "x": "Les travaux mobilisés dans ce chapitre éclairent, selon des perspectives distinctes et dans les limites de leurs objets propres, certaines exigences de la recherche : l’importance des modèles théoriques dans l’étude des formes et de leurs transformations ; l’analyse des systèmes et des relations ; le rôle de méthodes explicites dans l’organisation des données ; et la fonction de l’hypothèse dans l’orientation de l’investigation, sous le contrôle de l’expérience. Ces rapprochements ne valent pas validation collective de l’architecture théorique développée dans cet ouvrage."
+      },
+      {
+        "t": "p",
+        "x": "L'esprit est désormais prêt à franchir l'ultime seuil. L'Architecture Préalable a été reconnue. Il reste à poursuivre la remontée reconstructive vers le Substratum Commun (Σ), dont la nécessité se précise à mesure que les cohérences retrouvées appellent leurs conditions de possibilité."
+      },
+      {
+        "t": "h",
+        "x": "PARTIE V — LE SUBSTRATUM COMMUN ET L’ABOUTISSEMENT DE L’ORGANON",
+        "n": 3
+      },
+      {
+        "t": "h",
+        "x": "Chapitre I — Le Substratum Commun comme condition de possibilité",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Le Substratum Commun est le niveau vers lequel conduit la remontée reconstructive. Il ne doit pas être introduit comme une entité supplémentaire ajoutée au terme du raisonnement, mais comme la condition dont la nécessité apparaît lorsque les niveaux inférieurs ne suffisent plus à rendre compte des cohérences retrouvées. Chaque niveau supérieur est appelé par une insuffisance du niveau précédent."
+      },
+      {
+        "t": "p",
+        "x": "Dans le paradigme retenu ici, Maât désigne le principe d’intelligibilité au niveau principiel ; Σ en constitue la formalisation contemporaine comme Substratum Commun, reconstruite par la Méthode M. Cette distinction de niveaux ne pose pas deux réalités séparées : elle distingue le principe de sa formalisation dans l’architecture théorique du présent ouvrage."
+      },
+      {
+        "t": "h",
+        "x": "Chapitre II — Les polarités complémentaires",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Les polarités complémentaires π₁ ↔ π₂ sont conservées comme aboutissement de l’analyse structurelle. Elles demeurent au niveau de l’architecture de l’intelligibilité et ne sont pas transformées ici en application normative."
+      },
+      {
+        "t": "h",
+        "x": "Chapitre III — De la double respiration à la reconstruction",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "Ce chapitre remplace fonctionnellement l’ancien chapitre intitulé « L’Équation cyclique universelle ». La matière conservée est la distinction entre deux mouvements: le mouvement descendant, qui conduit du niveau principiel vers la manifestation, et le mouvement reconstructif, qui part du savoir constitué pour rechercher les conditions de sa cohérence. La formalisation reconstructive retenue est K→M→K'→Σ."
+      },
+      {
+        "t": "h",
+        "x": "Chapitre IV — La Science Métamoderne comme Organon de réintégration",
+        "n": 3
+      },
+      {
+        "t": "p",
+        "x": "La Science Métamoderne est conservée comme aboutissement méthodologique du Tome I. Elle désigne une architecture de pensée et un Organon de réintégration, non une discipline supplémentaire. Le Tome I fonde l’instrument; le Tome II en éprouve la fécondité."
+      },
+      {
+        "t": "p",
+        "x": "Le statut de Livre encyclopédique universel prend ici son sens précis : non une encyclopédie d’accumulation exhaustive, ni une fusion des disciplines, mais une recherche des conditions communes qui rendent leurs savoirs comparables, critiquables et réintégrables sans effacer leurs différences. La chaîne phénoménologique jusqu’à la formalisation, la reconstruction K→M→K′→Σ et le Référentiel d’Intelligibilité (R) remplissent des fonctions distinctes et complémentaires : la première explicite la genèse des opérations de connaissance ; la deuxième organise la remontée reconstructive ; le troisième permet d’examiner concrètement la cohérence du savoir constitué et les écarts qui appellent reconstruction. C’est leur articulation, et non leur simple juxtaposition, qui donne sa portée opératoire à l’ambition encyclopédique universelle du Tome I."
       }
     ]
   },
@@ -2158,8 +3238,10 @@ export const TOME_I_TEXTES: TexteLecture[] = [
     "slug": "conclusion-generale",
     "titre": "Tome I — Conclusion générale",
     "sous_titre": null,
-    "etiquette": "CONCLUSION · ",
-    "extrait": "I. Le bilan de l’ascension Le Tome I a suivi une remontée progressive : du Monde Observable à l’Anomalie, de l’Anomalie à la Question, de la Question au Voile, du Voile au Filtrage, du Filtrage à la Charnière, puis de la Charnière à l’Architecture Préalable d’intelligibilité et au Substratum Commun. Cette progression n’est pas une succession arbitraire de concepts. Chaque niveau est appelé par une insuffisance apparue au…",
+    "intitule": "Conclusion générale",
+    "etiquette": "APERÇU DE LA CONCLUSION · ",
+    "extrait": "L’architecture reconstruite peut être lue selon deux orientations complémentaires. L’ordre ontologique décrit la descente des conditions principielle et structurelle vers les niveaux de manifestation et de connaissance constituée : Σ → (π₁ ↔ π₂) → (V ↔ F) → S → K. L’ordre épistémologique décrit la remontée reconstructive à partir du savoir constitué : K → M → K′ → Σ. Ces deux ordres ne constituent pas deux systèmes concurrents ; ils sont deux lectures d’une même architecture, selon des directions différentes. Le Tome I établit une dynamique reconstructive de l’intelligibilité. Le savoir constitué K n’est pas tenu pour un terme définitif : il devient le point de départ d’une reprise méthodique.",
+    "suite_reservee": true,
     "blocs": [
       {
         "t": "h",
@@ -2169,7 +3251,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "h",
         "x": "I. Le bilan de l’ascension",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -2178,7 +3260,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "h",
         "x": "II. Les deux ordres de l’architecture",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -2187,7 +3269,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "h",
         "x": "III. Ce que le Tome I établit",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -2196,7 +3278,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "h",
         "x": "IV. Le statut de l’Organon",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -2205,7 +3287,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "h",
         "x": "V. La frontière du présent Tome",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -2214,7 +3296,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "h",
         "x": "VI. Ouverture vers le Tome II",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",
@@ -2223,7 +3305,7 @@ export const TOME_I_TEXTES: TexteLecture[] = [
       {
         "t": "h",
         "x": "VII. Formulation de clôture",
-        "n": 3
+        "n": 4
       },
       {
         "t": "p",

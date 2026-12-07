@@ -244,6 +244,8 @@ async function amorcerTextesLecture(payload: Payload) {
             extrait: t.extrait,
             exergue: t.exergue,
             exergue_source: t.exergue_source,
+            intitule: t.intitule,
+            suite_reservee: t.suite_reservee ?? false,
             blocs: t.blocs.map(blocPayload),
           },
         });

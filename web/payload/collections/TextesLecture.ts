@@ -194,6 +194,26 @@ export const TextesLecture: CollectionConfig = {
     { name: "titre", type: "text", label: "Titre", required: true },
     { name: "sous_titre", type: "text", label: "Sous-titre" },
     {
+      name: "intitule",
+      type: "text",
+      label: "Intitulé de la lecture",
+      admin: {
+        description:
+          "Titre de la page de lecture et libellé dans la liste « Extraits en accès libre » de la page Les ouvrages (ex. « Partie IV, chapitre I — … »). Laisser vide pour reprendre le titre.",
+      },
+    },
+    {
+      name: "suite_reservee",
+      type: "checkbox",
+      label: "La suite du texte est réservée à l’édition intégrale",
+      defaultValue: false,
+      admin: {
+        position: "sidebar",
+        description:
+          "Ajoute, sous le texte, l’encart « Poursuivre cette lecture ». Ne collez jamais dans le corps du texte la partie réservée : tout ce qui s’y trouve est public.",
+      },
+    },
+    {
       type: "collapsible",
       label: "Extrait (page Les ouvrages)",
       fields: [
@@ -233,7 +253,7 @@ export const TextesLecture: CollectionConfig = {
     {
       name: "blocs",
       type: "blocks",
-      label: "Corps du texte (lecture intégrale)",
+      label: "Corps du texte (partie publique)",
       labels: { singular: "Bloc", plural: "Blocs" },
       blocks: [paragraphe, intertitre, formule, liste, citation, note],
     },

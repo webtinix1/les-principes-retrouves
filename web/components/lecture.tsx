@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import Link from "@/components/lien";
 import type { BlocLecture, TexteLecture } from "@/content/lectures";
 
 /**
@@ -85,6 +86,32 @@ export function CorpsLecture({ texte, niveau = 2 }: { texte: TexteLecture; nivea
         <Bloc key={i} bloc={bloc} niveau={niveau} />
       ))}
     </>
+  );
+}
+
+/** Textes de l'encart de coupure (Site › Lecture des tomes). */
+export type LibellesSuite = {
+  titre: string;
+  texte: string;
+  connexion: string;
+  mention: string;
+};
+
+/**
+ * Encart de coupure, sous la partie publique d'un texte dont la suite est
+ * réservée à l'édition intégrale. Il ne contient aucun texte réservé : celui-ci
+ * n'est jamais envoyé au navigateur. Renvoi vers la connexion de l'Espace utilisateurs.
+ */
+export function SuiteReservee({ libelles }: { libelles: LibellesSuite }) {
+  return (
+    <aside className="suite-reservee" aria-label={libelles.titre}>
+      <h2 className="titre-h3">{libelles.titre}</h2>
+      <p>{libelles.texte}</p>
+      <p>
+        <Link href="/espace-utilisateurs?panneau=connexion">{libelles.connexion}</Link>
+      </p>
+      <p className="note">{libelles.mention}</p>
+    </aside>
   );
 }
 
