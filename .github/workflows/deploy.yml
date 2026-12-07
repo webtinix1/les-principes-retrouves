@@ -86,7 +86,7 @@ jobs:
             printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           else
             echo "::warning::DEPLOY_KNOWN_HOSTS absent : empreinte du serveur relevée à la volée (ssh-keyscan), donc non vérifiée."
-            ssh-keyscan -p "$PORT" -H "$HOST" > ~/.ssh/known_hosts 2>/dev/null
+            ssh-keyscan -4 -p "$PORT" -H "$HOST" > ~/.ssh/known_hosts 2>/dev/null
           fi
           chmod 600 ~/.ssh/known_hosts
 
@@ -103,7 +103,9 @@ jobs:
           # avec l'entrée standard fermée. Exécuté directement par « bash -s », toute
           # commande qui lit stdin (docker compose exec, ssh…) avalerait la suite du
           # script, qui s'arrêterait là en silence.
-          ssh -i ~/.ssh/deploy_key -p "$PORT" \
+          # -4 : les runners GitHub n'ont pas d'IPv6. Si DEPLOY_HOST a aussi une adresse
+          # IPv6 (AAAA), ssh échouerait sur celle-ci (« Network is unreachable »).
+          ssh -4 -i ~/.ssh/deploy_key -p "$PORT" \
               -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 \
               "$SSH_USER@$HOST" \
               "T=\$(mktemp) && cat > \"\$T\" && APP_DIR='$APP_DIR' COMMIT='$COMMIT' bash \"\$T\" </dev/null; rc=\$?; rm -f \"\$T\"; exit \$rc" \
