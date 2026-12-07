@@ -64,9 +64,7 @@ export default async function ConceptsPage({ params }: Props) {
                   <div key={j}>
                     <h3>{r.titre}</h3>
                     {r.texte
-                      .split(/
-s*
-/)
+                      .split(/\n\s*\n/)
                       .filter((p) => p.trim())
                       .map((p, k) => (
                         <p key={k}>{p}</p>
