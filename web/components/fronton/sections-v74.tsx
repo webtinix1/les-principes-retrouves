@@ -1,4 +1,5 @@
 import Link from "@/components/lien";
+import { FASCICULE_01_PDF } from "@/lib/fascicule";
 import "./fronton-v74.css";
 
 /**
@@ -7,7 +8,8 @@ import "./fronton-v74.css";
  *
  * Texte en français, en JSX : les autres langues affichent le français pour
  * l’instant. Les renvois vers les pages déclin, Kongo–Kemet et seuil Maât–Σ sont en place ;
- * ceux vers le fascicule PDF restent volontairement omis.
+ * le Fascicule 01 est proposé en PDF dans la section qui clôt le Fronton
+ * (`FasciculeFronton`).
  */
 export function VitrineFronton() {
   return (
@@ -17,7 +19,7 @@ export function VitrineFronton() {
     <div className="ui-v17-vitrine-eyebrow">Portail de recherche — Maât · Σ · Méthode M</div>
     <h2 className="ui-v17-vitrine-title">Retrouver les principes.<br />Reconstruire l’intelligibilité.</h2>
     <p className="ui-v17-vitrine-lead">
-            Depuis Brazzaville, au cœur de l’espace historique Kongo, Les Principes Retrouvés ouvrent un chantier de reconstruction de l’intelligibilité : retrouver les principes, restituer les médiations et reconstruire les articulations qui rendent les savoirs intelligibles.
+            Depuis Brazzaville, au cœur de l’espace historique Kongo, fort d’une profondeur humaine, culturelle et civilisationnelle plurimillénaire, Les Principes Retrouvés ouvrent un chantier de reconstruction de l’intelligibilité : retrouver les principes, restituer les médiations et reconstruire les articulations qui rendent les savoirs intelligibles.
           </p>
     <div className="ui-v17-vitrine-actions">
     <Link className="ui-v17-btn-primary" href="/ouvrage">Découvrir les ouvrages</Link>
@@ -58,6 +60,7 @@ export function CampagneFronton() {
     <div className="campaign-intro"><div className="sequence-kicker"><span className="sequence-number">01</span> Le Manifeste — L’interpellation</div><h2>L’HOMME NOIR N’A PAS VOCATION À RECEVOIR SEULEMENT LE SAVOIR. IL A VOCATION À EN RECONSTRUIRE LES PRINCIPES.</h2><p className="v64-fronton-paragraph v64-paragraph-1">Reconstruire les principes, c’est retrouver les fondements à partir desquels toute discipline scientifique pense son objet, établit ses relations et construit ses connaissances.</p><p className="v64-fronton-paragraph v64-paragraph-2">Cette remontée des faits aux lois, et des lois jusqu’aux principes premiers à partir desquels le réel et le droit redeviennent intelligibles, avait déjà été conceptualisée et prise en charge dans la pratique depuis Kemet, Terre de l’Homme Noir, à travers la matrice de Maât, avant d’être obscurcie par les ruptures de l’histoire et le filtrage des paradigmes dominants.</p><p className="v64-fronton-paragraph v64-paragraph-3">Depuis Brazzaville, au cœur de l’espace historique Kongo, inscrit dans une profondeur plurimillénaire, Les Principes Retrouvés rouvrent ce chantier de portée universelle, qui ne consiste aucunement à accumuler des connaissances supplémentaires, mais à retrouver les principes, restituer les médiations et reconstruire les articulations qui rendent l’unité du savoir intelligible.</p></div><section className="campaign-sequence v63-restored-panel" id="v63-principles-panel"><h2 className="v63-science-line">La science ne commence ni par l’Occident, ni par la formalisation.</h2><section aria-labelledby="v31-principiel-title" className="v31-plan v31-plan-principiel">
     <p className="v31-plan-kicker">I — PLAN PRINCIPIEL : MAÂT–Σ</p>
     <h3 id="v31-principiel-title">Les deux principes fondamentaux de l’intelligibilité</h3>
+    <p aria-label="Proposition d’accompagnement des deux principes fondamentaux" className="v31-recognition-principle recognition-aphorism after-fundamental-principles">Toute connaissance est une reconnaissance.</p>
     <div className="v31-fundamental-principles">
     <article className="v31-fundamental-principle">
     <h4>1. Principe de généralisation ou d’unité structurelle</h4>
@@ -96,12 +99,13 @@ export function CampagneFronton() {
     <div className="sequence-kicker"><span className="sequence-number">05</span> Le diagnostic</div>
     <h2>LE DÉCLIN ANNONCÉ DE L’OCCIDENT</h2>
     <p className="sequence-subtitle">Quand la différenciation cesse de reconstruire l’unité.</p>
-    <p>Le déclin ne commence pas nécessairement par le manque de moyens. Il peut commencer lorsque la différenciation cesse de reconstruire l’unité.</p>
-    <p>Les systèmes contemporains peuvent gagner en complexité opératoire tout en perdant en intelligibilité structurelle. La différenciation peut alors se prolonger en segmentation, favoriser la fragmentation, compromettre les articulations et conduire à une perte progressive de l’intelligibilité commune, jusqu’à la désorientation et à une possible décomposition ou dégradation organique.</p>
-    <p>L’inertie et l’involution constituent des dynamiques associées à ce processus.</p>
-    <p>Ce diagnostic n’énonce pas une fatalité. Il appelle une remontée vers les principes.</p>
-    <div className="campaign-actions"><Link className="btn" href="/declin">Explorer le diagnostic</Link></div>
-    <nav aria-label="Développements intérieurs correspondants" className="v73-deep-links"><Link href="/declin">Consulter le diagnostic développé</Link></nav></section><section className="campaign-sequence" id="sequence-04">
+    <p>Le déclin ne commence pas nécessairement par le manque de moyens. Il commence également, comme c’est le cas présent, lorsque la différenciation cesse de reconstruire l’unité.</p>
+    <p>Les systèmes contemporains, qui avaient gagné en complexité opératoire, ont perdu en intelligibilité structurelle. La différenciation s’est alors prolongée en segmentation, favorisant la fragmentation, compromettant les articulations et conduisant à une perte progressive de l’intelligibilité commune, jusqu’à la désorientation et à une dégradation organique devenue irrémédiable.</p>
+    <p>L’inertie et l’involution constituent dès lors des dynamiques associées à ce processus.</p>
+    <p>D’où l’inexorabilité de la relève civilisationnelle.</p>
+    <p>Le passage du témoin ne relève donc plus d’une simple interrogation prospective : il marque l’ouverture d’un nouveau cycle civilisationnel et pose la question de la matrice appelée à porter la reconstruction de l’unité.</p>
+    <div className="campaign-actions"><Link className="btn" href="/declin">Lire l’article : Le Déclin annoncé de l’Occident</Link></div>
+    <nav aria-label="Développements intérieurs correspondants" className="v73-deep-links"><Link href="/declin">Lire l’article intégral : Le Déclin annoncé de l’Occident</Link></nav></section><section className="campaign-sequence" id="sequence-04">
     <div className="sequence-kicker"><span className="sequence-number">06</span> La réponse principielle</div>
     <h2>MAÂT — LA RECONSTRUCTION DES PRINCIPES</h2>
     <p className="sequence-subtitle">Retrouver le principe d’intelligibilité derrière la diversité des manifestations.</p>
@@ -127,7 +131,7 @@ export function CampagneFronton() {
     <aside aria-label="Chantier Kemet-Kongo" className="v33-kemet-kongo-bridge">
     <p className="v33-kemet-kongo-label">CHANTIER CIVILISATIONNEL</p>
     <h3>KEMET-KONGO</h3>
-    <p>Chantier d’un soubassement civilisationnel possible dans la reconstruction des foyers kémitiques de Thèbes, de Memphis et d’Alexandrie.</p>
+    <p>Reconstruction des articulations civilisationnelles entre l’espace historique Kongo et les foyers kémitiques de Thèbes, de Memphis et d’Alexandrie.</p>
     <p className="v34-cite-extension">La Cité du Savoir ou la Nouvelle Thèbes en prolongent l’horizon de construction.</p>
     </aside>
     <aside aria-label="Rupture métrologique" className="v65-metrology-break"><p className="v65-break-kicker">LA RUPTURE ÉPISTÉMOLOGIQUE</p><h3>L’ACTE DE DÉCÈS DU MONOPOLE DE LA MESURE INSTRUMENTALE</h3><p>Une grandeur n’est pas nécessairement une quantité. La mesure instrumentale ne peut prétendre détenir, à elle seule, le monopole de la détermination du mesurable.</p><p className="v65-break-clarification">Cette rupture ne signifie pas l’abolition des sciences expérimentales ; elle met en cause le monopole épistémique de la mesure instrumentale.</p></aside>
@@ -163,9 +167,9 @@ export function CampagneFronton() {
     </section><section className="campaign-sequence" id="sequence-09">
     <div className="sequence-kicker"><span className="sequence-number">10</span> Le locus Kongo</div>
     <p className="kongo-hook"><strong>LE XIVe SIÈCLE DATE UN ROYAUME. IL NE DATE PAS LA NAISSANCE DE L’ESPACE KONGO.</strong></p><p>La formation politique du Royaume du Kongo, généralement située autour du XIVe siècle de notre ère, ne marque pas le commencement de l’histoire humaine et matérielle de cet espace.</p><h2>KONGO–KEMET : UN CHANTIER DE RECONSTRUCTION CIVILISATIONNELLE</h2>
-    <p>Depuis l’espace historique Kongo, un programme de recherche explore l’hypothèse d’un soubassement civilisationnel possible dans la reconstruction des foyers kémitiques de Thèbes, de Memphis et d’Alexandrie.</p>
-    <p>Cette ambition appelle l’étude des structures, des invariants éventuels, des traces, des chronologies et des trajectoires. Elle ne confond ni ressemblance et filiation, ni convergence et transmission, ni hypothèse et résultat établi.</p>
-    <p>Il s’agit d’instruire une proposition de recherche ambitieuse, par la constitution de corpus et la confrontation des données.</p>
+    <p>Depuis l’espace historique Kongo, fort d’une profondeur humaine, culturelle et civilisationnelle plurimillénaire, un programme de recherche entreprend de reconstruire les articulations civilisationnelles reliant les foyers kémitiques de Thèbes, de Memphis et d’Alexandrie aux matrices historiques et culturelles de l’espace Kongo.</p>
+    <p>Ce chantier porte sur les structures, les invariants, les traces, les chronologies et les trajectoires qui permettent de restituer les continuités et les articulations d’un ensemble civilisationnel dont l’intelligibilité a été fragmentée.</p>
+    <p>La constitution des corpus et la confrontation des données donnent à cette reconstruction son assise documentaire et sa portée scientifique.</p>
     <p>Depuis les profondeurs civilisationnelles de l’espace Kongo — Construire. Éprouver. Transmettre.</p>
     <div className="campaign-actions"><Link className="btn" href="/kongo-kemet">Explorer le programme Kongo–Kemet</Link></div>
     <nav aria-label="Développements intérieurs correspondants" className="v73-deep-links"><Link href="/kongo-kemet">Consulter le programme historique et comparatif</Link></nav></section><section className="campaign-sequence" id="sequence-10">
@@ -178,5 +182,34 @@ export function CampagneFronton() {
     <p>Les Principes Retrouvés ouvrent un chantier auquel sont appelés lecteurs, chercheurs, juristes, historiens, praticiens et interlocuteurs.</p>
     <p className="sequence-subtitle">CONSTRUIRE. ÉPROUVER. TRANSMETTRE.</p>
     <nav aria-label="Développements intérieurs correspondants" className="v73-deep-links"><Link href="/transmission">Découvrir le programme de transmission</Link></nav></section></div>
+  );
+}
+
+/**
+ * Publication autonome — Fascicule 01 : encart placé sous la campagne du
+ * Fronton. Le PDF est celui de l’édition publique, servi tel quel.
+ */
+export function FasciculeFronton() {
+  return (
+    <section aria-label="Publication autonome — Fascicule 01" className="fronton-fascicule-feature content" id="fascicule-01-fronton">
+      <div className="wrap">
+        <div className="fascicule-feature-card">
+          <div className="fascicule-feature-copy">
+            <div className="kicker">PUBLICATION À DÉCOUVRIR · FASCICULE 01</div>
+            <h2>Kongo – Thèbes – Memphis – Alexandrie</h2>
+            <p className="fascicule-subtitle">Synthèse des cinq fiches comparatives</p>
+            <p>Première synthèse documentaire du programme de reconstruction civilisationnelle Kongo–Kemet. Cette édition rassemble les acquis des cinq fiches comparatives, expose les invariants fonctionnels étudiés et distingue les faits établis, les reconstructions, les convergences et les relations historiques particulières à approfondir.</p>
+            <p className="fascicule-meta">Fascicule de recherche · Édition consolidée · Brazzaville — décembre 2026</p>
+            <a className="btn fascicule-download" href={FASCICULE_01_PDF} rel="noopener" target="_blank">Consulter le Fascicule 01 (PDF — 16 pages)</a>
+          </div>
+          <div aria-label="Fascicule de recherche numéro 01" className="fascicule-feature-mark">
+            <span>LES PRINCIPES RETROUVÉS</span>
+            <strong>FASCICULE<br />01</strong>
+            <small>KONGO — KEMET</small>
+          </div>
+        </div>
+      </div>
+      <nav aria-label="Développements intérieurs correspondants" className="v73-deep-links"><Link href="/transmission#fascicule-01-transmission">Retrouver le fascicule dans Transmission</Link></nav>
+    </section>
   );
 }

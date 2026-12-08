@@ -327,3 +327,20 @@
 .v27-threshold-action a:hover{background:#D4AF37;color:#0B2A4A;transform:translateY(-1px)}
 @media(max-width:650px){.v27-threshold-action{padding:17px 12px 22px}.v27-threshold-action a{width:100%;justify-content:center;padding:13px 12px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.v27-threshold-action a{transition:none}}
+
+/* Phrase de reconnaissance, placée sous le titre du plan principiel (panneau I — Maât–Σ). */
+#page-fronton #v63-principles-panel .v31-plan-principiel .recognition-aphorism{display:block;width:min(88%,920px);max-width:920px;box-sizing:border-box;margin:14px auto 22px;padding:18px 24px;text-align:center;color:#f5dfa0;background:linear-gradient(135deg,rgba(212,175,55,.16),rgba(11,42,74,.32));border:1px solid #D4AF37;border-left:4px solid #D4AF37;border-radius:12px;font-family:Georgia,serif;font-size:clamp(1.18rem,2vw,1.55rem);font-weight:700;font-style:italic;line-height:1.45;letter-spacing:.015em;box-shadow:0 5px 18px rgba(0,0,0,.16)}
+
+/* Publication autonome : Fascicule 01 (section sous la campagne du Fronton). */
+#page-fronton .fascicule-feature-card{display:grid;grid-template-columns:minmax(0,2fr) minmax(210px,.8fr);gap:28px;align-items:center;background:#F7F0F1;border:1px solid #D4AF37;border-left:6px solid #D4AF37;border-radius:14px;padding:30px 34px;box-shadow:0 8px 24px rgba(11,42,74,.10)}
+#page-fronton .fascicule-feature-card .kicker{color:#8A6500!important;font-weight:800;letter-spacing:.13em}
+#page-fronton .fascicule-feature-card h2{color:#0B2A4A!important;margin:.45rem 0 .25rem;font-family:Georgia,serif}
+#page-fronton .fascicule-feature-card p{color:#303B49!important}
+#page-fronton .fascicule-feature-card .fascicule-subtitle{color:#725500!important;font-weight:700;font-size:1.08rem}
+#page-fronton .fascicule-feature-card .fascicule-meta{font-size:.92rem;font-weight:600}
+#page-fronton .fascicule-feature-mark{min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;background:#0B2A4A;color:#F7F5EF;border:1px solid #D4AF37;border-radius:10px;padding:20px}
+#page-fronton .fascicule-feature-mark span{color:#E7D49A;font-size:.72rem;letter-spacing:.12em}
+#page-fronton .fascicule-feature-mark strong{color:#F7F5EF;font-family:Georgia,serif;font-size:2rem;line-height:1.15}
+#page-fronton .fascicule-feature-mark small{color:#E7D49A;letter-spacing:.14em}
+#page-fronton .fascicule-download{display:inline-block;text-decoration:none;background:#D4AF37;color:#0B2A4A!important;font-weight:800;border:1px solid #A98212}
+@media(max-width:760px){#page-fronton .fascicule-feature-card{grid-template-columns:1fr;padding:22px 18px}}
