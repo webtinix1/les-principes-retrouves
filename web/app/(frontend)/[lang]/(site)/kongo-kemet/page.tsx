@@ -41,37 +41,30 @@ export default async function KongoKemetPage({ params }: Props) {
             La formation politique du Royaume du Kongo, généralement située autour du XIVe siècle de notre ère, ne
             marque pas le commencement de l’histoire humaine et matérielle de cet espace.
           </p>
-          <p>Reconstruction d’une hypothèse de soubassement civilisationnel</p>
+          <p>Thèse directrice et reconstruction des articulations historiques et civilisationnelles Kongo–Kemet</p>
         </div>
       </div>
       <div className="research-body">
         <section className="research-section">
-          <h2>1. L’hypothèse directrice</h2>
+          <h2>1. La thèse directrice</h2>
           <p>
-            L’espace civilisationnel Kongo est envisagé comme un soubassement civilisationnel possible dans la
-            reconstruction des foyers kémitiques de Thèbes, de Memphis et d’Alexandrie.
+            L’espace historique Kongo possède une profondeur humaine, culturelle et civilisationnelle plurimillénaire, antérieure à la formation politique du Royaume du Kongo. Cette profondeur constitue le point de départ de la reconstruction des articulations civilisationnelles entre les matrices historiques et culturelles de l’espace Kongo et les foyers kémitiques de Thèbes, de Memphis et d’Alexandrie.
           </p>
           <div className="research-note">
-            Cette hypothèse est audacieuse et doit être instruite, non neutralisée ni présentée comme déjà démontrée. Le
-            programme vise à rechercher, établir, comparer et reconstruire les structures, les invariants éventuels, les
-            configurations, les traces et les trajectoires qui pourraient étayer, préciser, transformer ou réfuter cette
-            proposition.
+            Le programme assume cette perspective de reconstruction civilisationnelle. Il en établit les articulations par l’étude des structures, des invariants, des configurations, des traces, des chronologies et des trajectoires. La distinction entre profondeur historique établie, relations documentées et interprétations reconstruites demeure une exigence de méthode ; elle ne doit pas devenir un principe d’effacement de la thèse.
           </div>
         </section>
         <section className="research-section">
-          <h2>2. Les questions centrales</h2>
+          <h2>2. Les questions centrales de la reconstruction</h2>
+          <p>
+            La thèse directrice étant posée, le travail porte sur l’établissement différencié de ses articulations historiques et civilisationnelles. Il s’agit de préciser les dimensions du soubassement étudié — substrat, antériorité, relation structurale, circulation, transmission et continuité — et d’en restituer les configurations sans confondre leurs statuts.
+          </p>
           <ul className="research-list">
-            <li>
-              Que signifie précisément « soubassement » : substrat, antériorité, relation structurale, circulation,
-              transmission, continuité, ou une combinaison de ces dimensions ?
-            </li>
-            <li>Quelles chronologies sont impliquées et lesquelles sont documentées ?</li>
-            <li>
-              Quelles données matérielles, linguistiques, symboliques, historiques ou organisationnelles peuvent être
-              mobilisées ?
-            </li>
-            <li>Quels mécanismes de transmission ou de transformation peuvent être établis ?</li>
-            <li>Quelles propositions sont susceptibles d’être vérifiées, révisées ou réfutées ?</li>
+            <li>Quelles chronologies locales et interrégionales permettent de situer les configurations étudiées ?</li>
+            <li>Quelles données matérielles, linguistiques, symboliques, historiques ou organisationnelles éclairent chacune de ces configurations ?</li>
+            <li>Quels mécanismes de circulation, de transmission, de transformation ou de continuité ressortent des corpus et des contextes documentés ?</li>
+            <li>Quelles relations sont établies, lesquelles relèvent d’une reconstruction argumentée et lesquelles exigent encore des matériaux spécifiques ?</li>
+            <li>Quelles interprétations concurrentes doivent être confrontées afin de préciser la portée de chaque résultat ?</li>
           </ul>
         </section>
         <section className="research-section">
@@ -171,24 +164,22 @@ export default async function KongoKemetPage({ params }: Props) {
           </p>
         </section>
         <section className="research-section">
-          <h2>6. L’articulation avec Maât–Σ</h2>
+          <h2>6. L’articulation avec Maât–Σ et la méthode reconstructive</h2>
           <p>
-            Le programme explore les possibilités d’articulation entre l’étude des configurations civilisationnelles, la
-            reconstruction des principes et la matrice Maât–Σ, sans imposer celle-ci comme grille qui prédétermine les
-            résultats.
+            La matrice Maât–Σ constitue le fondement épistémologique de cette entreprise de reconstruction. Maât désigne le principe d’intelligibilité au niveau principiel ; Σ en constitue la formalisation structurelle contemporaine. Cette matrice fournit le principe à partir duquel les structures, les relations et les transformations civilisationnelles sont examinées. Elle ne préjuge pas des résultats particuliers : elle rend possible leur mise en relation et leur intelligibilité.
           </p>
           <p>
-            La Chaîne Reconstructive de la Genèse de l’Intelligibilité pourrait fournir un protocole de remontée des
-            manifestations vers les relations et les principes. Son rôle dans ce programme doit être explicité et
-            évalué, et non simplement affirmé.
+            La Chaîne Reconstructive de la Genèse de l’Intelligibilité constitue l’instrument méthodologique de cette recherche. Elle organise la remontée des manifestations observables vers les relations, les médiations et les principes qui structurent les configurations étudiées. Elle permet de confronter les données, de restituer les articulations et de ne pas réduire la reconstruction à la juxtaposition de ressemblances.
+          </p>
+          <p>
+            La pyramide Maât–Σ, la Chaîne Reconstructive et la Méthode M conservent leurs fonctions distinctes : architecture préalable d’intelligibilité, genèse des opérations de connaissance et mouvement de reconstruction à partir du savoir constitué. Leur articulation donne au programme son assise épistémologique et méthodologique.
           </p>
         </section>
         <section className="research-section">
           <h2>7. Les phases du programme</h2>
           <ol className="research-list">
             <li>
-              <strong>Définition :</strong> stabiliser l’hypothèse, les termes, les chronologies, les sites et les
-              corpus.
+              <strong>Définition :</strong> préciser les propositions particulières, les termes opératoires, les chronologies, les sites et les corpus à partir de la thèse directrice.
             </li>
             <li>
               <strong>Constitution du corpus :</strong> inventorier les sources, les sites, les collections et les
@@ -211,14 +202,22 @@ export default async function KongoKemetPage({ params }: Props) {
         <section className="research-section">
           <h2>8. Portée et exigence de preuve</h2>
           <p>
-            L’ambition n’est pas neutralisée ; elle est rendue examinable. Les données doivent être documentées et leur
-            provenance rendue visible. Les lacunes et controverses doivent être exposées. L’hypothèse initiale doit
-            rester distincte des résultats acquis et pouvoir être précisée, transformée ou partiellement rejetée en
-            fonction des résultats.
+            L’ambition civilisationnelle et la thèse directrice du programme sont pleinement assumées. Les données mobilisées doivent être documentées et leur provenance rendue visible ; les chronologies, les continuités et les articulations particulières sont établies à partir des corpus, des contextes et des méthodes appropriés. La critique des sources sert à consolider la reconstruction et à préciser la portée des résultats ; elle ne transforme pas les limites d’un corpus particulier en réserve générale sur l’ensemble du programme.
           </p>
           <p>
-            Les rapprochements phonétiques ou symboliques isolés ne constituent pas, à eux seuls, des preuves de
-            filiation.
+            Une ressemblance n’est pas encore une filiation ; une contemporanéité n’est pas une preuve de contact ; une lacune documentaire n’est pas une preuve d’absence. Cette règle porte sur l’établissement des relations historiques particulières : elle organise la démonstration, sans suspendre la thèse directrice.
+          </p>
+          <p>
+            Les rapprochements phonétiques ou symboliques isolés ne constituent pas, à eux seuls, des preuves de filiation. Toute proposition de transmission ou de continuité doit être étayée par des indices convergents, replacés dans leurs contextes chronologiques, linguistiques, matériels et historiques.
+          </p>
+        </section>
+        <section className="research-section">
+          <h2>9. Hiérarchie des niveaux de démonstration</h2>
+          <p>
+            Le programme distingue constamment quatre niveaux complémentaires : les faits et observations documentés ; les comparaisons fonctionnelles fondées sur des critères explicites ; les reconstructions de structures et d’articulations ; enfin, les propositions relatives aux mécanismes historiques de circulation, de transmission ou de filiation. Ces niveaux se répondent sans se confondre.
+          </p>
+          <p>
+            La profondeur plurimillénaire de l’espace historique Kongo constitue le socle du programme. Les relations particulières entre cet espace et les foyers kémitiques sont étudiées à partir de leurs traces, de leurs chronologies et de leurs médiations. La démonstration progresse ainsi par établissement des articulations, sans réduire la thèse directrice à la somme provisoire des fiches déjà constituées.
           </p>
         </section>
         <div className="campaign-actions">

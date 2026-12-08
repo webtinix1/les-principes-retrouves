@@ -6,6 +6,7 @@ import { getArticlesUne } from "@/lib/blog";
 import { getNavigation } from "@/lib/navigation-textes";
 import { pageMetadata } from "@/lib/seo";
 import { langueDe } from "@/lib/i18n-serveur";
+import { FASCICULE_01_PDF } from "@/lib/fascicule";
 
 type Props = { params: Promise<{ lang: string }> };
 import "./accueil.css";
@@ -240,7 +241,10 @@ export default async function Accueil({ params }: Props) {
           </div>
           <p className="editorial-note">{t["v74_diptyque.note"]}</p>
           <p className="editorial-note fascicule-inline-link">
-            <strong>{t["v74_diptyque.fascicule_etiquette"]}</strong> {t["v74_diptyque.fascicule_texte"]}
+            <strong>{t["v74_diptyque.fascicule_etiquette"]}</strong>{" "}
+            <a href={FASCICULE_01_PDF} rel="noopener" target="_blank">
+              {t["v74_diptyque.fascicule_texte"]}
+            </a>
           </p>
         </div>
       </section>
