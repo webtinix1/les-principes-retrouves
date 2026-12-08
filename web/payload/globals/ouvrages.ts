@@ -10,7 +10,8 @@ import { revaliderChemins } from "../revalidation";
  * page produit et le colle ici. Tant qu'un lien est vide, aucun bouton
  * d'achat n'apparaît pour ce tome sur le site ; dès qu'il est renseigné, le
  * bouton « Acquérir le Tome … » s'affiche (L'Ouvrage, sommaire du tome,
- * fin de chaque texte en lecture libre) et ouvre la page Chariow.
+ * fin de chaque texte en lecture libre) et ouvre la page Chariow. Le diptyque
+ * (page Acquérir les ouvrages) suit la même règle.
  */
 
 /** Lien vide accepté ; sinon une adresse https complète. */
@@ -24,7 +25,7 @@ const validerLien: TextFieldSingleValidation = (valeur) => {
   }
 };
 
-function tome(nom: "tome_i" | "tome_ii", libelle: string): Field {
+function tome(nom: "tome_i" | "tome_ii" | "diptyque", libelle: string): Field {
   return {
     name: nom,
     type: "group",
@@ -74,7 +75,7 @@ export const VenteOuvrages: GlobalConfig = {
   versions: { max: 20 },
   hooks: {
     // L'Ouvrage, les sommaires et tous les textes des tomes.
-    afterChange: [() => revaliderChemins(cheminsOuvrage())],
+    afterChange: [() => revaliderChemins([...cheminsOuvrage(), "/achat"])],
   },
-  fields: [tome("tome_i", "Tome I"), tome("tome_ii", "Tome II")],
+  fields: [tome("tome_i", "Tome I"), tome("tome_ii", "Tome II"), tome("diptyque", "Diptyque (Tome I + Tome II)")],
 };

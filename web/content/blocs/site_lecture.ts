@@ -57,5 +57,10 @@ export const SITE_LECTURE_BLOCS: PageBlocs = {
     s("acquerir.bouton", "Bouton d’achat", `Achat (L’Ouvrage, sommaires, fin de texte)${MARQUEUR_TOME}`, "Acquérir le {tome}"),
     s("acquerir.nouvel_onglet", "Précision pour lecteurs d’écran", "Achat — texte invisible lu par les lecteurs d’écran", "(ouvre la page de paiement dans un nouvel onglet)"),
     s("acquerir.paiement", "Mention de paiement", "Achat — sous le bouton", "Paiement sécurisé via Chariow"),
+
+    s("suite.titre", "Coupure — titre", `${LECTURE} — encart sous la partie publique d’un texte dont la suite est réservée`, "Poursuivre cette lecture"),
+    s("suite.texte", "Coupure — texte", `${LECTURE} — encart sous la partie publique`, "La suite de ce texte appartient à l’édition intégrale. Son accès est réservé aux abonnés."),
+    s("suite.connexion", "Coupure — lien de connexion", `${LECTURE} — encart sous la partie publique ; mène à la connexion de l’Espace utilisateurs`, "Se connecter à l’espace utilisateurs"),
+    s("suite.mention", "Coupure — mention", `${LECTURE} — encart sous la partie publique`, "Accès intégral — abonnement requis"),
   ],
 };

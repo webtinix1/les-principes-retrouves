@@ -191,7 +191,7 @@ const sousTextes = (v: unknown) => (Array.isArray(v) ? (v as Ligne[]).map((x) =>
 /* ── Vente des ouvrages (liens d'achat Chariow) ─────────────────────────── */
 
 export type OffreTome = { lien: string; prix?: string; format?: string };
-export type VenteOuvrages = Partial<Record<"tome-i" | "tome-ii", OffreTome>>;
+export type VenteOuvrages = Partial<Record<"tome-i" | "tome-ii" | "diptyque", OffreTome>>;
 
 /** Offre d'un tome : présente seulement si un lien d'achat est renseigné. */
 function offre(v: unknown): OffreTome | undefined {
@@ -213,7 +213,7 @@ export const getVenteOuvrages = cache(
           locale: langue,
           fallbackLocale: LANGUE_DEFAUT,
         })) as unknown as Ligne;
-        return { "tome-i": offre(g.tome_i), "tome-ii": offre(g.tome_ii) };
+        return { "tome-i": offre(g.tome_i), "tome-ii": offre(g.tome_ii), diptyque: offre(g.diptyque) };
       },
       {},
       "vente des ouvrages",
@@ -256,6 +256,8 @@ function texteLecture(d: Ligne): TexteLecture {
     extrait: facultatif(d.extrait),
     exergue: facultatif(d.exergue),
     exergue_source: facultatif(d.exergue_source),
+    intitule: facultatif(d.intitule),
+    suite_reservee: d.suite_reservee === true ? true : undefined,
     blocs: Array.isArray(d.blocs)
       ? (d.blocs as Ligne[]).map(blocLecture).filter((b): b is BlocLecture => b !== null)
       : [],

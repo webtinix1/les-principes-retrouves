@@ -17,6 +17,7 @@ const TOME_II = "Carte « Tome II »";
 const LECTEUR =
   "Lecteur « Choisir un texte » — les textes eux-mêmes (extraits et lectures intégrales) se modifient dans Ouvrage › Textes des tomes";
 const DIPTYQUE = "Section finale « Le diptyque »";
+const ACCES = "Section « Extraits en accès libre » (liste des lectures, sous l’en-tête)";
 const V74_EXTRAITS = "Section « Découvrir les ouvrages — extraits choisis »";
 
 /**
@@ -148,7 +149,7 @@ export const OUVRAGE_BLOCS: PageBlocs = {
       "lecteur.note",
       "Note sous le lecteur",
       LECTEUR,
-      "Les textes liminaires, les chapitres sélectionnés et les conclusions sont accessibles dans leur intégralité. Chaque extrait ouvre directement le texte auquel il se rapporte.",
+      "Les textes liminaires, les chapitres sélectionnés et les conclusions sont proposés en extraits ; la suite appartient aux éditions complètes. Chaque extrait ouvre directement le texte auquel il se rapporte.",
     ),
 
     s("diptyque.titre", "Titre", DIPTYQUE, "Le diptyque : premier corpus démonstratif du Livre des livres"),
@@ -194,5 +195,15 @@ export const OUVRAGE_BLOCS: PageBlocs = {
       V74_EXTRAITS,
       "Consulter les modalités d’acquisition",
     ),
+
+    s("acces.titre", "Titre de section", ACCES, "Extraits en accès libre"),
+    s(
+      "acces.chapeau",
+      "Chapeau",
+      ACCES,
+      "Pour approfondir la découverte, certains textes des deux ouvrages sont proposés en extraits. Ces lectures autonomes ne remplacent pas les éditions complètes.",
+    ),
+    s("acces.tome_i", "Intertitre « Tome I »", ACCES, "Tome I"),
+    s("acces.tome_ii", "Intertitre « Tome II »", ACCES, "Tome II"),
   ],
 };

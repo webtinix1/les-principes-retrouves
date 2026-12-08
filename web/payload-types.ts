@@ -153,6 +153,8 @@ export interface Config {
     'contenu-note-epistemologique-2': ContenuNoteEpistemologique2;
     'contenu-concepts': ContenuConcept;
     'contenu-ouvrage': ContenuOuvrage;
+    'contenu-ouvrage-2': ContenuOuvrage2;
+    'contenu-achat': ContenuAchat;
     'contenu-librairie': ContenuLibrairie;
     'contenu-librairie-2': ContenuLibrairie2;
     'contenu-librairie-3': ContenuLibrairie3;
@@ -193,6 +195,8 @@ export interface Config {
     'contenu-note-epistemologique-2': ContenuNoteEpistemologique2Select<false> | ContenuNoteEpistemologique2Select<true>;
     'contenu-concepts': ContenuConceptsSelect<false> | ContenuConceptsSelect<true>;
     'contenu-ouvrage': ContenuOuvrageSelect<false> | ContenuOuvrageSelect<true>;
+    'contenu-ouvrage-2': ContenuOuvrage2Select<false> | ContenuOuvrage2Select<true>;
+    'contenu-achat': ContenuAchatSelect<false> | ContenuAchatSelect<true>;
     'contenu-librairie': ContenuLibrairieSelect<false> | ContenuLibrairieSelect<true>;
     'contenu-librairie-2': ContenuLibrairie2Select<false> | ContenuLibrairie2Select<true>;
     'contenu-librairie-3': ContenuLibrairie3Select<false> | ContenuLibrairie3Select<true>;
@@ -672,6 +676,14 @@ export interface TextesLecture {
   slug: string;
   titre: string;
   sous_titre?: string | null;
+  /**
+   * Titre de la page de lecture et libellé dans la liste « Extraits en accès libre » de la page Les ouvrages (ex. « Partie IV, chapitre I — … »). Laisser vide pour reprendre le titre.
+   */
+  intitule?: string | null;
+  /**
+   * Ajoute, sous le texte, l’encart « Poursuivre cette lecture ». Ne collez jamais dans le corps du texte la partie réservée : tout ce qui s’y trouve est public.
+   */
+  suite_reservee?: boolean | null;
   /**
    * Petite mention au-dessus du titre de l’extrait, ex. « TEXTE LIMINAIRE · » ou « CHAPITRE INTÉGRAL · ».
    */
@@ -1468,6 +1480,8 @@ export interface TextesLectureSelect<T extends boolean = true> {
   slug?: T;
   titre?: T;
   sous_titre?: T;
+  intitule?: T;
+  suite_reservee?: T;
   etiquette?: T;
   extrait?: T;
   exergue?: T;
@@ -3309,6 +3323,10 @@ export interface ContenuOuvrage {
   entete_texte?: string | null;
   intro_chapeau?: string | null;
   intro_statuts?: string | null;
+  acces_titre?: string | null;
+  acces_chapeau?: string | null;
+  acces_tome_i?: string | null;
+  acces_tome_ii?: string | null;
   tome_i_couverture_alt?: string | null;
   tome_i_rubrique?: string | null;
   tome_i_titre?: string | null;
@@ -3342,10 +3360,58 @@ export interface ContenuOuvrage {
   diptyque_tome_i?: string | null;
   diptyque_tome_ii?: string | null;
   diptyque_corpus?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Textes de la page /ouvrage. Un champ vidé fait revenir le texte d'origine.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-ouvrage-2".
+ */
+export interface ContenuOuvrage2 {
+  id: string;
   extraits_titre?: string | null;
   extraits_chapeau?: string | null;
   extraits_integralite?: string | null;
   extraits_bouton?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Textes de la page /achat. Un champ vidé fait revenir le texte d'origine.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-achat".
+ */
+export interface ContenuAchat {
+  id: string;
+  seo_titre?: string | null;
+  seo_description?: string | null;
+  entete_surtitre?: string | null;
+  entete_titre?: string | null;
+  entete_texte?: string | null;
+  intro_chapeau?: string | null;
+  tome_i_rubrique?: string | null;
+  tome_i_titre?: string | null;
+  tome_i_description?: string | null;
+  tome_i_prix?: string | null;
+  tome_i_format?: string | null;
+  tome_i_bouton?: string | null;
+  tome_ii_rubrique?: string | null;
+  tome_ii_titre?: string | null;
+  tome_ii_description?: string | null;
+  tome_ii_prix?: string | null;
+  tome_ii_format?: string | null;
+  tome_ii_bouton?: string | null;
+  diptyque_rubrique?: string | null;
+  diptyque_titre?: string | null;
+  diptyque_description?: string | null;
+  diptyque_prix?: string | null;
+  diptyque_format?: string | null;
+  diptyque_bouton?: string | null;
+  fiche_lien?: string | null;
+  fin_mention?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -4500,6 +4566,10 @@ export interface ContenuSiteLecture {
    */
   navigation_suivant_titre?: string | null;
   navigation_precedent?: string | null;
+  suite_titre?: string | null;
+  suite_texte?: string | null;
+  suite_connexion?: string | null;
+  suite_mention?: string | null;
   citer_titre?: string | null;
   /**
    * Les mots entre accolades ({n}, {tome}…) sont remplacés automatiquement : à conserver.
@@ -4533,6 +4603,14 @@ export interface VenteOuvrage {
     format?: string | null;
   };
   tome_ii?: {
+    /**
+     * Laisser vide tant que le produit n’est pas en vente : le bouton d’achat reste masqué.
+     */
+    lien_achat?: string | null;
+    prix?: string | null;
+    format?: string | null;
+  };
+  diptyque?: {
     /**
      * Laisser vide tant que le produit n’est pas en vente : le bouton d’achat reste masqué.
      */
@@ -5306,6 +5384,10 @@ export interface ContenuOuvrageSelect<T extends boolean = true> {
   entete_texte?: T;
   intro_chapeau?: T;
   intro_statuts?: T;
+  acces_titre?: T;
+  acces_chapeau?: T;
+  acces_tome_i?: T;
+  acces_tome_ii?: T;
   tome_i_couverture_alt?: T;
   tome_i_rubrique?: T;
   tome_i_titre?: T;
@@ -5339,10 +5421,54 @@ export interface ContenuOuvrageSelect<T extends boolean = true> {
   diptyque_tome_i?: T;
   diptyque_tome_ii?: T;
   diptyque_corpus?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-ouvrage-2_select".
+ */
+export interface ContenuOuvrage2Select<T extends boolean = true> {
   extraits_titre?: T;
   extraits_chapeau?: T;
   extraits_integralite?: T;
   extraits_bouton?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contenu-achat_select".
+ */
+export interface ContenuAchatSelect<T extends boolean = true> {
+  seo_titre?: T;
+  seo_description?: T;
+  entete_surtitre?: T;
+  entete_titre?: T;
+  entete_texte?: T;
+  intro_chapeau?: T;
+  tome_i_rubrique?: T;
+  tome_i_titre?: T;
+  tome_i_description?: T;
+  tome_i_prix?: T;
+  tome_i_format?: T;
+  tome_i_bouton?: T;
+  tome_ii_rubrique?: T;
+  tome_ii_titre?: T;
+  tome_ii_description?: T;
+  tome_ii_prix?: T;
+  tome_ii_format?: T;
+  tome_ii_bouton?: T;
+  diptyque_rubrique?: T;
+  diptyque_titre?: T;
+  diptyque_description?: T;
+  diptyque_prix?: T;
+  diptyque_format?: T;
+  diptyque_bouton?: T;
+  fiche_lien?: T;
+  fin_mention?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -6211,6 +6337,10 @@ export interface ContenuSiteLectureSelect<T extends boolean = true> {
   navigation_ouvrages?: T;
   navigation_suivant_titre?: T;
   navigation_precedent?: T;
+  suite_titre?: T;
+  suite_texte?: T;
+  suite_connexion?: T;
+  suite_mention?: T;
   citer_titre?: T;
   citer_reference?: T;
   citer_copier?: T;
@@ -6235,6 +6365,13 @@ export interface VenteOuvragesSelect<T extends boolean = true> {
         format?: T;
       };
   tome_ii?:
+    | T
+    | {
+        lien_achat?: T;
+        prix?: T;
+        format?: T;
+      };
+  diptyque?:
     | T
     | {
         lien_achat?: T;

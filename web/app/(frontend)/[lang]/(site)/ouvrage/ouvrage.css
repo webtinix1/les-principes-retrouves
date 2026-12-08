@@ -50,6 +50,36 @@
 #page-ouvrage .full-reading-body.ouvrage-texte {
   margin: 1rem 0 2rem;
 }
+#page-ouvrage .lecture-integrale-access {
+  max-width: 1120px;
+  margin: 2.5rem auto 0;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid rgba(179, 139, 34, 0.45);
+  border-radius: 14px;
+  background: rgba(11, 42, 74, 0.035);
+}
+#page-ouvrage .lecture-integrale-access h2 {
+  color: var(--navy);
+}
+#page-ouvrage .lecture-integrale-access h3 {
+  margin-top: 1.25rem;
+  color: var(--gold-texte);
+}
+#page-ouvrage .lecture-integrale-access a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#page-ouvrage .suite-reservee {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(179, 139, 34, 0.45);
+  border-radius: 12px;
+  background: rgba(11, 42, 74, 0.035);
+}
+#page-ouvrage .suite-reservee a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 #page-ouvrage .ouvrage-achat {
   margin: 1.25rem 0;
 }

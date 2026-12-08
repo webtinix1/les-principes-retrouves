@@ -51,6 +51,12 @@ export const PAGES_AJOUTEES: PageAjoutee[] = [
       pt: "Caderno de pesquisa",
     },
   },
+  {
+    page_id: "achat",
+    href: "/achat",
+    apres: "utilisateurs",
+    labels: { fr: "Acheter", en: "Buy", es: "Comprar", pt: "Comprar" },
+  },
 ];
 
 /** Insère les pages ajoutées dans une liste de pages du menu, à leur place. */

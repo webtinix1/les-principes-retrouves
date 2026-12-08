@@ -4,6 +4,7 @@ import { CONSTITUTION_BLOCS } from "./constitution";
 import { DECLARATION_BLOCS } from "./declaration";
 import { INSTITUTION_BLOCS } from "./institution";
 import { OUVRAGE_BLOCS } from "./ouvrage";
+import { ACHAT_BLOCS } from "./achat";
 import { NOTE_EPISTEMOLOGIQUE_BLOCS } from "./note_epistemologique";
 import { LABORATOIRE_BLOCS } from "./laboratoire";
 import { TRANSMISSION_BLOCS } from "./transmission";
@@ -38,6 +39,7 @@ export const PAGES_BLOCS: PageBlocs[] = [
   NOTE_EPISTEMOLOGIQUE_BLOCS,
   CONCEPTS_BLOCS,
   OUVRAGE_BLOCS,
+  ACHAT_BLOCS,
   LIBRAIRIE_BLOCS,
   BLOG_BLOCS,
   LABORATOIRE_BLOCS,

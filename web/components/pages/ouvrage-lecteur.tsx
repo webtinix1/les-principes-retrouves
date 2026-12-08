@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { TexteLecture } from "@/content/lectures";
-import { CorpsLecture, ExtraitTexte } from "@/components/lecture";
+import { CorpsLecture, ExtraitTexte, SuiteReservee, type LibellesSuite } from "@/components/lecture";
 
 /**
  * Lecteur des textes de la page Les ouvrages (prototype maître V16, script de
@@ -10,8 +10,9 @@ import { CorpsLecture, ExtraitTexte } from "@/components/lecture";
  * textes du tome, extrait du texte choisi, bouton « Lire le texte intégral »
  * qui affiche la lecture intégrale seule avec une barre de retour.
  *
- * Comme dans le prototype, tous les extraits et lectures intégrales sont dans
- * la page ; seul le texte choisi est affiché.
+ * Comme dans le prototype, tous les extraits et lectures sont dans la page ;
+ * seul le texte choisi est affiché. Les textes dont la suite est réservée n'y
+ * figurent que jusqu'à leur coupure : la suite n'est jamais envoyée.
  */
 
 export type TomeLecteur = {
@@ -35,7 +36,15 @@ export type LibellesLecteur = {
 
 const cleDe = (tome: string, slug: string) => `${tome}/${slug}`;
 
-export function OuvrageLecteur({ tomes, libelles }: { tomes: TomeLecteur[]; libelles: LibellesLecteur }) {
+export function OuvrageLecteur({
+  tomes,
+  libelles,
+  suite,
+}: {
+  tomes: TomeLecteur[];
+  libelles: LibellesLecteur;
+  suite: LibellesSuite;
+}) {
   const premier = tomes.find((t) => t.textes.length > 0);
   const [tomeCourant, setTomeCourant] = useState(premier?.tome ?? "");
   const [choix, setChoix] = useState(premier?.textes[0] ? cleDe(premier.tome, premier.textes[0].slug) : "");
@@ -141,6 +150,7 @@ export function OuvrageLecteur({ tomes, libelles }: { tomes: TomeLecteur[]; libe
           choix={choix}
           integral={integral}
           ouvrirIntegral={libelles.ouvrirIntegral}
+          suite={suite}
         />
       ))}
     </div>
@@ -152,11 +162,13 @@ function TomeTextes({
   choix,
   integral,
   ouvrirIntegral,
+  suite,
 }: {
   tome: TomeLecteur;
   choix: string;
   integral: boolean;
   ouvrirIntegral: string;
+  suite: LibellesSuite;
 }) {
   return (
     <>
@@ -185,6 +197,7 @@ function TomeTextes({
             </summary>
             <div className="full-reading-body">
               <CorpsLecture texte={x} niveau={3} />
+              {x.suite_reservee && <SuiteReservee libelles={suite} />}
             </div>
           </details>
         );
