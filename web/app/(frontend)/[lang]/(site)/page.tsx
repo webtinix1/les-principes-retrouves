@@ -4,6 +4,7 @@ import { getArticlesUne } from "@/lib/blog";
 import { CarteArticle } from "@/components/blog/carte-article";
 import "@/components/blog/blog.css";
 import { pageMetadata, JsonLd, organizationJsonLd, siteWebJsonLd } from "@/lib/seo";
+import { choisir } from "@/lib/choix-langue";
 import { langueDe } from "@/lib/i18n-serveur";
 import { VitrineFronton, CampagneFronton, FasciculeFronton } from "@/components/fronton/sections-v74";
 
@@ -58,7 +59,7 @@ export default async function Fronton({ params }: Props) {
           />
         </a>
         <div className="v27-threshold-action">
-          <Link href="/seuil">Franchir le Seuil <span aria-hidden="true">↓</span></Link>
+          <Link href="/seuil">{choisir(langue)("Franchir le Seuil", "Cross the Threshold", "Cruzar el Umbral", "Transpor o Limiar")} <span aria-hidden="true">↓</span></Link>
         </div>
         <div aria-label={t["thebes_aria"]} className="thebes-river" role="img">
           <div className="thebes-river-title">{t["thebes_titre"]}</div>
@@ -75,9 +76,9 @@ export default async function Fronton({ params }: Props) {
           />
         </div>
       </div>
-      <VitrineFronton />
-      <CampagneFronton />
-      <FasciculeFronton />
+      <VitrineFronton langue={langue} />
+      <CampagneFronton langue={langue} />
+      <FasciculeFronton langue={langue} />
       {une.length > 0 && (
         <section className="fronton-blog" aria-labelledby="fronton-blog-titre">
           <div className="wrap">
