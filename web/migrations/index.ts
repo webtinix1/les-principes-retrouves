@@ -24,6 +24,7 @@ import * as migration_20261206_235900_textes_v74_donnees from './20261206_235900
 import * as migration_20261207_200000_textes_v90_donnees from './20261207_200000_textes_v90_donnees';
 import * as migration_20261207_212531_extraits_acces_schema from './20261207_212531_extraits_acces_schema';
 import * as migration_20261207_235900_extraits_acces_donnees from './20261207_235900_extraits_acces_donnees';
+import * as migration_20261210_230000_liens_chariow_et_fronton from './20261210_230000_liens_chariow_et_fronton';
 
 export const migrations = [
   {
@@ -155,5 +156,10 @@ export const migrations = [
     up: migration_20261207_235900_extraits_acces_donnees.up,
     down: migration_20261207_235900_extraits_acces_donnees.down,
     name: '20261207_235900_extraits_acces_donnees',
+  },
+  {
+    up: migration_20261210_230000_liens_chariow_et_fronton.up,
+    down: migration_20261210_230000_liens_chariow_et_fronton.down,
+    name: '20261210_230000_liens_chariow_et_fronton',
   },
 ];
