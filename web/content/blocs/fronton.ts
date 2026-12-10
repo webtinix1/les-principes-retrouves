@@ -70,7 +70,7 @@ export const FRONTON_BLOCS: PageBlocs = {
       label: "Bandeau — titre",
       type: "simple",
       aide: "Le Fronton — bandeau de la Nouvelle Thèbes",
-      defaut: "LA NOUVELLE THÈBES — CITÉ DU SAVOIR",
+      defaut: "LA NOUVELLE THÈBES, CITÉ DU SAVOIR",
     },
     {
       cle: "fronton.thebes_aria",

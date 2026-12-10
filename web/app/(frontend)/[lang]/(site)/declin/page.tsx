@@ -7,6 +7,9 @@ type Props = { params: Promise<{ lang: string }> };
 
 export const revalidate = 3600;
 
+/** PDF de référence de l’article (servi tel quel depuis public/docs). */
+const DECLIN_PDF = "/docs/le-declin-annonce-de-l-occident.pdf";
+
 const TITRE = "Le déclin annoncé de l’Occident";
 const DESCRIPTION =
   "Quand la différenciation cesse de reconstruire l’unité. Article intégral de Gaudéric MAMBOU : diagnostic structurel et civilisationnel de l’Occident.";
@@ -180,6 +183,7 @@ export default async function DeclinPage({ params }: Props) {
 >
       </main>
       <div className="declin-return">
+        <a href={DECLIN_PDF} target="_blank" rel="noopener">Consulter l’article en PDF</a>
         <Link href="/">← Retour au Fronton</Link>
         <Link href="/ouvrage">Explorer le Diptyque Fondateur (Tome I &amp; Tome II) →</Link>
       </div>

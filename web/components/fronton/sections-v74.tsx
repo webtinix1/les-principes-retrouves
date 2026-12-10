@@ -60,7 +60,6 @@ export function CampagneFronton() {
     <div className="campaign-intro"><div className="sequence-kicker"><span className="sequence-number">01</span> Le Manifeste — L’interpellation</div><h2>L’HOMME NOIR N’A PAS VOCATION À RECEVOIR SEULEMENT LE SAVOIR. IL A VOCATION À EN RECONSTRUIRE LES PRINCIPES.</h2><p className="v64-fronton-paragraph v64-paragraph-1">Reconstruire les principes, c’est retrouver les fondements à partir desquels toute discipline scientifique pense son objet, établit ses relations et construit ses connaissances.</p><p className="v64-fronton-paragraph v64-paragraph-2">Cette remontée des faits aux lois, et des lois jusqu’aux principes premiers à partir desquels le réel et le droit redeviennent intelligibles, avait déjà été conceptualisée et prise en charge dans la pratique depuis Kemet, Terre de l’Homme Noir, à travers la matrice de Maât, avant d’être obscurcie par les ruptures de l’histoire et le filtrage des paradigmes dominants.</p><p className="v64-fronton-paragraph v64-paragraph-3">Depuis Brazzaville, au cœur de l’espace historique Kongo, inscrit dans une profondeur plurimillénaire, Les Principes Retrouvés rouvrent ce chantier de portée universelle, qui ne consiste aucunement à accumuler des connaissances supplémentaires, mais à retrouver les principes, restituer les médiations et reconstruire les articulations qui rendent l’unité du savoir intelligible.</p></div><section className="campaign-sequence v63-restored-panel" id="v63-principles-panel"><h2 className="v63-science-line">La science ne commence ni par l’Occident, ni par la formalisation.</h2><section aria-labelledby="v31-principiel-title" className="v31-plan v31-plan-principiel">
     <p className="v31-plan-kicker">I — PLAN PRINCIPIEL : MAÂT–Σ</p>
     <h3 id="v31-principiel-title">Les deux principes fondamentaux de l’intelligibilité</h3>
-    <p aria-label="Proposition d’accompagnement des deux principes fondamentaux" className="v31-recognition-principle recognition-aphorism after-fundamental-principles">Toute connaissance est une reconnaissance.</p>
     <div className="v31-fundamental-principles">
     <article className="v31-fundamental-principle">
     <h4>1. Principe de généralisation ou d’unité structurelle</h4>
@@ -71,6 +70,7 @@ export function CampagneFronton() {
     <p>« Toute réalité intelligible comporte deux pôles corrélatifs (interne/externe, endogène/exogène, principe/fait), dont la saisie conjointe est nécessaire à la compréhension. »</p>
     </article>
     </div>
+    <p aria-label="Proposition d’accompagnement des deux principes fondamentaux" className="v31-recognition-principle recognition-aphorism after-fundamental-principles">Toute connaissance est une reconnaissance.</p>
     </section><nav aria-label="Développements intérieurs correspondants" className="v73-deep-links"><Link href="/seuil">Approfondir Maât–Σ</Link><Link href="/concepts">Voir les concepts</Link></nav></section><section className="campaign-sequence" id="sequence-06">
     <div className="sequence-kicker"><span className="sequence-number">03</span> Le principe méthodologique</div>
     <h2>LA MÉTHODE M — LE PRINCIPE DE NON-PERTE</h2>
