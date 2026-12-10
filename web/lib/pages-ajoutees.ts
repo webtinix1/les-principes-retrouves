@@ -3,7 +3,7 @@ import type { Langue } from "@/payload/localisation";
 /**
  * Pages de recherche ajoutées au menu (Déclin, Kongo–Kemet, Le Seuil, Carnet).
  * Elles vivent hors de `NAV_PAGES` : leurs libellés sont dans le code (pas de
- * champ du back-office), la page affiche le français dans toutes les langues.
+ * champ du back-office), les pages traduisent leur contenu elles-mêmes (`choisir`).
  * `apres` : entrée du menu qu'elles suivent ; `sinonAvant` : repli si cette
  * entrée est absente de la liste concernée (pages voisines, qui n'ont pas le blog).
  */
@@ -48,7 +48,7 @@ export const PAGES_AJOUTEES: PageAjoutee[] = [
       fr: "Carnet de recherche",
       en: "Research notebook",
       es: "Cuaderno de investigación",
-      pt: "Caderno de pesquisa",
+      pt: "Caderno de investigação",
     },
   },
   {
