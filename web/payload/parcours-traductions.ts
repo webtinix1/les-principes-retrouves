@@ -98,12 +98,21 @@ export function cibles(payload: Payload) {
  * jamais écrasée. Un champ riche n'est rempli que si TOUS ses textes ont une
  * traduction (jamais de paragraphe à moitié traduit). Renvoie aussi le nombre
  * de textes remplis et manquants.
+ *
+ * Exception, limitée aux textes français listés dans `reecrites` : quand un
+ * texte français a été réécrit (maquettes V74/V90), la base garde l'ancienne
+ * traduction de l'ANCIEN texte, qui n'est ni vide ni une copie du français et
+ * ne serait donc jamais remplacée. Pour ces seuls textes, la traduction du
+ * dictionnaire remplace la valeur de la langue cible (un champ riche n'est
+ * réécrit que si tous ses textes ont une traduction). Les autres textes
+ * suivent la règle générale : une traduction saisie n'est jamais écrasée.
  */
 export function remplir(
   champs: Field[],
   fr: unknown,
   cible: unknown,
   dico: Record<string, string>,
+  reecrites: ReadonlySet<string> = new Set(),
 ): { donnees: unknown; remplis: number; manquants: number } {
   let remplis = 0;
   let manquants = 0;
@@ -132,22 +141,33 @@ export function remplir(
         case "text":
         case "textarea":
           if (!loc) break;
+          // Texte français réécrit : l'ancienne traduction est remplacée par celle du nouveau texte.
+          if (aTraduire(v) && reecrites.has(v) && dico[v]) {
+            sortie[champ.name] = dico[v];
+            if (vc !== dico[v]) remplis++;
+          }
           // Une copie exacte du français n'est pas une traduction : elle est remplacée.
-          if (aTraduire(vc) && vc !== v) sortie[champ.name] = vc;
+          else if (aTraduire(vc) && vc !== v) sortie[champ.name] = vc;
           else if (aTraduire(v) && dico[v]) (sortie[champ.name] = dico[v]), remplis++;
           else if (aTraduire(v)) (sortie[champ.name] = null), manquants++;
           break;
         case "richText": {
           if (!loc) break;
-          if (vc && estObj(vc) && JSON.stringify(vc) !== JSON.stringify(v)) {
+          const textes = [] as string[];
+          lexical(v, (s) => (textes.push(s), s));
+          const reecrit = textes.some((s) => reecrites.has(s));
+          if (!reecrit && vc && estObj(vc) && JSON.stringify(vc) !== JSON.stringify(v)) {
             sortie[champ.name] = vc;
             break;
           }
-          const textes = [] as string[];
-          lexical(v, (s) => (textes.push(s), s));
           if (textes.every((s) => dico[s])) {
-            sortie[champ.name] = lexical(v, (s) => dico[s]);
-            remplis += textes.length;
+            const traduit = lexical(v, (s) => dico[s]);
+            if (JSON.stringify(vc) !== JSON.stringify(traduit)) remplis += textes.length;
+            sortie[champ.name] = traduit;
+          } else if (reecrit && vc && estObj(vc) && JSON.stringify(vc) !== JSON.stringify(v)) {
+            // Réécrit mais pas entièrement traduit : on garde l'existant plutôt que de vider.
+            sortie[champ.name] = vc;
+            manquants += textes.filter((s) => !dico[s]).length;
           } else {
             sortie[champ.name] = null;
             manquants += textes.filter((s) => !dico[s]).length;
@@ -195,8 +215,15 @@ function sansSysteme(d: unknown): Record<string, unknown> {
 /**
  * Remplit l'anglais et l'espagnol de tous les contenus traduisibles à partir
  * des dictionnaires « texte français → traduction » (voir `remplir`).
+ * `options.reecrites` : textes français réécrits dont la traduction existante
+ * (celle de l'ancien texte) doit être remplacée.
  */
-export async function appliquerTraductions(payload: Payload, DICOS: Partial<Record<"en" | "es" | "pt", Record<string, string>>>): Promise<void> {
+export async function appliquerTraductions(
+  payload: Payload,
+  DICOS: Partial<Record<"en" | "es" | "pt", Record<string, string>>>,
+  options: { reecrites?: readonly string[] } = {},
+): Promise<void> {
+  const reecrites = new Set(options.reecrites ?? [])
   const { globals, collections } = cibles(payload)
   const langues = Object.keys(DICOS) as (keyof typeof DICOS)[]
   const bilan = Object.fromEntries(langues.map((l) => [l, { remplis: 0, manquants: 0, erreurs: 0 }])) as Record<string, { remplis: number; manquants: number; erreurs: number }>
@@ -209,7 +236,7 @@ export async function appliquerTraductions(payload: Payload, DICOS: Partial<Reco
       try {
         const fr = await payload.findGlobal({ slug: g.slug as never, locale: 'fr', fallbackLocale: false as never, depth: 0 })
         const cible = await payload.findGlobal({ slug: g.slug as never, locale: langue, fallbackLocale: false as never, depth: 0 })
-        const r = remplir(g.fields, fr, cible, dico)
+        const r = remplir(g.fields, fr, cible, dico, reecrites)
         b.manquants += r.manquants
         if (r.remplis === 0) continue
         await payload.updateGlobal({ slug: g.slug as never, locale: langue, data: sansSysteme(r.donnees) as never, depth: 0 })
@@ -248,7 +275,7 @@ export async function appliquerTraductions(payload: Payload, DICOS: Partial<Reco
             fallbackLocale: false as never,
             depth: 0,
           })
-          const r = remplir(c.fields, fr, cible, dico)
+          const r = remplir(c.fields, fr, cible, dico, reecrites)
           b.manquants += r.manquants
           if (r.remplis === 0) continue
           await payload.update({
