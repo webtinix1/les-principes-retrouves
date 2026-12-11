@@ -26,6 +26,7 @@ import * as migration_20261207_212531_extraits_acces_schema from './20261207_212
 import * as migration_20261207_235900_extraits_acces_donnees from './20261207_235900_extraits_acces_donnees';
 import * as migration_20261210_230000_liens_chariow_et_fronton from './20261210_230000_liens_chariow_et_fronton';
 import * as migration_20261211_090000_traductions_v90 from './20261211_090000_traductions_v90';
+import * as migration_20261211_120000_produits_chariow from './20261211_120000_produits_chariow';
 
 export const migrations = [
   {
@@ -167,5 +168,10 @@ export const migrations = [
     up: migration_20261211_090000_traductions_v90.up,
     down: migration_20261211_090000_traductions_v90.down,
     name: '20261211_090000_traductions_v90',
+  },
+  {
+    up: migration_20261211_120000_produits_chariow.up,
+    down: migration_20261211_120000_produits_chariow.down,
+    name: '20261211_120000_produits_chariow',
   },
 ];
