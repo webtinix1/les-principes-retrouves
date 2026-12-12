@@ -63,8 +63,8 @@ export default async function Fronton({ params }: Props) {
             {choisir(langue)(
               "La pyramide canonique de Maât–Σ — architecture préalable de l’intelligibilité.",
               "The canonical pyramid of Maat–Σ — the prior architecture of intelligibility.",
-              "La pirámide canónica de Maât–Σ — arquitectura previa de la inteligibilidad.",
-              "A pirâmide canónica de Maât–Σ — arquitetura prévia da inteligibilidade.",
+              "La pirámide canónica de Maat–Σ — arquitectura previa de la inteligibilidad.",
+              "A pirâmide canónica de Maat–Σ — arquitetura prévia da inteligibilidade.",
             )}
           </figcaption>
         </figure>
