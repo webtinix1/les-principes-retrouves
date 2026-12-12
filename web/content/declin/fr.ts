@@ -7,7 +7,7 @@ export const fr: ContenuDeclin = {
     "Quand la différenciation cesse de reconstruire l’unité. Article intégral de Gaudéric MAMBOU : diagnostic structurel et civilisationnel de l’Occident.",
   libelleNavigation: "Navigation article",
   retourFronton: "← Retour au Fronton",
-  badge: "Article intégral",
+  badge: "Article intégral · texte rétabli",
   lienPdf: "Consulter l’article en PDF",
   lienRetour: "← Retour au Fronton",
   lienOuvrage: "Explorer le Diptyque Fondateur (Tome I & Tome II) →",

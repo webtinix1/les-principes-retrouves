@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 /**
- * Extraits en accès libre et page « Acquérir les ouvrages », vus par un
+ * Lectures intégrales en accès libre et page « Acquérir les ouvrages », vus par un
  * visiteur anonyme (aucune session) : la partie réservée des textes n'est
  * jamais envoyée au navigateur, la coupure renvoie vers la connexion, et un
  * bouton d'achat n'existe que si le lien produit est renseigné au back-office.
@@ -9,7 +9,7 @@ import { test, expect } from "@playwright/test";
 
 const BASE = process.env.BASE ?? "http://127.0.0.1:3000";
 
-/** Les 13 textes de la liste « Extraits en accès libre ». */
+/** Les 13 textes de la liste « Lectures intégrales en accès libre ». */
 const TEXTES: [string, string][] = [
   ["tome-i", "discours-preliminaire"],
   ["tome-i", "introduction-generale"],
@@ -26,15 +26,14 @@ const TEXTES: [string, string][] = [
   ["tome-ii", "conclusion-generale"],
 ];
 
-test("page Les ouvrages : liste des extraits en accès libre", async ({ request }) => {
+test("page Les ouvrages : liste des lectures en accès libre", async ({ request }) => {
   const rep = await request.get(`${BASE}/fr/ouvrage`);
   expect(rep.status()).toBe(200);
   const html = await rep.text();
-  expect(html).toContain("Extraits en accès libre");
-  expect(html).toContain("certains textes des deux ouvrages sont proposés en extraits");
-  expect(html).not.toContain("Lectures intégrales en accès libre");
-  expect(html).not.toContain("proposés dans leur intégralité");
-  expect(html).not.toContain("lorsque le service sera activé");
+  expect(html).toContain("Lectures intégrales en accès libre");
+  expect(html).toContain("certains textes des deux ouvrages sont proposés dans leur intégralité");
+  expect(html).toContain("Extrait de présentation");
+  expect(html).toContain("sont accessibles dans leur intégralité. Chaque extrait ouvre directement");
   for (const [tome, slug] of TEXTES) expect(html).toContain(`/ouvrage/${tome}/${slug}`);
   // La page embarque le lecteur : la suite réservée n'y figure pas non plus.
   expect(html).not.toContain("ANNEXE DOCTRINALE MAJEURE");
@@ -48,7 +47,11 @@ for (const [tome, slug] of TEXTES) {
     expect(html).toContain("Poursuivre cette lecture");
     expect(html).toContain("La suite de ce texte appartient à l’édition intégrale. Son accès est réservé aux abonnés.");
     expect(html).toContain("/espace-utilisateurs?panneau=connexion");
-    expect(html).not.toContain("lorsque le service sera activé");
+    expect(html).toContain("Connectez-vous à votre espace abonné lorsque le service sera activé sur le site.");
+    expect(html).toContain("Texte reproduit séparément sous son titre propre");
+    expect(html).toContain("← Revenir à la présentation des deux ouvrages");
+    expect(html).toContain("← Retour aux ouvrages");
+    expect(html).toContain("Extrait de lecture");
     expect(html).not.toContain("ANNEXE DOCTRINALE MAJEURE");
   });
 }

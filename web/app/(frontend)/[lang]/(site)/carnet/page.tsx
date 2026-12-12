@@ -115,10 +115,10 @@ export default async function CarnetPage({ params }: Props) {
           </div>
           <div className="blog-empty">
             {c(
-              "Les premières notes seront ajoutées après leur sélection et leur classement. Aucune note de démonstration n’est inventée.",
-              "The first notes will be added once they have been selected and classified. No demonstration note is invented.",
-              "Las primeras notas se añadirán tras su selección y clasificación. No se inventa ninguna nota de demostración.",
-              "As primeiras notas serão acrescentadas depois da sua seleção e classificação. Nenhuma nota de demonstração é inventada.",
+              "Les premières notes seront ajoutées après leur sélection et leur classement. Aucune note de démonstration n’est inventée dans cette maquette.",
+              "The first notes will be added once they have been selected and classified. No demonstration note is invented in this mock-up.",
+              "Las primeras notas se añadirán tras su selección y clasificación. No se inventa ninguna nota de demostración en esta maqueta.",
+              "As primeiras notas serão acrescentadas depois da sua seleção e classificação. Nenhuma nota de demonstração é inventada nesta maqueta.",
             )}
           </div>
         </section>

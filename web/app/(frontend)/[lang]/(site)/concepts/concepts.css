@@ -2,3 +2,54 @@
 #page-concepts [id] {
   scroll-margin-top: 120px;
 }
+
+/* Recherche dans les dix rubriques (maître V16) : composant client, scopé à la page. */
+#page-concepts section.v16-filter-hidden {
+  display: none !important;
+}
+#page-concepts .v16-concept-tools {
+  margin: 1.5rem 0 1rem;
+  padding: 1.25rem 1.4rem;
+  background: #fff;
+  border: 1px solid #ded9cc;
+  border-radius: 8px;
+}
+#page-concepts .v16-concept-tools label {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: #0b2a4a;
+  font-weight: 700;
+}
+#page-concepts .v16-search-row {
+  display: flex;
+  gap: 10px;
+}
+#page-concepts .v16-search-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #c9c3b6;
+  border-radius: 4px;
+  color: #202b36;
+  background: #fcfbf8;
+  font: inherit;
+}
+#page-concepts .v16-search-row button {
+  padding: 10px 16px;
+  border: 1px solid #0b2a4a;
+  border-radius: 4px;
+  color: #fff;
+  background: #0b2a4a;
+  font-weight: 600;
+  cursor: pointer;
+}
+#page-concepts .v16-search-feedback {
+  margin: 0.6rem 0 0;
+  font-size: 0.86rem;
+  color: #5b6677;
+}
+@media (max-width: 480px) {
+  #page-concepts .v16-search-row {
+    flex-direction: column;
+  }
+}

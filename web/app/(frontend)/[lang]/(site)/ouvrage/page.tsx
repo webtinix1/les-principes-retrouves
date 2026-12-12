@@ -4,6 +4,7 @@ import { getTextes } from "@/lib/contenu";
 import { pageMetadata } from "@/lib/seo";
 import { OuvrageLecteur } from "@/components/pages/ouvrage-lecteur";
 import { libellesLecture } from "@/lib/lecture";
+import { textesLectureFixes } from "@/lib/lecture-fixes";
 import { langueDe } from "@/lib/i18n-serveur";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -45,7 +46,7 @@ export default async function OuvragePage({ params }: Props) {
     getVenteOuvrages(langue),
     libellesLecture(langue),
   ]);
-  // Textes dont la suite est réservée : liste « Extraits en accès libre ».
+  // Textes dont la suite est réservée : liste « Lectures intégrales en accès libre ».
   const acces = recueils
     .map((r) => ({
       tome: r.tome,
@@ -53,6 +54,7 @@ export default async function OuvragePage({ params }: Props) {
       textes: r.parties.flatMap((p) => p.textes).filter((x) => x.suite_reservee),
     }))
     .filter((g) => g.textes.length > 0);
+  const fixes = textesLectureFixes(langue);
   const libelleTome: Record<string, string> = { "tome-i": t["lecteur.tome_i"], "tome-ii": t["lecteur.tome_ii"] };
 
   return (
@@ -145,12 +147,14 @@ export default async function OuvragePage({ params }: Props) {
               lireIntegral: t["lecteur.lire_integral"],
               ouvrirIntegral: t["lecteur.ouvrir_integral"],
               retour: t["lecteur.retour"],
+              extrait: fixes.extrait,
             }}
             suite={{
               titre: l["suite.titre"],
               texte: l["suite.texte"],
               connexion: l["suite.connexion"],
               mention: l["suite.mention"],
+              service: fixes.service,
             }}
           />
           <p className="note">{t["lecteur.note"]}</p>

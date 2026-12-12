@@ -677,7 +677,7 @@ export interface TextesLecture {
   titre: string;
   sous_titre?: string | null;
   /**
-   * Titre de la page de lecture et libellé dans la liste « Extraits en accès libre » de la page Les ouvrages (ex. « Partie IV, chapitre I — … »). Laisser vide pour reprendre le titre.
+   * Titre de la page de lecture et libellé dans la liste « Lectures intégrales en accès libre » de la page Les ouvrages (ex. « Partie IV, chapitre I — … »). Laisser vide pour reprendre le titre.
    */
   intitule?: string | null;
   /**

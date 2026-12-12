@@ -6,6 +6,7 @@ import { CopierReference } from "@/components/lecture-suivi";
 import { getRecueil, getRecueils, getVenteOuvrages } from "@/lib/cms";
 import { TEXTES_RETIRES, dureeLecture, type Recueil } from "@/content/lectures";
 import { libellesLecture, remplacer } from "@/lib/lecture";
+import { textesLectureFixes, titrePageLecture } from "@/lib/lecture-fixes";
 import { pageMetadata } from "@/lib/seo";
 import { langueDe } from "@/lib/i18n-serveur";
 import { cheminLangue, type Langue } from "@/lib/i18n";
@@ -82,6 +83,7 @@ export default async function LecturePage({ params }: { params: Promise<{ lang: 
   const [vente, l] = await Promise.all([getVenteOuvrages(langue), libellesLecture(langue)]);
   /** Texte de Site › Lecture des tomes, marqueurs remplis. */
   const t = (cle: string, valeurs?: Record<string, string | number>) => remplacer(l[cle], valeurs);
+  const fixes = textesLectureFixes(langue);
   const tomeRomain = recueil.etiquette.replace("Tome ", "");
   // Référence : *…* = italique à l'écran ; copiée en texte brut, espaces ordinaires.
   const modeleReference = t("citer.reference", { titre: texte.titre, tome: tomeRomain, recueil: recueil.titre });
@@ -95,7 +97,7 @@ export default async function LecturePage({ params }: { params: Promise<{ lang: 
           <div className="eyebrow">
             {t("texte.position", { tome: recueil.etiquette, n: index + 1, total: textes.length })}
           </div>
-          <h1>{texte.intitule ?? texte.titre}</h1>
+          <h1>{titrePageLecture(recueil.tome, texte.slug, langue) ?? texte.intitule ?? texte.titre}</h1>
           {texte.sous_titre && <p>{texte.sous_titre}</p>}
         </div>
       </div>
@@ -105,6 +107,7 @@ export default async function LecturePage({ params }: { params: Promise<{ lang: 
             <Link href="/ouvrage">{t("navigation.ouvrages")}</Link>
             <Link href={base}>{sommaireTome}</Link>
           </div>
+          <p className="reading-source-note">{fixes.source}</p>
           <p className="note">
             {texte.etiquette ?? ""}
             {t("texte.duree", { min: dureeLecture(texte) })}
@@ -113,6 +116,9 @@ export default async function LecturePage({ params }: { params: Promise<{ lang: 
           <div className="full-reading-body ouvrage-texte" id="texte">
             <CorpsLecture texte={texte} />
           </div>
+          <div className="reading-page-foot">
+            <Link href="/ouvrage">{fixes.revenir}</Link>
+          </div>
           {texte.suite_reservee && (
             <SuiteReservee
               libelles={{
@@ -120,6 +126,7 @@ export default async function LecturePage({ params }: { params: Promise<{ lang: 
                 texte: t("suite.texte"),
                 connexion: t("suite.connexion"),
                 mention: t("suite.mention"),
+                service: fixes.service,
               }}
             />
           )}

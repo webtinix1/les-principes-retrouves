@@ -88,3 +88,17 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Pages de lecture : mention de source et lien de retour (maître V16). */
+#page-ouvrage .reading-source-note {
+  color: #64748b;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+#page-ouvrage .reading-page-foot {
+  margin: 2rem 0 1rem;
+}
+#page-ouvrage .reading-page-foot a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

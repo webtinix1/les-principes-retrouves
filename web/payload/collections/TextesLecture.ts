@@ -199,7 +199,7 @@ export const TextesLecture: CollectionConfig = {
       label: "Intitulé de la lecture",
       admin: {
         description:
-          "Titre de la page de lecture et libellé dans la liste « Extraits en accès libre » de la page Les ouvrages (ex. « Partie IV, chapitre I — … »). Laisser vide pour reprendre le titre.",
+          "Titre de la page de lecture et libellé dans la liste « Lectures intégrales en accès libre » de la page Les ouvrages (ex. « Partie IV, chapitre I — … »). Laisser vide pour reprendre le titre.",
       },
     },
     {

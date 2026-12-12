@@ -95,6 +95,8 @@ export type LibellesSuite = {
   texte: string;
   connexion: string;
   mention: string;
+  /** Phrase sur l’espace abonné, avant le lien de connexion (facultative). */
+  service?: string;
 };
 
 /**
@@ -107,6 +109,7 @@ export function SuiteReservee({ libelles }: { libelles: LibellesSuite }) {
     <aside className="suite-reservee" aria-label={libelles.titre}>
       <h2 className="titre-h3">{libelles.titre}</h2>
       <p>{libelles.texte}</p>
+      {libelles.service && <p>{libelles.service}</p>}
       <p>
         <Link href="/espace-utilisateurs?panneau=connexion">{libelles.connexion}</Link>
       </p>
@@ -116,11 +119,21 @@ export function SuiteReservee({ libelles }: { libelles: LibellesSuite }) {
 }
 
 /** Extrait d'un texte (`article.excerpt.interactive-excerpt` du prototype). */
-export function ExtraitTexte({ texte, style }: { texte: TexteLecture; style?: React.CSSProperties }) {
+export function ExtraitTexte({
+  texte,
+  style,
+  libelle,
+}: {
+  texte: TexteLecture;
+  style?: React.CSSProperties;
+  /** Libellé sous le titre (« Extrait de présentation »). */
+  libelle?: string;
+}) {
   return (
     <article className="excerpt interactive-excerpt" style={style}>
       <div className="tag">{texte.etiquette ?? ""}</div>
       <h3>{texte.titre}</h3>
+      {libelle && <span className="reading-label">{libelle}</span>}
       {texte.extrait && <p>{`« ${texte.extrait} »`}</p>}
     </article>
   );
