@@ -7,7 +7,7 @@ export const en: ContenuDeclin = {
     "When differentiation ceases to rebuild unity. Full article by Gaudéric MAMBOU: a structural and civilisational diagnosis of the West.",
   libelleNavigation: "Article navigation",
   retourFronton: "← Back to the Pediment",
-  badge: "Full article",
+  badge: "Full article · text restored",
   lienPdf: "Read the article as a PDF (in French)",
   lienRetour: "← Back to the Pediment",
   lienOuvrage: "Explore the Founding Diptych (Volume I & Volume II) →",

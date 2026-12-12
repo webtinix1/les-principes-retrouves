@@ -41,11 +41,11 @@ export const SITE_LECTURE_BLOCS: PageBlocs = {
     s("sommaire.plan_note", "Note du plan", `${SOMMAIRE} — section Plan, sous le titre`, "Les chapitres marqués « Accès libre » se lisent en ligne. Les autres chapitres, les démonstrations successives et les annexes restent réservés à l'ouvrage."),
 
     // Page de lecture
-    s("texte.position", "Surtitre « Texte n sur N »", `${LECTURE} — en-tête — {tome}, {n} = rang, {total} = nombre de textes`, "{tome} · Texte {n} sur {total}"),
+    s("texte.position", "Surtitre « Texte n sur N »", `${LECTURE} — en-tête — {tome}, {n} = rang, {total} = nombre de textes`, "{tome} · Extrait de lecture"),
     s("texte.duree", "Durée de lecture", `${LECTURE} — avant le texte — {min} = minutes`, "{min} min de lecture"),
     s("rail.sommaire", "Lien « Sommaire du … »", `${COMMUN} — liens de navigation${MARQUEUR_TOME}`, "Sommaire du {tome}"),
     s("navigation.aria", "Libellé d’accessibilité de la navigation", `${COMMUN} — liens de navigation (lecteurs d’écran)`, "Textes voisins"),
-    s("navigation.ouvrages", "Lien vers la page Les ouvrages", `${COMMUN} — en haut de page`, "← Les ouvrages"),
+    s("navigation.ouvrages", "Lien vers la page Les ouvrages", `${COMMUN} — en haut de page`, "← Retour aux ouvrages"),
     s("navigation.suivant_titre", "Lien « Texte suivant »", `${LECTURE} — fin du texte — {titre} = titre du texte suivant`, "{titre} →"),
     s("navigation.precedent", "Lien « Texte précédent »", `${LECTURE} — fin du texte`, "← Texte précédent"),
     s("citer.titre", "Titre « Pour citer ce texte »", `${LECTURE} — outils`, "Pour citer ce texte"),

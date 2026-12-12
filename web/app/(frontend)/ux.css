@@ -768,6 +768,26 @@ header nav a,
   padding-left: var(--gouttiere);
   padding-right: var(--gouttiere);
 }
+/* Pyramide : la figure porte la largeur, la légende s'y centre (maître V27). */
+.v27-pyramid-figure {
+  width: min(calc(100% - 2 * var(--gouttiere)), calc(var(--colonne) - 2 * var(--gouttiere)));
+  margin: 0 auto;
+}
+.v27-pyramid-figure .pyramid-lien {
+  width: 100%;
+}
+.v27-pyramid-caption {
+  padding: 12px 14px 0;
+  text-align: center;
+  color: #e7d49a;
+  font: italic 15px/1.5 var(--serif, Georgia, serif);
+}
+@media (max-width: 640px) {
+  .v27-pyramid-caption {
+    font-size: 13px;
+    padding: 10px 8px 0;
+  }
+}
 .maat-emblem,
 .balance-emblem {
   max-width: 100%;

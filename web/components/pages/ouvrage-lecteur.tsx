@@ -32,6 +32,8 @@ export type LibellesLecteur = {
   lireIntegral: string;
   ouvrirIntegral: string;
   retour: string;
+  /** Libellé de chaque extrait (« Extrait de présentation »). */
+  extrait: string;
 };
 
 const cleDe = (tome: string, slug: string) => `${tome}/${slug}`;
@@ -150,6 +152,7 @@ export function OuvrageLecteur({
           choix={choix}
           integral={integral}
           ouvrirIntegral={libelles.ouvrirIntegral}
+          extrait={libelles.extrait}
           suite={suite}
         />
       ))}
@@ -162,12 +165,14 @@ function TomeTextes({
   choix,
   integral,
   ouvrirIntegral,
+  extrait,
   suite,
 }: {
   tome: TomeLecteur;
   choix: string;
   integral: boolean;
   ouvrirIntegral: string;
+  extrait: string;
   suite: LibellesSuite;
 }) {
   return (
@@ -178,6 +183,7 @@ function TomeTextes({
         <ExtraitTexte
           key={x.slug}
           texte={x}
+          libelle={extrait}
           style={{ display: !integral && cleDe(tome.tome, x.slug) === choix ? "block" : "none" }}
         />
       ))}

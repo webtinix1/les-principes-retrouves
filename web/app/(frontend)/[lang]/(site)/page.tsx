@@ -48,16 +48,26 @@ export default async function Fronton({ params }: Props) {
           />
         </div>
         {/* Lien vers l’image seule : agrandissable au doigt sur mobile, où son texte est petit. */}
-        <a className="pyramid-lien" href="/v16/pyramide-maat-sigma.webp" target="_blank" rel="noopener">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="pyramid-image"
-            src="/v16/pyramide-maat-sigma.webp"
-            alt={t["pyramide_alt"]}
-            width={1800}
-            height={986}
-          />
-        </a>
+        <figure className="v27-pyramid-figure">
+          <a className="pyramid-lien" href="/v16/pyramide-maat-sigma.webp" target="_blank" rel="noopener">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="pyramid-image"
+              src="/v16/pyramide-maat-sigma.webp"
+              alt={t["pyramide_alt"]}
+              width={1800}
+              height={986}
+            />
+          </a>
+          <figcaption className="v27-pyramid-caption">
+            {choisir(langue)(
+              "La pyramide canonique de Maât–Σ — architecture préalable de l’intelligibilité.",
+              "The canonical pyramid of Maat–Σ — the prior architecture of intelligibility.",
+              "La pirámide canónica de Maât–Σ — arquitectura previa de la inteligibilidad.",
+              "A pirâmide canónica de Maât–Σ — arquitetura prévia da inteligibilidade.",
+            )}
+          </figcaption>
+        </figure>
         <div className="v27-threshold-action">
           <Link href="/seuil">{choisir(langue)("Franchir le Seuil", "Cross the Threshold", "Cruzar el Umbral", "Transpor o Limiar")} <span aria-hidden="true">↓</span></Link>
         </div>

@@ -2,6 +2,8 @@ import { GrilleCartes, type CarteV16 } from "@/components/carte-concept";
 import { getListe, getTextes } from "@/lib/contenu";
 import { pageMetadata } from "@/lib/seo";
 import { langueDe } from "@/lib/i18n-serveur";
+import { choisir } from "@/lib/choix-langue";
+import { ConceptsRecherche } from "@/components/pages/concepts-recherche";
 
 type Props = { params: Promise<{ lang: string }> };
 import "./concepts.css";
@@ -30,6 +32,7 @@ export default async function ConceptsPage({ params }: Props) {
     getListe<{ terme: string; texte: string }>("concepts.v16_operateurs", langue),
   ]);
 
+  const c = choisir(langue);
   const noms = [...new Set(rubriques.map((r) => r.rubrique))];
 
   return (
@@ -44,6 +47,38 @@ export default async function ConceptsPage({ params }: Props) {
       <div className="content">
         <div className="wrap">
           <p className="lead">{t["v16_ouverture.chapeau"]}</p>
+
+          <ConceptsRecherche
+            langue={langue}
+            libelles={{
+              aria: c("Recherche dans les concepts", "Search the concepts", "Búsqueda en los conceptos", "Pesquisa nos conceitos"),
+              label: c(
+                "Rechercher dans les dix ensembles conceptuels",
+                "Search the ten conceptual sets",
+                "Buscar en los diez conjuntos conceptuales",
+                "Pesquisar nos dez conjuntos conceptuais",
+              ),
+              placeholder: c(
+                "Ex. Maât, Méthode M, symbolisation…",
+                "E.g. Maat, Method M, symbolization…",
+                "Ej. Maât, Método M, simbolización…",
+                "Ex. Maât, Método M, simbolização…",
+              ),
+              effacer: c("Effacer", "Clear", "Borrar", "Limpar"),
+              tous: c(
+                "Les dix rubriques sont affichées. La recherche porte sur leur contenu existant.",
+                "All ten sections are displayed. The search covers their existing content.",
+                "Se muestran las diez rúbricas. La búsqueda se aplica a su contenido existente.",
+                "As dez rubricas estão apresentadas. A pesquisa incide sobre o seu conteúdo existente.",
+              ),
+              resultat: c(
+                "{n} rubrique(s) sur {total} correspondent à « {q} ».",
+                "{n} section(s) out of {total} match “{q}”.",
+                "{n} rúbrica(s) de {total} coinciden con «{q}».",
+                "{n} rubrica(s) em {total} correspondem a «{q}».",
+              ),
+            }}
+          />
 
           <nav aria-label={t["v74_rubriques.sommaire"]} className="v74-sommaire">
             <strong>{t["v74_rubriques.sommaire"]}</strong>

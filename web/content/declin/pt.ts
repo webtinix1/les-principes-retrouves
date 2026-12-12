@@ -7,7 +7,7 @@ export const pt: ContenuDeclin = {
     "Quando a diferenciação deixa de reconstruir a unidade. Artigo integral de Gaudéric MAMBOU: diagnóstico estrutural e civilizacional do Ocidente.",
   libelleNavigation: "Navegação do artigo",
   retourFronton: "← Voltar ao Frontão",
-  badge: "Artigo integral",
+  badge: "Artigo integral · texto restabelecido",
   lienPdf: "Consultar o artigo em PDF (em francês)",
   lienRetour: "← Voltar ao Frontão",
   lienOuvrage: "Explorar o Díptico Fundador (Tomo I e Tomo II) →",

@@ -677,7 +677,7 @@ export interface TextesLecture {
   titre: string;
   sous_titre?: string | null;
   /**
-   * Titre de la page de lecture et libellé dans la liste « Extraits en accès libre » de la page Les ouvrages (ex. « Partie IV, chapitre I — … »). Laisser vide pour reprendre le titre.
+   * Titre de la page de lecture et libellé dans la liste « Lectures intégrales en accès libre » de la page Les ouvrages (ex. « Partie IV, chapitre I — … »). Laisser vide pour reprendre le titre.
    */
   intitule?: string | null;
   /**
@@ -3323,10 +3323,6 @@ export interface ContenuOuvrage {
   entete_texte?: string | null;
   intro_chapeau?: string | null;
   intro_statuts?: string | null;
-  acces_titre?: string | null;
-  acces_chapeau?: string | null;
-  acces_tome_i?: string | null;
-  acces_tome_ii?: string | null;
   tome_i_couverture_alt?: string | null;
   tome_i_rubrique?: string | null;
   tome_i_titre?: string | null;
@@ -3360,6 +3356,10 @@ export interface ContenuOuvrage {
   diptyque_tome_i?: string | null;
   diptyque_tome_ii?: string | null;
   diptyque_corpus?: string | null;
+  extraits_titre?: string | null;
+  extraits_chapeau?: string | null;
+  extraits_integralite?: string | null;
+  extraits_bouton?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3371,10 +3371,10 @@ export interface ContenuOuvrage {
  */
 export interface ContenuOuvrage2 {
   id: string;
-  extraits_titre?: string | null;
-  extraits_chapeau?: string | null;
-  extraits_integralite?: string | null;
-  extraits_bouton?: string | null;
+  acces_titre?: string | null;
+  acces_chapeau?: string | null;
+  acces_tome_i?: string | null;
+  acces_tome_ii?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -4566,10 +4566,6 @@ export interface ContenuSiteLecture {
    */
   navigation_suivant_titre?: string | null;
   navigation_precedent?: string | null;
-  suite_titre?: string | null;
-  suite_texte?: string | null;
-  suite_connexion?: string | null;
-  suite_mention?: string | null;
   citer_titre?: string | null;
   /**
    * Les mots entre accolades ({n}, {tome}…) sont remplacés automatiquement : à conserver.
@@ -4583,6 +4579,10 @@ export interface ContenuSiteLecture {
   acquerir_bouton?: string | null;
   acquerir_nouvel_onglet?: string | null;
   acquerir_paiement?: string | null;
+  suite_titre?: string | null;
+  suite_texte?: string | null;
+  suite_connexion?: string | null;
+  suite_mention?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -5384,10 +5384,6 @@ export interface ContenuOuvrageSelect<T extends boolean = true> {
   entete_texte?: T;
   intro_chapeau?: T;
   intro_statuts?: T;
-  acces_titre?: T;
-  acces_chapeau?: T;
-  acces_tome_i?: T;
-  acces_tome_ii?: T;
   tome_i_couverture_alt?: T;
   tome_i_rubrique?: T;
   tome_i_titre?: T;
@@ -5421,6 +5417,10 @@ export interface ContenuOuvrageSelect<T extends boolean = true> {
   diptyque_tome_i?: T;
   diptyque_tome_ii?: T;
   diptyque_corpus?: T;
+  extraits_titre?: T;
+  extraits_chapeau?: T;
+  extraits_integralite?: T;
+  extraits_bouton?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -5430,10 +5430,10 @@ export interface ContenuOuvrageSelect<T extends boolean = true> {
  * via the `definition` "contenu-ouvrage-2_select".
  */
 export interface ContenuOuvrage2Select<T extends boolean = true> {
-  extraits_titre?: T;
-  extraits_chapeau?: T;
-  extraits_integralite?: T;
-  extraits_bouton?: T;
+  acces_titre?: T;
+  acces_chapeau?: T;
+  acces_tome_i?: T;
+  acces_tome_ii?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -6337,10 +6337,6 @@ export interface ContenuSiteLectureSelect<T extends boolean = true> {
   navigation_ouvrages?: T;
   navigation_suivant_titre?: T;
   navigation_precedent?: T;
-  suite_titre?: T;
-  suite_texte?: T;
-  suite_connexion?: T;
-  suite_mention?: T;
   citer_titre?: T;
   citer_reference?: T;
   citer_copier?: T;
@@ -6348,6 +6344,10 @@ export interface ContenuSiteLectureSelect<T extends boolean = true> {
   acquerir_bouton?: T;
   acquerir_nouvel_onglet?: T;
   acquerir_paiement?: T;
+  suite_titre?: T;
+  suite_texte?: T;
+  suite_connexion?: T;
+  suite_mention?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
