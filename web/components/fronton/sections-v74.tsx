@@ -1,5 +1,5 @@
 import Link from "@/components/lien";
-import { FASCICULE_01_PDF } from "@/lib/fascicule";
+import { FASCICULE_01_PDF, NOTE_POSITIONNEMENT_PDF } from "@/lib/fascicule";
 import { choisir } from "@/lib/choix-langue";
 import type { Langue } from "@/lib/i18n";
 import "./fronton-v74.css";
@@ -342,6 +342,14 @@ export function FasciculeFronton({ langue }: { langue: Langue }) {
                 "Read Fascicle 01 (PDF — 16 pages, in French)",
                 "Consultar el Fascículo 01 (PDF — 16 páginas, en francés)",
                 "Consultar o Fascículo 01 (PDF — 16 páginas, em francês)",
+              )}
+            </a>{" "}
+            <a className="v90-resource-link" href={NOTE_POSITIONNEMENT_PDF} rel="noopener" target="_blank">
+              {c(
+                "Lire la note de positionnement éditorial (PDF)",
+                "Read the editorial positioning note (PDF, in French)",
+                "Leer la nota de posicionamiento editorial (PDF, en francés)",
+                "Ler a nota de posicionamento editorial (PDF, em francês)",
               )}
             </a>
           </div>

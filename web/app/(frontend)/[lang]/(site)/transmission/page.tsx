@@ -2,7 +2,8 @@ import { GrilleCartes, type CarteV16 } from "@/components/carte-concept";
 import { getListe, getTextes } from "@/lib/contenu";
 import { pageMetadata } from "@/lib/seo";
 import { langueDe } from "@/lib/i18n-serveur";
-import { FASCICULE_01_PDF } from "@/lib/fascicule";
+import { FASCICULE_01_PDF, NOTE_POSITIONNEMENT_PDF } from "@/lib/fascicule";
+import { choisir } from "@/lib/choix-langue";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -44,11 +45,28 @@ export default async function TransmissionPage({ params }: Props) {
             ids={{ 1: "fascicule-01-transmission" }}
             pieds={{
               1: (
-                <p>
-                  <a className="btn secondary" href={FASCICULE_01_PDF} rel="noopener" target="_blank">
-                    Consulter le fascicule (PDF)
-                  </a>
-                </p>
+                <>
+                  <p>
+                    <a className="btn secondary" href={FASCICULE_01_PDF} rel="noopener" target="_blank">
+                      {choisir(langue)(
+                        "Consulter le fascicule (PDF)",
+                        "Read the fascicle (PDF, in French)",
+                        "Consultar el fascículo (PDF, en francés)",
+                        "Consultar o fascículo (PDF, em francês)",
+                      )}
+                    </a>
+                  </p>
+                  <p className="editorial-note">
+                    <a href={NOTE_POSITIONNEMENT_PDF} rel="noopener" target="_blank">
+                      {choisir(langue)(
+                        "Lire la note de positionnement éditorial — positionnement du fascicule",
+                        "Read the editorial positioning note — positioning of the fascicle (in French)",
+                        "Leer la nota de posicionamiento editorial — posicionamiento del fascículo (en francés)",
+                        "Ler a nota de posicionamento editorial — posicionamento do fascículo (em francês)",
+                      )}
+                    </a>
+                  </p>
+                </>
               ),
             }}
           />
