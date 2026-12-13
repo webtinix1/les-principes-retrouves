@@ -6,7 +6,8 @@ import { getArticlesUne } from "@/lib/blog";
 import { getNavigation } from "@/lib/navigation-textes";
 import { pageMetadata } from "@/lib/seo";
 import { langueDe } from "@/lib/i18n-serveur";
-import { FASCICULE_01_PDF } from "@/lib/fascicule";
+import { FASCICULE_01_PDF, NOTE_POSITIONNEMENT_PDF } from "@/lib/fascicule";
+import { choisir } from "@/lib/choix-langue";
 
 type Props = { params: Promise<{ lang: string }> };
 import "./accueil.css";
@@ -245,6 +246,16 @@ export default async function Accueil({ params }: Props) {
             <a href={FASCICULE_01_PDF} rel="noopener" target="_blank">
               {t["v74_diptyque.fascicule_texte"]}
             </a>
+            {" · "}
+            <a href={NOTE_POSITIONNEMENT_PDF} rel="noopener" target="_blank">
+              {choisir(langue)(
+                "Lire la note de positionnement éditorial",
+                "Read the editorial positioning note (in French)",
+                "Leer la nota de posicionamiento editorial (en francés)",
+                "Ler a nota de posicionamento editorial (em francês)",
+              )}
+            </a>
+            .
           </p>
         </div>
       </section>

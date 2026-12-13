@@ -344,3 +344,6 @@
 #page-fronton .fascicule-feature-mark small{color:#E7D49A;letter-spacing:.14em}
 #page-fronton .fascicule-download{display:inline-block;text-decoration:none;background:#D4AF37;color:#0B2A4A!important;font-weight:800;border:1px solid #A98212}
 @media(max-width:760px){#page-fronton .fascicule-feature-card{grid-template-columns:1fr;padding:22px 18px}}
+
+/* Lien vers la note de positionnement éditorial (fichier maître) */
+#page-fronton .v90-resource-link{display:inline-block;padding:.65rem 1rem;border:1px solid #D4AF37;border-radius:6px;color:#0B2A4A;text-decoration:none;font-weight:600}
