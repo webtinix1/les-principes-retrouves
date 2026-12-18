@@ -29,6 +29,8 @@ import * as migration_20261211_090000_traductions_v90 from './20261211_090000_tr
 import * as migration_20261211_120000_produits_chariow from './20261211_120000_produits_chariow';
 import * as migration_20261213_090000_alignement_master_donnees from './20261213_090000_alignement_master_donnees';
 import * as migration_20261213_090100_traductions_alignement_master from './20261213_090100_traductions_alignement_master';
+import * as migration_20261218_110000_v13_prix from './20261218_110000_v13_prix';
+import * as migration_20261218_110100_v13_achat_traductions from './20261218_110100_v13_achat_traductions';
 
 export const migrations = [
   {
@@ -185,5 +187,15 @@ export const migrations = [
     up: migration_20261213_090100_traductions_alignement_master.up,
     down: migration_20261213_090100_traductions_alignement_master.down,
     name: '20261213_090100_traductions_alignement_master',
+  },
+  {
+    up: migration_20261218_110000_v13_prix.up,
+    down: migration_20261218_110000_v13_prix.down,
+    name: '20261218_110000_v13_prix',
+  },
+  {
+    up: migration_20261218_110100_v13_achat_traductions.up,
+    down: migration_20261218_110100_v13_achat_traductions.down,
+    name: '20261218_110100_v13_achat_traductions',
   },
 ];
