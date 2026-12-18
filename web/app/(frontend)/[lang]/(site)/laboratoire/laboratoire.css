@@ -1,0 +1,14 @@
+/* Le Laboratoire — règles propres à la page, reprises de la maquette V13. */
+#page-laboratoire .page-head .v46-maat-emblem {
+  display: block;
+  width: clamp(150px, 19vw, 220px);
+  height: auto;
+  margin: 0 0 18px;
+  object-fit: contain;
+}
+@media (max-width: 650px) {
+  #page-laboratoire .page-head .v46-maat-emblem {
+    width: 170px;
+    margin-bottom: 14px;
+  }
+}

@@ -38,7 +38,11 @@ export async function up({ payload }: MigrateUpArgs): Promise<void> {
   const parGlobal = new Map<GlobalSlug, Obj>()
   const ajouter = (cle: string, valeur: unknown) => {
     const page = PAGE_PAR_CLE.get(cle)
-    if (!page) throw new Error(`Bloc inconnu du registre : ${cle}`)
+    // Bloc retiré depuis du registre (page réécrite sur une maquette ultérieure) : rien à écrire.
+    if (!page) {
+      payload.logger.info(`Textes V74 : bloc ${cle} retiré du registre, ignoré`)
+      return
+    }
     const slug = slugGlobalDuBloc(page, cle)
     parGlobal.set(slug, { ...(parGlobal.get(slug) ?? {}), [nomChamp(cle)]: valeur })
   }

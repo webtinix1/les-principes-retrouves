@@ -29,6 +29,9 @@ import * as migration_20261211_090000_traductions_v90 from './20261211_090000_tr
 import * as migration_20261211_120000_produits_chariow from './20261211_120000_produits_chariow';
 import * as migration_20261213_090000_alignement_master_donnees from './20261213_090000_alignement_master_donnees';
 import * as migration_20261213_090100_traductions_alignement_master from './20261213_090100_traductions_alignement_master';
+import * as migration_20261218_110000_v13_laboratoire_schema from './20261218_110000_v13_laboratoire_schema';
+import * as migration_20261218_120000_v13_laboratoire from './20261218_120000_v13_laboratoire';
+import * as migration_20261218_120100_traductions_v13_laboratoire from './20261218_120100_traductions_v13_laboratoire';
 
 export const migrations = [
   {
@@ -185,5 +188,20 @@ export const migrations = [
     up: migration_20261213_090100_traductions_alignement_master.up,
     down: migration_20261213_090100_traductions_alignement_master.down,
     name: '20261213_090100_traductions_alignement_master',
+  },
+  {
+    up: migration_20261218_110000_v13_laboratoire_schema.up,
+    down: migration_20261218_110000_v13_laboratoire_schema.down,
+    name: '20261218_110000_v13_laboratoire_schema',
+  },
+  {
+    up: migration_20261218_120000_v13_laboratoire.up,
+    down: migration_20261218_120000_v13_laboratoire.down,
+    name: '20261218_120000_v13_laboratoire',
+  },
+  {
+    up: migration_20261218_120100_traductions_v13_laboratoire.up,
+    down: migration_20261218_120100_traductions_v13_laboratoire.down,
+    name: '20261218_120100_traductions_v13_laboratoire',
   },
 ];
