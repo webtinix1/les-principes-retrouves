@@ -1,5 +1,13 @@
 import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
 
+/**
+ * Maquette V13 : champs ajoutés aux pages Manifeste, Note, Concepts, Transmission et Déclaration.
+ * Nommée avant les migrations de données V74 : celles-ci lisent les globals avec le schéma
+ * complet du code, et échoueraient sur une base vide si ces colonnes arrivaient plus tard.
+ * Son instantané (…_v13_textes_schema.json) porte le nom du jour de création pour rester le
+ * plus récent. Les bases déjà migrées l'exécutent à leur prochain `migrate`.
+ */
+
 export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`
    CREATE TABLE "contenu_manifeste_diptyque_avancees" (

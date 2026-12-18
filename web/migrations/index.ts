@@ -20,6 +20,7 @@ import * as migration_20261201_230000_traductions_copies_fr from './20261201_230
 import * as migration_20261202_074331_langue_portugais from './20261202_074331_langue_portugais';
 import * as migration_20261202_080000_traductions_pt from './20261202_080000_traductions_pt';
 import * as migration_20261206_155038_textes_v74_schema from './20261206_155038_textes_v74_schema';
+import * as migration_20261206_160000_v13_textes_schema from './20261206_160000_v13_textes_schema';
 import * as migration_20261206_235900_textes_v74_donnees from './20261206_235900_textes_v74_donnees';
 import * as migration_20261207_200000_textes_v90_donnees from './20261207_200000_textes_v90_donnees';
 import * as migration_20261207_212531_extraits_acces_schema from './20261207_212531_extraits_acces_schema';
@@ -29,7 +30,6 @@ import * as migration_20261211_090000_traductions_v90 from './20261211_090000_tr
 import * as migration_20261211_120000_produits_chariow from './20261211_120000_produits_chariow';
 import * as migration_20261213_090000_alignement_master_donnees from './20261213_090000_alignement_master_donnees';
 import * as migration_20261213_090100_traductions_alignement_master from './20261213_090100_traductions_alignement_master';
-import * as migration_20261218_120000_v13_textes_schema from './20261218_120000_v13_textes_schema';
 import * as migration_20261218_130000_v13_textes from './20261218_130000_v13_textes';
 import * as migration_20261218_130100_traductions_v13_textes from './20261218_130100_traductions_v13_textes';
 
@@ -145,6 +145,11 @@ export const migrations = [
     name: '20261206_155038_textes_v74_schema',
   },
   {
+    up: migration_20261206_160000_v13_textes_schema.up,
+    down: migration_20261206_160000_v13_textes_schema.down,
+    name: '20261206_160000_v13_textes_schema',
+  },
+  {
     up: migration_20261206_235900_textes_v74_donnees.up,
     down: migration_20261206_235900_textes_v74_donnees.down,
     name: '20261206_235900_textes_v74_donnees',
@@ -188,11 +193,6 @@ export const migrations = [
     up: migration_20261213_090100_traductions_alignement_master.up,
     down: migration_20261213_090100_traductions_alignement_master.down,
     name: '20261213_090100_traductions_alignement_master',
-  },
-  {
-    up: migration_20261218_120000_v13_textes_schema.up,
-    down: migration_20261218_120000_v13_textes_schema.down,
-    name: '20261218_120000_v13_textes_schema',
   },
   {
     up: migration_20261218_130000_v13_textes.up,
