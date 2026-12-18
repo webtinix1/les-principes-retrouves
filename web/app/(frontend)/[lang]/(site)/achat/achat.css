@@ -11,10 +11,40 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+#page-achat .purchase-card {
+  min-height: 330px;
+}
+@media (max-width: 700px) {
+  #page-achat .purchase-card {
+    min-height: 0;
+  }
+}
+/* Bouton d'achat de la maquette : or sur marine (base `.purchase-cta`). */
+#page-achat .purchase-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  padding: 13px 22px;
+  min-height: 46px;
+  color: #0b2a4a !important;
+  background: #d4af37;
+  border: 1px solid #e6cb72;
+  border-radius: 7px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease;
+}
+#page-achat .purchase-cta:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
 #page-achat .purchase-note {
-  margin-top: 1.5rem;
-  color: var(--muted);
-  font-size: 0.95rem;
+  margin-top: 22px;
+  color: #52606b;
+  font-size: 0.94rem;
 }
 
 /* V10 — affichage honnête des offres tant que les URL de paiement ne sont pas renseignées */
