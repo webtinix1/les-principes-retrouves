@@ -35,6 +35,9 @@ import * as migration_20261218_110000_v13_prix from './20261218_110000_v13_prix'
 import * as migration_20261218_110100_v13_achat_traductions from './20261218_110100_v13_achat_traductions';
 import * as migration_20261218_130000_v13_textes from './20261218_130000_v13_textes';
 import * as migration_20261218_130100_traductions_v13_textes from './20261218_130100_traductions_v13_textes';
+import * as migration_20261218_110000_v13_laboratoire_schema from './20261218_110000_v13_laboratoire_schema';
+import * as migration_20261218_120000_v13_laboratoire from './20261218_120000_v13_laboratoire';
+import * as migration_20261218_120100_traductions_v13_laboratoire from './20261218_120100_traductions_v13_laboratoire';
 
 export const migrations = [
   {
@@ -221,5 +224,20 @@ export const migrations = [
     up: migration_20261218_130100_traductions_v13_textes.up,
     down: migration_20261218_130100_traductions_v13_textes.down,
     name: '20261218_130100_traductions_v13_textes',
+  },
+  {
+    up: migration_20261218_110000_v13_laboratoire_schema.up,
+    down: migration_20261218_110000_v13_laboratoire_schema.down,
+    name: '20261218_110000_v13_laboratoire_schema',
+  },
+  {
+    up: migration_20261218_120000_v13_laboratoire.up,
+    down: migration_20261218_120000_v13_laboratoire.down,
+    name: '20261218_120000_v13_laboratoire',
+  },
+  {
+    up: migration_20261218_120100_traductions_v13_laboratoire.up,
+    down: migration_20261218_120100_traductions_v13_laboratoire.down,
+    name: '20261218_120100_traductions_v13_laboratoire',
   },
 ];

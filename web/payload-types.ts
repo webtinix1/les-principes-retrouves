@@ -160,7 +160,6 @@ export interface Config {
     'contenu-librairie-3': ContenuLibrairie3;
     'contenu-blog': ContenuBlog;
     'contenu-laboratoire': ContenuLaboratoire;
-    'contenu-laboratoire-2': ContenuLaboratoire2;
     'contenu-transmission': ContenuTransmission;
     'contenu-utilisateurs': ContenuUtilisateur;
     'contenu-utilisateurs-2': ContenuUtilisateurs2;
@@ -202,7 +201,6 @@ export interface Config {
     'contenu-librairie-3': ContenuLibrairie3Select<false> | ContenuLibrairie3Select<true>;
     'contenu-blog': ContenuBlogSelect<false> | ContenuBlogSelect<true>;
     'contenu-laboratoire': ContenuLaboratoireSelect<false> | ContenuLaboratoireSelect<true>;
-    'contenu-laboratoire-2': ContenuLaboratoire2Select<false> | ContenuLaboratoire2Select<true>;
     'contenu-transmission': ContenuTransmissionSelect<false> | ContenuTransmissionSelect<true>;
     'contenu-utilisateurs': ContenuUtilisateursSelect<false> | ContenuUtilisateursSelect<true>;
     'contenu-utilisateurs-2': ContenuUtilisateurs2Select<false> | ContenuUtilisateurs2Select<true>;
@@ -3661,6 +3659,7 @@ export interface ContenuLaboratoire {
   v16_tete_surtitre?: string | null;
   v16_tete_titre?: string | null;
   v16_tete_intro?: string | null;
+  v16_tete_embleme_alt?: string | null;
   v16_ouverture_chapeau?: string | null;
   v16_s1_titre?: string | null;
   v16_s1_texte?: string | null;
@@ -3668,31 +3667,34 @@ export interface ContenuLaboratoire {
   v16_s1_constat_texte?: string | null;
   v16_s2_titre?: string | null;
   v16_s2_p1?: string | null;
-  v16_s2_p2?: string | null;
+  v16_s2_sequence?: string | null;
   v16_s3_titre?: string | null;
   v16_s3_p1?: string | null;
   v16_s3_p2?: string | null;
   v16_s4_titre?: string | null;
-  v16_s4_p1?: string | null;
-  v16_s4_p2?: string | null;
+  v16_s4_note?: string | null;
   v16_s5_titre?: string | null;
   v16_s5_p1?: string | null;
-  v16_s5_encadre?: string | null;
-  v16_operateurs_titre?: string | null;
-  v16_operateurs_intro?: string | null;
-  v16_operateurs_legende?: string | null;
-  v16_cascade_titre?: string | null;
-  v16_cascade_sequence?: string | null;
-  v16_cascade_texte?: string | null;
-  v16_guide_titre?: string | null;
-  v16_guide_sequence?: string | null;
-  v16_guide_texte?: string | null;
+  v16_s5_chaine?: string | null;
+  v16_s5_p2?: string | null;
+  v16_s6_titre?: string | null;
+  v16_s6_p1?: string | null;
+  v16_s6_p2?: string | null;
+  v16_s6_p3?: string | null;
+  v16_s7_titre?: string | null;
+  v16_s7_p1?: string | null;
+  v16_s7_p2?: string | null;
+  v16_s8_titre?: string | null;
+  v16_s8_chaine?: string | null;
+  v16_s8_p1?: string | null;
+  v16_s8_p2?: string | null;
   v16_demarche_titre?: string | null;
   v16_demarche_p1?: string | null;
   v16_demarche_p2?: string | null;
-  v16_demarche_p3?: string | null;
+  v16_prudence_intitule?: string | null;
+  v16_prudence_texte?: string | null;
   /**
-   * 1. Le laboratoire congolais : trois requêtes, trois réponses — cartes
+   * 1. Le laboratoire congolais — cartes
    */
   v16_requetes?:
     | {
@@ -3708,25 +3710,9 @@ export interface ContenuLaboratoire {
       }[]
     | null;
   /**
-   * 3. La matrice kémitique de Maât — cartes
+   * 2. La cascade entropique — liste à puces
    */
-  v16_fondements?:
-    | {
-        tag?: string | null;
-        titre?: string | null;
-        paragraphes?:
-          | {
-              texte: string;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * 4. Les questions du droit contemporain — liste à puces
-   */
-  v16_notions?:
+  v16_cascade_etapes?:
     | {
         terme?: string | null;
         texte?: string | null;
@@ -3734,9 +3720,9 @@ export interface ContenuLaboratoire {
       }[]
     | null;
   /**
-   * La matrice de Maât et ses opérateurs — cartes
+   * 4. Du Syllogisme Dégradé au Syllogisme Réel — cartes
    */
-  v16_operateurs?:
+  v16_syllo?:
     | {
         tag?: string | null;
         titre?: string | null;
@@ -3749,35 +3735,16 @@ export interface ContenuLaboratoire {
         id?: string | null;
       }[]
     | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * Textes de la page /laboratoire. Un champ vidé fait revenir le texte d'origine.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "contenu-laboratoire-2".
- */
-export interface ContenuLaboratoire2 {
-  id: string;
-  v16_chaine_titre?: string | null;
-  v16_chaine_intro?: string | null;
-  v16_chaine_degradation_tag?: string | null;
-  v16_chaine_degradation_titre?: string | null;
-  v16_chaine_degradation_sequence?: string | null;
-  v16_chaine_degradation_texte?: string | null;
-  v16_chaine_fonction_tag?: string | null;
-  v16_chaine_fonction_titre?: string | null;
-  v16_chaine_fonction_sequence?: string | null;
-  v16_chaine_terme_1?: string | null;
-  v16_chaine_definition_1?: string | null;
-  v16_chaine_terme_2?: string | null;
-  v16_chaine_definition_2?: string | null;
-  v16_chaine_terme_3?: string | null;
-  v16_chaine_definition_3?: string | null;
-  v16_chaine_terme_4?: string | null;
-  v16_chaine_definition_4?: string | null;
-  v16_chaine_note?: string | null;
+  /**
+   * 6. L’Imperium de la rectification — liste numérotée
+   */
+  v16_proactivites?:
+    | {
+        terme?: string | null;
+        texte?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -5704,6 +5671,7 @@ export interface ContenuLaboratoireSelect<T extends boolean = true> {
   v16_tete_surtitre?: T;
   v16_tete_titre?: T;
   v16_tete_intro?: T;
+  v16_tete_embleme_alt?: T;
   v16_ouverture_chapeau?: T;
   v16_s1_titre?: T;
   v16_s1_texte?: T;
@@ -5711,29 +5679,32 @@ export interface ContenuLaboratoireSelect<T extends boolean = true> {
   v16_s1_constat_texte?: T;
   v16_s2_titre?: T;
   v16_s2_p1?: T;
-  v16_s2_p2?: T;
+  v16_s2_sequence?: T;
   v16_s3_titre?: T;
   v16_s3_p1?: T;
   v16_s3_p2?: T;
   v16_s4_titre?: T;
-  v16_s4_p1?: T;
-  v16_s4_p2?: T;
+  v16_s4_note?: T;
   v16_s5_titre?: T;
   v16_s5_p1?: T;
-  v16_s5_encadre?: T;
-  v16_operateurs_titre?: T;
-  v16_operateurs_intro?: T;
-  v16_operateurs_legende?: T;
-  v16_cascade_titre?: T;
-  v16_cascade_sequence?: T;
-  v16_cascade_texte?: T;
-  v16_guide_titre?: T;
-  v16_guide_sequence?: T;
-  v16_guide_texte?: T;
+  v16_s5_chaine?: T;
+  v16_s5_p2?: T;
+  v16_s6_titre?: T;
+  v16_s6_p1?: T;
+  v16_s6_p2?: T;
+  v16_s6_p3?: T;
+  v16_s7_titre?: T;
+  v16_s7_p1?: T;
+  v16_s7_p2?: T;
+  v16_s8_titre?: T;
+  v16_s8_chaine?: T;
+  v16_s8_p1?: T;
+  v16_s8_p2?: T;
   v16_demarche_titre?: T;
   v16_demarche_p1?: T;
   v16_demarche_p2?: T;
-  v16_demarche_p3?: T;
+  v16_prudence_intitule?: T;
+  v16_prudence_texte?: T;
   v16_requetes?:
     | T
     | {
@@ -5747,27 +5718,14 @@ export interface ContenuLaboratoireSelect<T extends boolean = true> {
             };
         id?: T;
       };
-  v16_fondements?:
-    | T
-    | {
-        tag?: T;
-        titre?: T;
-        paragraphes?:
-          | T
-          | {
-              texte?: T;
-              id?: T;
-            };
-        id?: T;
-      };
-  v16_notions?:
+  v16_cascade_etapes?:
     | T
     | {
         terme?: T;
         texte?: T;
         id?: T;
       };
-  v16_operateurs?:
+  v16_syllo?:
     | T
     | {
         tag?: T;
@@ -5780,33 +5738,13 @@ export interface ContenuLaboratoireSelect<T extends boolean = true> {
             };
         id?: T;
       };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "contenu-laboratoire-2_select".
- */
-export interface ContenuLaboratoire2Select<T extends boolean = true> {
-  v16_chaine_titre?: T;
-  v16_chaine_intro?: T;
-  v16_chaine_degradation_tag?: T;
-  v16_chaine_degradation_titre?: T;
-  v16_chaine_degradation_sequence?: T;
-  v16_chaine_degradation_texte?: T;
-  v16_chaine_fonction_tag?: T;
-  v16_chaine_fonction_titre?: T;
-  v16_chaine_fonction_sequence?: T;
-  v16_chaine_terme_1?: T;
-  v16_chaine_definition_1?: T;
-  v16_chaine_terme_2?: T;
-  v16_chaine_definition_2?: T;
-  v16_chaine_terme_3?: T;
-  v16_chaine_definition_3?: T;
-  v16_chaine_terme_4?: T;
-  v16_chaine_definition_4?: T;
-  v16_chaine_note?: T;
+  v16_proactivites?:
+    | T
+    | {
+        terme?: T;
+        texte?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
