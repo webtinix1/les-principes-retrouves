@@ -66,6 +66,12 @@ export const NOTE_EPISTEMOLOGIQUE_BLOCS: PageBlocs = {
       "Emblème graphique de Maât : plume centrale dorée et ailes déployées sur fond bleu nuit.",
     ),
     r("introduction", "Paragraphe d’introduction (en grand)", "Début de la page"),
+    s(
+      "introduction.suite",
+      "Paragraphe après l’introduction (*italique* entre astérisques)",
+      "Début de la page",
+      "Dans l’architecture générale des *Principes Retrouvés*, le CRGI constitue le fondement de la dynamique intellectuelle de la recherche. Maât en représente le socle principiel ; Σ en propose la formalisation contemporaine. L’Architecture Préalable d’Intelligibilité désigne ici l’ordre structurel que la recherche s’attache à expliciter, tandis que le Référentiel d’Intelligibilité en constitue une projection opératoire pour l’examen du savoir disponible.",
+    ),
     s("architecture.titre", "Intertitre", S1, "1. L’Architecture Préalable d’Intelligibilité"),
     r("architecture.corps", "Texte", S1),
     s(
@@ -181,6 +187,12 @@ export const NOTE_EPISTEMOLOGIQUE_BLOCS: PageBlocs = {
     r("canon_sept.intro", "Texte avant la liste", SC),
     r("canon_sept.conclusion", "Texte après la liste", SC),
     s("livre.titre", "Titre", SL, "9. Le Livre encyclopédique universel et la Science Métamoderne"),
+    s(
+      "livre.avertissement",
+      "Note de transition (sous le titre)",
+      SL,
+      "La section précédente exposait la fonction de coordination et de réintégration. La présente section en examine le prolongement encyclopédique : l’organisation des connaissances différenciées dans un ensemble intelligible, sans réduction des disciplines à une méthode ou à un objet unique.",
+    ),
     r("livre.corps", "Texte", SL),
   ],
   listes: [

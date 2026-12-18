@@ -78,6 +78,8 @@ export default async function DeclarationPage({ params }: Props) {
           </BlocProseV16>
 
           <h2 className="titre-h3">{t["restauration.titre"]}</h2>
+          <p>{t["restauration.avant_1"]}</p>
+          <p>{t["restauration.avant_2"]}</p>
           <BlocProseV16 cle="declaration.restauration.corps">
             <p>
               La recherche examine les rapports entre l’ordre juste, la responsabilité attachée à une fonction et la
@@ -92,6 +94,7 @@ export default async function DeclarationPage({ params }: Props) {
               identité institutionnelle.
             </p>
           </BlocProseV16>
+          <p>{t["restauration.apres"]}</p>
 
           <h2 className="titre-h3">{t["decolonisation.titre"]}</h2>
           <BlocProseV16 cle="declaration.decolonisation.corps">

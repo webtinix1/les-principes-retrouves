@@ -1,5 +1,6 @@
 import { BlocProseV16 } from "@/components/v16/bloc-prose-v16";
-import { getTextes } from "@/lib/contenu";
+import { balisage } from "@/lib/texte-balise";
+import { getListe, getTextes } from "@/lib/contenu";
 import { pageMetadata } from "@/lib/seo";
 import { langueDe } from "@/lib/i18n-serveur";
 
@@ -16,7 +17,10 @@ export async function generateMetadata({ params }: Props) {
 /** Manifeste intellectuel — conforme au prototype maître V16. */
 export default async function ManifestePage({ params }: Props) {
   const langue = await langueDe(params);
-  const t = await getTextes("manifeste", langue);
+  const [t, avancees] = await Promise.all([
+    getTextes("manifeste", langue),
+    getListe<{ terme: string; texte: string }>("manifeste.diptyque_avancees", langue),
+  ]);
   return (
     <section className="page fade" id="page-manifeste">
       <div className="page-head">
@@ -190,6 +194,47 @@ export default async function ManifestePage({ params }: Props) {
             projetées rétrospectivement sur les institutions anciennes.
           </p>
         </BlocProseV16>
+      </div>
+      <div className="major-section manifeste-diptyque">
+        <h2>{t["diptyque.titre"]}</h2>
+        <p>{t["diptyque.intro"]}</p>
+        <div className="thesis">{t["diptyque.these"]}</div>
+        <p>{t["diptyque.these_suite"]}</p>
+        <p className="lead">{t["diptyque.reconnaissance"]}</p>
+        <p>{t["diptyque.reconnaissance_suite"]}</p>
+        <h3>{t["diptyque.tomes_titre"]}</h3>
+        <div className="grid">
+          <article className="card">
+            <div className="tag">{t["diptyque.tome1_tag"]}</div>
+            <h3>
+              <em>{t["diptyque.tome1_titre"]}</em>
+            </h3>
+            <p>{t["diptyque.tome1_texte"]}</p>
+          </article>
+          <article className="card">
+            <div className="tag">{t["diptyque.tome2_tag"]}</div>
+            <h3>
+              <em>{t["diptyque.tome2_titre"]}</em>
+            </h3>
+            <p>{t["diptyque.tome2_texte"]}</p>
+          </article>
+        </div>
+        <h3>{t["diptyque.avancees_titre"]}</h3>
+        <p>{t["diptyque.avancees_intro"]}</p>
+        <ol>
+          {avancees.map((a, i) => (
+            <li key={i}>
+              <strong>{a.terme}</strong> : {a.texte}
+            </li>
+          ))}
+        </ol>
+        <p>{t["diptyque.avancees_conclusion"]}</p>
+        <h3>{t["diptyque.architecture_titre"]}</h3>
+        <p>{t["diptyque.architecture_texte"]}</p>
+        <p>{balisage(t["diptyque.articles"])}</p>
+        <div className="band">
+          <strong>{t["diptyque.bande"]}</strong>
+        </div>
       </div>
     </section>
   );
