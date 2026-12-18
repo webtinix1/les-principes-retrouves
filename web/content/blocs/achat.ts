@@ -21,8 +21,9 @@ const BOUTON = " — le bouton n’apparaît que si le lien est saisi dans Bouti
 
 /**
  * Textes de la page « Acquérir les ouvrages » (/achat). Les liens d'achat
- * (pages produit Chariow) sont dans Boutique › Vente des ouvrages : un bouton
- * n'est rendu que pour une offre dont le lien est renseigné.
+ * (pages produit Chariow) sont dans Boutique › Vente des ouvrages : un tome
+ * n'a de bouton que si son lien est renseigné ; le diptyque affiche, sans lien,
+ * le bouton désactivé « Offre groupée bientôt disponible » (texte en dur, 4 langues).
  */
 export const ACHAT_BLOCS: PageBlocs = {
   page: "achat",
@@ -63,7 +64,7 @@ export const ACHAT_BLOCS: PageBlocs = {
     ),
     s("tome_i.prix", "Prix", TOME_I, "69 €"),
     s("tome_i.format", "Format (à côté du prix)", TOME_I, "Édition numérique PDF"),
-    s("tome_i.bouton", "Bouton d’achat", `${TOME_I}${BOUTON}`, "Acheter le Tome I"),
+    s("tome_i.bouton", "Bouton d’achat", `${TOME_I}${BOUTON}`, "Voir la fiche et acheter sur Chariow"),
 
     s("tome_ii.rubrique", "Rubrique", TOME_II, "TOME II · PROACTIVITÉ JUDICIAIRE"),
     s(
@@ -78,9 +79,9 @@ export const ACHAT_BLOCS: PageBlocs = {
       TOME_II,
       "Théorie générale et formalisation d’un principe universel de proactivité judiciaire encadrée.",
     ),
-    s("tome_ii.prix", "Prix", TOME_II, "59 €"),
+    s("tome_ii.prix", "Prix", TOME_II, "79 €"),
     s("tome_ii.format", "Format (à côté du prix)", TOME_II, "Édition numérique PDF"),
-    s("tome_ii.bouton", "Bouton d’achat", `${TOME_II}${BOUTON}`, "Acheter le Tome II"),
+    s("tome_ii.bouton", "Bouton d’achat", `${TOME_II}${BOUTON}`, "Voir la fiche et acheter sur Chariow"),
 
     s("diptyque.rubrique", "Rubrique", DIPTYQUE, "LE DIPTYQUE · TOME I + TOME II"),
     s("diptyque.titre", "Titre", DIPTYQUE, "Les deux volumes réunis"),
@@ -90,7 +91,7 @@ export const ACHAT_BLOCS: PageBlocs = {
       DIPTYQUE,
       "Une lecture d’ensemble, de la théorie de l’intelligibilité à sa formalisation dans le champ juridictionnel.",
     ),
-    s("diptyque.prix", "Prix", DIPTYQUE, "119 €"),
+    s("diptyque.prix", "Prix", DIPTYQUE, "129 €"),
     s("diptyque.format", "Format (à côté du prix)", DIPTYQUE, "Les deux éditions numériques PDF"),
     s("diptyque.bouton", "Bouton d’achat", `${DIPTYQUE}${BOUTON}`, "Acquérir le diptyque"),
 
@@ -104,7 +105,7 @@ export const ACHAT_BLOCS: PageBlocs = {
       "fin.mention",
       "Mention de fin",
       FIN,
-      "Éditions numériques proposées à l’acquisition. Les modalités de commande, de règlement et de délivrance sont précisées sur chaque fiche produit.",
+      "Les acquisitions individuelles des Tomes I et II sont accessibles sur Chariow. Les prix de référence de cette édition sont de 69 € pour le Tome I, 79 € pour le Tome II et 129 € pour le diptyque.",
     ),
   ],
 };

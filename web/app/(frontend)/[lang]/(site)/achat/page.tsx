@@ -1,6 +1,7 @@
 import Link from "@/components/lien";
 import { getVenteOuvrages, type OffreTome } from "@/lib/cms";
 import { getTextes } from "@/lib/contenu";
+import { choisir } from "@/lib/choix-langue";
 import { pageMetadata } from "@/lib/seo";
 import { langueDe } from "@/lib/i18n-serveur";
 import "./achat.css";
@@ -16,12 +17,19 @@ export async function generateMetadata({ params }: Props) {
 }
 
 /**
- * Bouton d'achat : lien vers la page produit Chariow, rendu seulement si le
- * lien est saisi dans le back-office (Boutique › Vente des ouvrages). Sans
- * lien, aucun bouton : jamais d'ancre ni de lien factice.
+ * Bouton d'achat : lien vers la page produit Chariow quand il est saisi dans
+ * le back-office (Boutique › Vente des ouvrages). Sans lien : pour le diptyque,
+ * un bouton désactivé « bientôt disponible » (jamais d'ancre ni de lien
+ * factice) ; pour les tomes, aucun bouton (la fiche de la librairie est proposée).
  */
-function BoutonAchat({ offre, libelle }: { offre?: OffreTome; libelle: string }) {
-  if (!offre) return null;
+function BoutonAchat({ offre, libelle, attente }: { offre?: OffreTome; libelle: string; attente?: string }) {
+  if (!offre) {
+    return attente ? (
+      <span className="purchase-cta purchase-cta-disabled" aria-disabled="true" role="status">
+        {attente}
+      </span>
+    ) : null;
+  }
   return (
     <a className="btn-primary purchase-cta" href={offre.lien} target="_blank" rel="noopener noreferrer">
       {libelle}
@@ -33,6 +41,13 @@ function BoutonAchat({ offre, libelle }: { offre?: OffreTome; libelle: string })
 export default async function AchatPage({ params }: Props) {
   const langue = await langueDe(params);
   const [t, vente] = await Promise.all([getTextes("achat", langue), getVenteOuvrages(langue)]);
+
+  const bientot = choisir(langue)(
+    "Offre groupée bientôt disponible",
+    "Bundle offer coming soon",
+    "Oferta conjunta próximamente disponible",
+    "Oferta conjunta brevemente disponível",
+  );
 
   /** Lien vers la fiche de la librairie, proposé tant que le lien d'achat du tome n'est pas saisi. */
   const fiche = (tome: "tome-i" | "tome-ii") =>
@@ -83,7 +98,7 @@ export default async function AchatPage({ params }: Props) {
             <div className="price">
               {t["diptyque.prix"]} <small>{t["diptyque.format"]}</small>
             </div>
-            <BoutonAchat offre={vente.diptyque} libelle={t["diptyque.bouton"]} />
+            <BoutonAchat offre={vente.diptyque} libelle={t["diptyque.bouton"]} attente={bientot} />
           </article>
           <p className="purchase-note">{t["fin.mention"]}</p>
         </div>

@@ -100,16 +100,19 @@ test("page Acquérir les ouvrages : textes, prix et boutons sans lien", async ({
   const rep = await request.get(`${BASE}/fr/achat`);
   expect(rep.status()).toBe(200);
   const html = await rep.text();
-  for (const texte of ["Acquérir les ouvrages", "69 €", "59 €", "119 €", "Les deux volumes réunis"]) {
+  for (const texte of ["Acquérir les ouvrages", "69 €", "79 €", "129 €", "Les deux volumes réunis"]) {
     expect(html).toContain(texte);
   }
-  expect(html).toContain("Éditions numériques proposées à l’acquisition.");
+  expect(html).toContain("Les acquisitions individuelles des Tomes I et II sont accessibles sur Chariow.");
+  expect(html).not.toMatch(/développeur/i);
+  // Diptyque sans lien : bouton désactivé, non cliquable.
+  expect(html).toContain("purchase-cta-disabled");
+  expect(html).toContain("Offre groupée bientôt disponible");
   // Aucune annonce d'indisponibilité, aucun lien factice.
   expect(html).not.toMatch(/non activé|en préparation|n’est pas encore ouverte|lien Chariow à renseigner/i);
   expect(html).not.toContain("#achat-");
   // Sans lien produit saisi au back-office : aucun bouton d'achat.
-  expect(html).not.toContain("Acheter le Tome I");
-  expect(html).not.toContain("Acheter le Tome II");
+  expect(html).not.toContain("Voir la fiche et acheter sur Chariow");
   expect(html).not.toContain("Acquérir le diptyque");
 });
 
