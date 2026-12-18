@@ -37,6 +37,8 @@ export default async function TransmissionPage({ params }: Props) {
       <div className="content">
         <div className="wrap">
           <p className="lead">{t["v16_ouverture.chapeau"]}</p>
+          <p>{t["v16_ouverture.suite_1"]}</p>
+          <p>{t["v16_ouverture.suite_2"]}</p>
           <div className="equation">{t["v16_ouverture.sequence"]}</div>
 
           <h2 className="titre-h3">{t["v16_supports.titre"]}</h2>

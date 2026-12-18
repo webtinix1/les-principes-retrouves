@@ -2331,6 +2331,16 @@ export interface ContenuManifeste {
   } | null;
   formalisation_these?: string | null;
   formalisation_complement?: string | null;
+  /**
+   * Section « Un diptyque : de l’intelligibilité à l’épreuve du droit » — liste numérotée
+   */
+  diptyque_avancees?:
+    | {
+        terme?: string | null;
+        texte?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2352,6 +2362,26 @@ export interface ContenuManifeste2 {
   plans_reconstruction_tag?: string | null;
   plans_reconstruction_titre?: string | null;
   plans_reconstruction_texte?: string | null;
+  diptyque_titre?: string | null;
+  diptyque_intro?: string | null;
+  diptyque_these?: string | null;
+  diptyque_these_suite?: string | null;
+  diptyque_reconnaissance?: string | null;
+  diptyque_reconnaissance_suite?: string | null;
+  diptyque_tomes_titre?: string | null;
+  diptyque_tome1_tag?: string | null;
+  diptyque_tome1_titre?: string | null;
+  diptyque_tome1_texte?: string | null;
+  diptyque_tome2_tag?: string | null;
+  diptyque_tome2_titre?: string | null;
+  diptyque_tome2_texte?: string | null;
+  diptyque_avancees_titre?: string | null;
+  diptyque_avancees_intro?: string | null;
+  diptyque_avancees_conclusion?: string | null;
+  diptyque_architecture_titre?: string | null;
+  diptyque_architecture_texte?: string | null;
+  diptyque_articles?: string | null;
+  diptyque_bande?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2434,6 +2464,8 @@ export interface ContenuDeclaration {
     [k: string]: unknown;
   } | null;
   restauration_titre?: string | null;
+  restauration_avant_1?: string | null;
+  restauration_avant_2?: string | null;
   restauration_corps?: {
     root: {
       type: string;
@@ -2449,6 +2481,7 @@ export interface ContenuDeclaration {
     };
     [k: string]: unknown;
   } | null;
+  restauration_apres?: string | null;
   decolonisation_titre?: string | null;
   decolonisation_corps?: {
     root: {
@@ -2800,6 +2833,7 @@ export interface ContenuNoteEpistemologique {
     };
     [k: string]: unknown;
   } | null;
+  introduction_suite?: string | null;
   architecture_titre?: string | null;
   architecture_corps?: {
     root: {
@@ -3150,6 +3184,7 @@ export interface ContenuNoteEpistemologique2 {
     [k: string]: unknown;
   } | null;
   livre_titre?: string | null;
+  livre_avertissement?: string | null;
   livre_corps?: {
     root: {
       type: string;
@@ -3182,6 +3217,7 @@ export interface ContenuConcept {
   v16_tete_titre?: string | null;
   v16_tete_intro?: string | null;
   v16_ouverture_chapeau?: string | null;
+  v16_ouverture_statut?: string | null;
   v16_plans_titre?: string | null;
   v16_socle_titre?: string | null;
   v16_genese_titre?: string | null;
@@ -3323,10 +3359,6 @@ export interface ContenuOuvrage {
   entete_texte?: string | null;
   intro_chapeau?: string | null;
   intro_statuts?: string | null;
-  acces_titre?: string | null;
-  acces_chapeau?: string | null;
-  acces_tome_i?: string | null;
-  acces_tome_ii?: string | null;
   tome_i_couverture_alt?: string | null;
   tome_i_rubrique?: string | null;
   tome_i_titre?: string | null;
@@ -3360,6 +3392,10 @@ export interface ContenuOuvrage {
   diptyque_tome_i?: string | null;
   diptyque_tome_ii?: string | null;
   diptyque_corpus?: string | null;
+  extraits_titre?: string | null;
+  extraits_chapeau?: string | null;
+  extraits_integralite?: string | null;
+  extraits_bouton?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3371,10 +3407,10 @@ export interface ContenuOuvrage {
  */
 export interface ContenuOuvrage2 {
   id: string;
-  extraits_titre?: string | null;
-  extraits_chapeau?: string | null;
-  extraits_integralite?: string | null;
-  extraits_bouton?: string | null;
+  acces_titre?: string | null;
+  acces_chapeau?: string | null;
+  acces_tome_i?: string | null;
+  acces_tome_ii?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3759,6 +3795,8 @@ export interface ContenuTransmission {
   v16_tete_titre?: string | null;
   v16_tete_intro?: string | null;
   v16_ouverture_chapeau?: string | null;
+  v16_ouverture_suite_1?: string | null;
+  v16_ouverture_suite_2?: string | null;
   v16_ouverture_sequence?: string | null;
   v16_supports_titre?: string | null;
   v16_thebes_titre?: string | null;
@@ -4566,10 +4604,6 @@ export interface ContenuSiteLecture {
    */
   navigation_suivant_titre?: string | null;
   navigation_precedent?: string | null;
-  suite_titre?: string | null;
-  suite_texte?: string | null;
-  suite_connexion?: string | null;
-  suite_mention?: string | null;
   citer_titre?: string | null;
   /**
    * Les mots entre accolades ({n}, {tome}…) sont remplacés automatiquement : à conserver.
@@ -4583,6 +4617,10 @@ export interface ContenuSiteLecture {
   acquerir_bouton?: string | null;
   acquerir_nouvel_onglet?: string | null;
   acquerir_paiement?: string | null;
+  suite_titre?: string | null;
+  suite_texte?: string | null;
+  suite_connexion?: string | null;
+  suite_mention?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -5031,6 +5069,13 @@ export interface ContenuManifesteSelect<T extends boolean = true> {
   relativisme_corps?: T;
   formalisation_these?: T;
   formalisation_complement?: T;
+  diptyque_avancees?:
+    | T
+    | {
+        terme?: T;
+        texte?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -5050,6 +5095,26 @@ export interface ContenuManifeste2Select<T extends boolean = true> {
   plans_reconstruction_tag?: T;
   plans_reconstruction_titre?: T;
   plans_reconstruction_texte?: T;
+  diptyque_titre?: T;
+  diptyque_intro?: T;
+  diptyque_these?: T;
+  diptyque_these_suite?: T;
+  diptyque_reconnaissance?: T;
+  diptyque_reconnaissance_suite?: T;
+  diptyque_tomes_titre?: T;
+  diptyque_tome1_tag?: T;
+  diptyque_tome1_titre?: T;
+  diptyque_tome1_texte?: T;
+  diptyque_tome2_tag?: T;
+  diptyque_tome2_titre?: T;
+  diptyque_tome2_texte?: T;
+  diptyque_avancees_titre?: T;
+  diptyque_avancees_intro?: T;
+  diptyque_avancees_conclusion?: T;
+  diptyque_architecture_titre?: T;
+  diptyque_architecture_texte?: T;
+  diptyque_articles?: T;
+  diptyque_bande?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -5074,7 +5139,10 @@ export interface ContenuDeclarationSelect<T extends boolean = true> {
   sigma_these?: T;
   sigma_suite?: T;
   restauration_titre?: T;
+  restauration_avant_1?: T;
+  restauration_avant_2?: T;
   restauration_corps?: T;
+  restauration_apres?: T;
   decolonisation_titre?: T;
   decolonisation_corps?: T;
   examen_titre?: T;
@@ -5182,6 +5250,7 @@ export interface ContenuNoteEpistemologiqueSelect<T extends boolean = true> {
   entete_chapo?: T;
   embleme_alt?: T;
   introduction?: T;
+  introduction_suite?: T;
   architecture_titre?: T;
   architecture_corps?: T;
   architecture_encadre?: T;
@@ -5247,6 +5316,7 @@ export interface ContenuNoteEpistemologique2Select<T extends boolean = true> {
   canon_sept_intro?: T;
   canon_sept_conclusion?: T;
   livre_titre?: T;
+  livre_avertissement?: T;
   livre_corps?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -5263,6 +5333,7 @@ export interface ContenuConceptsSelect<T extends boolean = true> {
   v16_tete_titre?: T;
   v16_tete_intro?: T;
   v16_ouverture_chapeau?: T;
+  v16_ouverture_statut?: T;
   v16_plans_titre?: T;
   v16_socle_titre?: T;
   v16_genese_titre?: T;
@@ -5384,10 +5455,6 @@ export interface ContenuOuvrageSelect<T extends boolean = true> {
   entete_texte?: T;
   intro_chapeau?: T;
   intro_statuts?: T;
-  acces_titre?: T;
-  acces_chapeau?: T;
-  acces_tome_i?: T;
-  acces_tome_ii?: T;
   tome_i_couverture_alt?: T;
   tome_i_rubrique?: T;
   tome_i_titre?: T;
@@ -5421,6 +5488,10 @@ export interface ContenuOuvrageSelect<T extends boolean = true> {
   diptyque_tome_i?: T;
   diptyque_tome_ii?: T;
   diptyque_corpus?: T;
+  extraits_titre?: T;
+  extraits_chapeau?: T;
+  extraits_integralite?: T;
+  extraits_bouton?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -5430,10 +5501,10 @@ export interface ContenuOuvrageSelect<T extends boolean = true> {
  * via the `definition` "contenu-ouvrage-2_select".
  */
 export interface ContenuOuvrage2Select<T extends boolean = true> {
-  extraits_titre?: T;
-  extraits_chapeau?: T;
-  extraits_integralite?: T;
-  extraits_bouton?: T;
+  acces_titre?: T;
+  acces_chapeau?: T;
+  acces_tome_i?: T;
+  acces_tome_ii?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -5751,6 +5822,8 @@ export interface ContenuTransmissionSelect<T extends boolean = true> {
   v16_tete_titre?: T;
   v16_tete_intro?: T;
   v16_ouverture_chapeau?: T;
+  v16_ouverture_suite_1?: T;
+  v16_ouverture_suite_2?: T;
   v16_ouverture_sequence?: T;
   v16_supports_titre?: T;
   v16_thebes_titre?: T;
@@ -6337,10 +6410,6 @@ export interface ContenuSiteLectureSelect<T extends boolean = true> {
   navigation_ouvrages?: T;
   navigation_suivant_titre?: T;
   navigation_precedent?: T;
-  suite_titre?: T;
-  suite_texte?: T;
-  suite_connexion?: T;
-  suite_mention?: T;
   citer_titre?: T;
   citer_reference?: T;
   citer_copier?: T;
@@ -6348,6 +6417,10 @@ export interface ContenuSiteLectureSelect<T extends boolean = true> {
   acquerir_bouton?: T;
   acquerir_nouvel_onglet?: T;
   acquerir_paiement?: T;
+  suite_titre?: T;
+  suite_texte?: T;
+  suite_connexion?: T;
+  suite_mention?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
