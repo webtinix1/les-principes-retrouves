@@ -103,9 +103,10 @@ export const OUVRAGE_BLOCS: PageBlocs = {
       TOME_II,
       "La saisine d’office, l’autosaisine et l’action positive du juge constitutionnel",
     ),
+    // Champ conservé (schéma de la base) mais non affiché : la maquette V13 retire cette ligne de la carte.
     s(
       "tome_ii.sous_titre",
-      "Sous-titre (en italique)",
+      "Sous-titre (non affiché depuis la maquette V13)",
       TOME_II,
       "Théorie générale et formalisation d’un principe universel de proactivité judiciaire encadrée.",
     ),
@@ -113,11 +114,11 @@ export const OUVRAGE_BLOCS: PageBlocs = {
       "tome_ii.description",
       "Description",
       TOME_II,
-      "Le second mouvement : laboratoire congolais, théorie de la clôture procédurale, comparaisons juridictionnelles, Rivonia et arsenal opérationnel.",
+      "Le second mouvement : cascade entropique, Fiction de clôture, Syllogisme Dégradé et Syllogisme Réel, trois niveaux de proactivité, matrice opératoire de Maât, neuf expériences juridictionnelles, contre-épreuve de Rivonia et arsenal en neuf étapes.",
     ),
-    s("tome_ii.prix", "Prix", TOME_II, "59 €"),
+    s("tome_ii.prix", "Prix", TOME_II, "79 €"),
     s("tome_ii.prix_format", "Format (à côté du prix)", TOME_II, "édition numérique PDF"),
-    s("tome_ii.note", "Note sous le prix", TOME_II, "Prix de l’édition numérique PDF : 59 €. Prix papier non déterminé."),
+    s("tome_ii.note", "Note sous le prix", TOME_II, "Prix de l’édition numérique PDF : 79 €. Prix papier non déterminé."),
     s(
       "tome_ii.bouton",
       "Bouton d’achat",

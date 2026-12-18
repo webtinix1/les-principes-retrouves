@@ -102,3 +102,154 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/*
+ * Section « Tome II · Argumentaire et publics de lecture » — CSS repris à
+ * l'identique du bloc « v9-ouvrages-equilibre » de la maquette V13.
+ */
+/* V9 — équilibre visuel ciblé de la page Ouvrages ; contenu et navigation inchangés */
+#page-ouvrage .tome-ii-audience-guide{
+  margin:clamp(28px,4vw,52px) auto;
+  padding:clamp(20px,3vw,34px);
+  border:1px solid rgba(179,139,34,.34);
+  border-radius:16px;
+  background:linear-gradient(180deg,rgba(11,42,74,.035),rgba(11,42,74,.012));
+}
+#page-ouvrage .tome-ii-audience-guide > h2{
+  max-width:900px;
+  margin:0 auto 18px;
+  color:#0B2A4A;
+}
+#page-ouvrage .tome-ii-audience-guide > .lead{
+  max-width:900px;
+  margin:0 auto 22px;
+}
+#page-ouvrage .tome-ii-synthesis{
+  max-width:1000px;
+  margin:22px auto 30px;
+  padding:18px 22px;
+  border-left:4px solid #D4AF37;
+  border-radius:0 10px 10px 0;
+  background:#fff;
+  box-shadow:0 5px 18px rgba(11,42,74,.055);
+}
+#page-ouvrage .tome-ii-synthesis p:last-child{margin-bottom:0}
+#page-ouvrage .tome-ii-audience-guide > h3{
+  margin:30px 0 18px;
+  color:#0B2A4A;
+}
+#page-ouvrage .audience-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  align-items:stretch;
+  margin:18px 0 34px;
+}
+#page-ouvrage .audience-card{
+  min-width:0;
+  height:100%;
+  padding:20px 21px;
+  border:1px solid rgba(11,42,74,.13);
+  border-top:3px solid #D4AF37;
+  border-radius:12px;
+  background:#fff;
+  box-shadow:0 4px 14px rgba(11,42,74,.045);
+}
+#page-ouvrage .audience-card h4{
+  margin:0 0 12px;
+  color:#0B2A4A;
+  font-size:1.06em;
+  line-height:1.35;
+}
+#page-ouvrage .audience-card .audience-claim{
+  margin:0 0 12px;
+  font-weight:700;
+  line-height:1.45;
+}
+#page-ouvrage .audience-card p:last-child{margin-bottom:0}
+#page-ouvrage .tome-ii-advances{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px 24px;
+  padding:0;
+  list-style:none;
+  counter-reset:doctrine;
+}
+#page-ouvrage .tome-ii-advances li{
+  counter-increment:doctrine;
+  position:relative;
+  min-width:0;
+  padding:15px 16px 15px 52px;
+  border:1px solid rgba(11,42,74,.12);
+  border-radius:10px;
+  background:#fff;
+  line-height:1.55;
+}
+#page-ouvrage .tome-ii-advances li:before{
+  content:counter(doctrine);
+  position:absolute;
+  left:15px;top:14px;
+  display:grid;place-items:center;
+  width:26px;height:26px;
+  border-radius:50%;
+  color:#fff;background:#0B2A4A;
+  font-weight:700;font-size:.88em;
+}
+#page-ouvrage .tome-ii-advances li:last-child{
+  grid-column:1/-1;
+}
+#page-ouvrage .tome-ii-audience-guide h3 + p,
+#page-ouvrage .tome-ii-audience-guide .tome-ii-advances{margin-top:14px}
+#page-ouvrage .tome-ii-audience-guide h4{line-height:1.35}
+#page-ouvrage .tome-ii-audience-guide .editorial-caution{
+  margin:24px 0 10px;
+  padding:17px 20px;
+  border:1px solid rgba(179,139,34,.4);
+  border-radius:10px;
+  background:rgba(212,175,55,.09);
+  line-height:1.55;
+}
+#page-ouvrage .lecture-integrale-access{
+  margin-top:34px;
+  margin-bottom:34px;
+}
+#page-ouvrage .reading-library{
+  margin-top:38px;
+}
+@media(max-width:760px){
+  #page-ouvrage .tome-ii-audience-guide{padding:19px 16px}
+  #page-ouvrage .audience-grid,
+  #page-ouvrage .tome-ii-advances{grid-template-columns:1fr}
+  #page-ouvrage .tome-ii-advances li:last-child{grid-column:auto}
+  #page-ouvrage .audience-card{padding:17px}
+  #page-ouvrage .tome-ii-synthesis{padding:15px 16px}
+}
+@media print{
+  #page-ouvrage .audience-grid,
+  #page-ouvrage .tome-ii-advances{break-inside:avoid}
+  #page-ouvrage .audience-card,
+  #page-ouvrage .tome-ii-advances li{box-shadow:none}
+}
+
+/* Lien vers le texte intégral gratuit en PDF (Tome II). */
+#page-ouvrage .lecture-pdf {
+  margin: 1rem 0;
+}
+#page-ouvrage .lecture-pdf-lien {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+#page-ouvrage .lecture-pdf-lien:hover,
+#page-ouvrage .lecture-pdf-lien:focus-visible {
+  background: #fff;
+  color: var(--navy);
+}
+#page-ouvrage .lecture-pdf-langue {
+  margin-left: 0.4rem;
+}

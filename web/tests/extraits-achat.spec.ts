@@ -35,11 +35,45 @@ test("page Les ouvrages : liste des lectures en accès libre", async ({ request 
   expect(html).toContain("Extrait de présentation");
   expect(html).toContain("sont accessibles dans leur intégralité. Chaque extrait ouvre directement");
   for (const [tome, slug] of TEXTES) expect(html).toContain(`/ouvrage/${tome}/${slug}`);
+  // Maquette V13 : carte du Tome II à 79 € et section « Argumentaire et publics de lecture ».
+  expect(html).toContain("Prix de l’édition numérique PDF : 79 €");
+  expect(html).not.toContain("Théorie générale et formalisation");
+  expect(html).toContain("Tome II · Argumentaire et publics de lecture");
+  expect(html).toContain("Six portes d’entrée selon les publics");
+  expect(html).toContain("Les sept avancées doctrinales du volume");
+  expect(html).toContain("Un arsenal de travail en quatre instruments");
+  expect(html).toContain("Le Tome I fonde ; le Tome II éprouve et applique juridiquement cette construction.");
+  expect(html).toContain("Partie II, chapitre IV — L’Imperium de la rectification");
+  expect(html).not.toContain("L’Impérium de la rectification");
+  expect(html).toContain("/docs/tome-ii/tome-ii-01-epigraphes.pdf");
   // La page embarque le lecteur : la suite réservée n'y figure pas non plus.
   expect(html).not.toContain("ANNEXE DOCTRINALE MAJEURE");
 });
 
-for (const [tome, slug] of TEXTES) {
+/** Textes intégraux gratuits du Tome II (PDF de l'auteur) : un par texte de lecture. */
+const PDF_TOME_II: Record<string, string> = {
+  epigraphes: "tome-ii-01-epigraphes.pdf",
+  "avant-propos": "tome-ii-02-avant-propos.pdf",
+  "introduction-generale": "tome-ii-03-introduction-generale.pdf",
+  "chapitre-i": "tome-ii-04-chapitre-i-experience-fondatrice.pdf",
+  "chapitre-ii": "tome-ii-05-chapitre-ii-crise-chose-jugee.pdf",
+  "chapitre-iii": "tome-ii-06-chapitre-iii-dogme-montesquieu.pdf",
+  "chapitre-iv": "tome-ii-07-chapitre-iv-imperium-rectification.pdf",
+  "conclusion-generale": "tome-ii-08-conclusion-generale.pdf",
+};
+
+for (const [slug, fichier] of Object.entries(PDF_TOME_II)) {
+  test(`PDF intégral gratuit du Tome II : ${slug}`, async ({ request }) => {
+    const rep = await request.get(`${BASE}/docs/tome-ii/${fichier}`);
+    expect(rep.status()).toBe(200);
+    expect((await rep.body()).subarray(0, 4).toString()).toBe("%PDF");
+    const page = await (await request.get(`${BASE}/fr/ouvrage/tome-ii/${slug}`)).text();
+    expect(page).toContain(`/docs/tome-ii/${fichier}`);
+    expect(page).toContain("Lire le texte intégral (PDF)");
+  });
+}
+
+for (const [tome, slug] of TEXTES.filter(([t]) => t === "tome-i")) {
   test(`lecture ${tome}/${slug} : arrêtée à la coupure`, async ({ request }) => {
     const rep = await request.get(`${BASE}/fr/ouvrage/${tome}/${slug}`);
     expect(rep.status()).toBe(200);
@@ -78,3 +112,18 @@ test("page Acquérir les ouvrages : textes, prix et boutons sans lien", async ({
   expect(html).not.toContain("Acheter le Tome II");
   expect(html).not.toContain("Acquérir le diptyque");
 });
+
+for (const [tome, slug] of TEXTES.filter(([t]) => t === "tome-ii")) {
+  test(`lecture ${tome}/${slug} : texte intégral gratuit en PDF, sans suite réservée`, async ({ request }) => {
+    const rep = await request.get(`${BASE}/fr/ouvrage/${tome}/${slug}`);
+    expect(rep.status()).toBe(200);
+    const html = await rep.text();
+    expect(html).toContain("Le texte intégral est offert en lecture libre, au format PDF.");
+    expect(html).not.toContain("Poursuivre cette lecture");
+    expect(html).not.toContain("Son accès est réservé aux abonnés");
+    expect(html).toContain("Texte reproduit séparément sous son titre propre");
+    expect(html).toContain("← Revenir à la présentation des deux ouvrages");
+    expect(html).toContain("← Retour aux ouvrages");
+    expect(html).not.toContain("ANNEXE DOCTRINALE MAJEURE");
+  });
+}
