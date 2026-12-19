@@ -118,6 +118,35 @@ export function SuiteReservee({ libelles }: { libelles: LibellesSuite }) {
   );
 }
 
+/** Libellés du lien vers le texte intégral gratuit en PDF (Tome II). */
+export type LibellesPdf = { lien: string; langue: string; titre: string; texte: string };
+
+/** Lien bien visible « Lire le texte intégral (PDF) » ; le PDF reste en français (mention de langue). */
+export function LienPdfIntegral({ href, libelles }: { href: string; libelles: LibellesPdf }) {
+  return (
+    <p className="lecture-pdf">
+      <a className="lecture-pdf-lien" href={href} target="_blank" rel="noopener noreferrer">
+        {libelles.lien}
+      </a>
+      {libelles.langue && <small className="lecture-pdf-langue"> {libelles.langue}</small>}
+    </p>
+  );
+}
+
+/**
+ * Encart de coupure des textes du Tome II : leur texte intégral est gratuit en
+ * PDF, il n'y a donc plus de suite réservée ; même allure que l'encart de coupure.
+ */
+export function InvitationPdf({ href, libelles }: { href: string; libelles: LibellesPdf }) {
+  return (
+    <aside className="suite-reservee" aria-label={libelles.titre}>
+      <h2 className="titre-h3">{libelles.titre}</h2>
+      <p>{libelles.texte}</p>
+      <LienPdfIntegral href={href} libelles={libelles} />
+    </aside>
+  );
+}
+
 /** Extrait d'un texte (`article.excerpt.interactive-excerpt` du prototype). */
 export function ExtraitTexte({
   texte,

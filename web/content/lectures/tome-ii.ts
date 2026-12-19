@@ -1986,9 +1986,9 @@ export const TOME_II_TEXTES: TexteLecture[] = [
   },
   {
     "slug": "chapitre-iv",
-    "titre": "Tome II — Chapitre IV : L’Impérium de la rectification",
+    "titre": "Tome II — Chapitre IV : L’Imperium de la rectification",
     "sous_titre": null,
-    "intitule": "Partie II, chapitre IV — L’Impérium de la rectification",
+    "intitule": "Partie II, chapitre IV — L’Imperium de la rectification",
     "etiquette": "EXTRAIT DE CHAPITRE · ",
     "extrait": "L'IMPÉRIUM DE LA RECTIFICATION La première précaution consiste à séparer l’initiative juridictionnelle de la substitution.",
     "suite_reservee": true,

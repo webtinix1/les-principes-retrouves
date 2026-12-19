@@ -43,6 +43,18 @@ export const TRANSMISSION_BLOCS: PageBlocs = {
       "La transmission des Principes Retrouvés s’appuie d’abord sur les deux ouvrages. Elle s’inscrit ensuite dans un horizon plus vaste : Organon → École de pensée de Brazzaville → Cité du Savoir (Nouvelle Thèbes).",
     ),
     s(
+      "transmission.v16_ouverture.suite_1",
+      "Paragraphe après le chapeau (1)",
+      OUV,
+      "Cette transmission suppose de distinguer trois opérations complémentaires : conserver les traces et les documents dans leur intégrité ; transmettre les principes, les méthodes et les conditions de leur examen ; permettre à d’autres chercheurs de reprendre, éprouver et, le cas échéant, corriger les reconstructions proposées. La conservation protège les supports ; elle ne garantit pas à elle seule la compréhension ni la transmission d’une capacité de recherche.",
+    ),
+    s(
+      "transmission.v16_ouverture.suite_2",
+      "Paragraphe après le chapeau (2)",
+      OUV,
+      "Le principe de Non-Perte — « Aucun principe n’est jamais perdu » — oriente cette démarche comme exigence de recherche et de reconstruction. Il ne signifie ni que tous les documents ont matériellement été conservés, ni que toute connaissance ancienne est immédiatement accessible, ni que les lacunes des archives peuvent être comblées par conjecture. Toute restitution doit distinguer ce qui est attesté, ce qui est inféré et ce qui demeure à vérifier.",
+    ),
+    s(
       "transmission.v16_ouverture.sequence",
       "Séquence",
       OUV,
@@ -119,7 +131,7 @@ export const TRANSMISSION_BLOCS: PageBlocs = {
       "transmission.v16_capacite.p1",
       "Paragraphe 1",
       FIN1,
-      "La transmission ne consiste pas à reproduire indéfiniment des résultats déjà acquis. Elle consiste à transmettre la capacité de reconstruire. La relation peut être formulée ainsi : résultat transmis ≠ capacité reconstructive transmise.",
+      "La transmission ne consiste pas à reproduire indéfiniment des résultats déjà acquis. Elle consiste à transmettre la capacité de reconstruire. La relation peut être formulée ainsi : résultat transmis ≠ capacité reconstructive transmise. Communiquer une conclusion ne suffit donc pas : il faut rendre accessibles les principes mobilisés, les opérations suivies, les sources utilisées et les limites reconnues.",
     ),
     s(
       "transmission.v16_capacite.p2",
@@ -184,7 +196,7 @@ export const TRANSMISSION_BLOCS: PageBlocs = {
         tag: "04 · ARCHIVES",
         titre: "Conservation documentaire",
         paragraphes: [
-          "Les textes, versions, références, manuscrits et documents de travail doivent être conservés avec leur statut, leur provenance et leur chronologie.",
+          "Les textes, versions, références, manuscrits et documents de travail doivent être conservés avec leur statut (publié, validé, provisoire ou abandonné), leur provenance, leur date et leur chronologie. Une version antérieure ne doit pas être confondue avec la version de référence ; toute modification doit rester traçable.",
         ],
       },
       {

@@ -1,5 +1,6 @@
 import { BlocProseV16 } from "@/components/v16/bloc-prose-v16";
 import { getListe, getTextes } from "@/lib/contenu";
+import { balisage } from "@/lib/texte-balise";
 import { pageMetadata } from "@/lib/seo";
 import { langueDe } from "@/lib/i18n-serveur";
 
@@ -50,6 +51,7 @@ export default async function NoteEpistemologiquePage({ params }: Props) {
               manifestation, la différenciation, la relation et la connaissance.
             </p>
           </BlocProseV16>
+          <p>{balisage(t["introduction.suite"])}</p>
 
           <h2 className="titre-h3">{t["architecture.titre"]}</h2>
           <BlocProseV16 cle="note_epistemologique.architecture.corps">
@@ -75,7 +77,7 @@ export default async function NoteEpistemologiquePage({ params }: Props) {
 
           <h2 className="titre-h3">{t["crgi.titre"]}</h2>
           <BlocProseV16 cle="note_epistemologique.crgi.intro">
-            <p>La pyramide expose l’Architecture Préalable. La Chaîne Reconstructive de la Genèse de l’Intelligibilité remplit une autre fonction : il restitue les opérations par lesquelles une connaissance se constitue.</p>
+            <p>La pyramide expose l’Architecture Préalable. La Chaîne Reconstructive de la Genèse de l’Intelligibilité remplit une autre fonction : elle restitue les opérations par lesquelles une connaissance se constitue.</p>
           </BlocProseV16>
           <div className="equation">{t["crgi.formule"]}</div>
           <BlocProseV16 cle="note_epistemologique.crgi.suite">
@@ -286,6 +288,7 @@ export default async function NoteEpistemologiquePage({ params }: Props) {
       </div>
       <div className="major-section">
         <h2>{t["livre.titre"]}</h2>
+        <p className="note">{t["livre.avertissement"]}</p>
         <BlocProseV16 cle="note_epistemologique.livre.corps">
           <p>
             La Science Métamoderne ne désigne pas une science supplémentaire venant s’ajouter aux sciences constituées.

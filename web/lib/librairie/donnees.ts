@@ -54,7 +54,7 @@ export const OUVRAGES_ORIGINE: Record<TomeId, Omit<Ouvrage, "numerique" | "impri
     auteur: AUTEUR_DESIGNATION,
     couverture: { url: "/v16/couverture-tome-ii.webp", largeur: 694, hauteur: 1024 },
     bibliographie: [],
-    prix_pdf: 59,
+    prix_pdf: 79,
   },
 };
 

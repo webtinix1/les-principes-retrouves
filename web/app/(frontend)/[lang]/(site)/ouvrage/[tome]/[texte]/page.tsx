@@ -1,12 +1,13 @@
 import Link from "@/components/lien";
 import { notFound, permanentRedirect } from "next/navigation";
 import { AcquerirTome } from "@/components/acquerir-tome";
-import { CorpsLecture, SuiteReservee } from "@/components/lecture";
+import { CorpsLecture, InvitationPdf, LienPdfIntegral, SuiteReservee } from "@/components/lecture";
 import { CopierReference } from "@/components/lecture-suivi";
 import { getRecueil, getRecueils, getVenteOuvrages } from "@/lib/cms";
 import { TEXTES_RETIRES, dureeLecture, type Recueil } from "@/content/lectures";
 import { libellesLecture, remplacer } from "@/lib/lecture";
 import { textesLectureFixes, titrePageLecture } from "@/lib/lecture-fixes";
+import { pdfIntegral } from "@/lib/pdf-integral";
 import { pageMetadata } from "@/lib/seo";
 import { langueDe } from "@/lib/i18n-serveur";
 import { cheminLangue, type Langue } from "@/lib/i18n";
@@ -84,6 +85,7 @@ export default async function LecturePage({ params }: { params: Promise<{ lang: 
   /** Texte de Site › Lecture des tomes, marqueurs remplis. */
   const t = (cle: string, valeurs?: Record<string, string | number>) => remplacer(l[cle], valeurs);
   const fixes = textesLectureFixes(langue);
+  const pdf = pdfIntegral(recueil.tome, texte.slug);
   const tomeRomain = recueil.etiquette.replace("Tome ", "");
   // Référence : *…* = italique à l'écran ; copiée en texte brut, espaces ordinaires.
   const modeleReference = t("citer.reference", { titre: texte.titre, tome: tomeRomain, recueil: recueil.titre });
@@ -107,6 +109,7 @@ export default async function LecturePage({ params }: { params: Promise<{ lang: 
             <Link href="/ouvrage">{t("navigation.ouvrages")}</Link>
             <Link href={base}>{sommaireTome}</Link>
           </div>
+          {pdf && <LienPdfIntegral href={pdf} libelles={fixes.pdf} />}
           <p className="reading-source-note">{fixes.source}</p>
           <p className="note">
             {texte.etiquette ?? ""}
@@ -119,7 +122,8 @@ export default async function LecturePage({ params }: { params: Promise<{ lang: 
           <div className="reading-page-foot">
             <Link href="/ouvrage">{fixes.revenir}</Link>
           </div>
-          {texte.suite_reservee && (
+          {texte.suite_reservee && pdf && <InvitationPdf href={pdf} libelles={fixes.pdf} />}
+          {texte.suite_reservee && !pdf && (
             <SuiteReservee
               libelles={{
                 titre: t("suite.titre"),

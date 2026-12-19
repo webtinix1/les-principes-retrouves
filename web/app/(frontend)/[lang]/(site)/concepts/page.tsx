@@ -4,6 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { langueDe } from "@/lib/i18n-serveur";
 import { choisir } from "@/lib/choix-langue";
 import { ConceptsRecherche } from "@/components/pages/concepts-recherche";
+import { Paragraphes } from "@/lib/texte-balise";
 
 type Props = { params: Promise<{ lang: string }> };
 import "./concepts.css";
@@ -47,6 +48,7 @@ export default async function ConceptsPage({ params }: Props) {
       <div className="content">
         <div className="wrap">
           <p className="lead">{t["v16_ouverture.chapeau"]}</p>
+          <p className="concepts-status-note">{t["v16_ouverture.statut"]}</p>
 
           <ConceptsRecherche
             langue={langue}
@@ -98,12 +100,7 @@ export default async function ConceptsPage({ params }: Props) {
                 .map((r, j) => (
                   <div key={j}>
                     <h3>{r.titre}</h3>
-                    {r.texte
-                      .split(/\n\s*\n/)
-                      .filter((p) => p.trim())
-                      .map((p, k) => (
-                        <p key={k}>{p}</p>
-                      ))}
+                    <Paragraphes texte={r.texte} />
                   </div>
                 ))}
             </section>

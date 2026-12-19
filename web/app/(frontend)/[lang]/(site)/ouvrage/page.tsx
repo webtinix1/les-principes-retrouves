@@ -3,6 +3,7 @@ import { getRecueils, getVenteOuvrages, type OffreTome } from "@/lib/cms";
 import { getTextes } from "@/lib/contenu";
 import { pageMetadata } from "@/lib/seo";
 import { OuvrageLecteur } from "@/components/pages/ouvrage-lecteur";
+import { OuvrageArgumentaire } from "@/components/pages/ouvrage-argumentaire";
 import { libellesLecture } from "@/lib/lecture";
 import { textesLectureFixes } from "@/lib/lecture-fixes";
 import { langueDe } from "@/lib/i18n-serveur";
@@ -119,9 +120,6 @@ export default async function OuvragePage({ params }: Props) {
               <div className="tag">{t["tome_ii.rubrique"]}</div>
               <p className="author-designation">{t["tome_ii.auteur"]}</p>
               <h2 className="titre-h3">{t["tome_ii.titre"]}</h2>
-              <p>
-                <em>{t["tome_ii.sous_titre"]}</em>
-              </p>
               <p>{t["tome_ii.description"]}</p>
               <div className="price">
                 {t["tome_ii.prix"]} <small>{t["tome_ii.prix_format"]}</small>
@@ -130,6 +128,7 @@ export default async function OuvragePage({ params }: Props) {
               <BoutonAchat offre={vente["tome-ii"]} libelle={t["tome_ii.bouton"]} tome="tome-ii" />
             </article>
           </div>
+          <OuvrageArgumentaire langue={langue} />
           <h2 className="titre-h3">{t["extraits.titre"]}</h2>
           <p className="lead">{t["extraits.chapeau"]}</p>
           <OuvrageLecteur
@@ -156,6 +155,7 @@ export default async function OuvragePage({ params }: Props) {
               mention: l["suite.mention"],
               service: fixes.service,
             }}
+            pdf={fixes.pdf}
           />
           <p className="note">{t["lecteur.note"]}</p>
           <p className="lead reading-notice">{t["extraits.integralite"]}</p>

@@ -2514,7 +2514,7 @@
         "format": 0,
         "mode": "normal",
         "style": "",
-        "text": "La pyramide expose l’Architecture Préalable. La Chaîne Reconstructive de la Genèse de l’Intelligibilité remplit une autre fonction : il restitue les opérations par lesquelles une connaissance se constitue.",
+        "text": "La pyramide expose l’Architecture Préalable. La Chaîne Reconstructive de la Genèse de l’Intelligibilité remplit une autre fonction : elle restitue les opérations par lesquelles une connaissance se constitue.",
         "type": "text",
         "version": 1
        }
@@ -2535,7 +2535,7 @@
     "version": 1
    }
   },
-  "html": "<p>La pyramide expose l’Architecture Préalable. La Chaîne Reconstructive de la Genèse de l’Intelligibilité remplit une autre fonction : il restitue les opérations par lesquelles une connaissance se constitue.</p>"
+  "html": "<p>La pyramide expose l’Architecture Préalable. La Chaîne Reconstructive de la Genèse de l’Intelligibilité remplit une autre fonction : elle restitue les opérations par lesquelles une connaissance se constitue.</p>"
  },
  "note_epistemologique.crgi.formule": {
   "texte": "Phénomène → Saisie de la relation → Interprétation → Détermination → Symbolisation → Formalisation"

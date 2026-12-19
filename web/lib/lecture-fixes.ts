@@ -25,6 +25,18 @@ export function textesLectureFixes(langue: Langue) {
       "← Volver a la presentación de las dos obras",
       "← Voltar à apresentação das duas obras",
     ),
+    /** Lien vers le texte intégral gratuit en PDF (Tome II) ; le PDF reste en français. */
+    pdf: {
+      lien: c("Lire le texte intégral (PDF)", "Read the full text (PDF)", "Leer el texto íntegro (PDF)", "Ler o texto integral (PDF)"),
+      langue: c("", "(in French)", "(en francés)", "(em francês)"),
+      titre: c("Lire le texte intégral", "Read the full text", "Leer el texto íntegro", "Ler o texto integral"),
+      texte: c(
+        "Le texte intégral est offert en lecture libre, au format PDF. Il ne remplace pas l’édition numérique complète du Tome II.",
+        "The full text is offered for free reading as a PDF. It does not replace the complete digital edition of Volume II.",
+        "El texto íntegro se ofrece en lectura libre, en formato PDF. No sustituye a la edición digital completa del Tomo II.",
+        "O texto integral é oferecido em leitura livre, em formato PDF. Não substitui a edição digital completa do Tomo II.",
+      ),
+    },
     /** Phrase de l'encart de coupure (en plus du lien vers l'espace utilisateurs). */
     service: c(
       "Connectez-vous à votre espace abonné lorsque le service sera activé sur le site.",
@@ -54,6 +66,13 @@ export function titrePageLecture(tome: string, slug: string, langue: Langue): st
       "Part I, chapter II — The crisis of res judicata: when procedure kills the law",
       "Parte I, capítulo II — La crisis de la cosa juzgada: cuando el procedimiento mata el derecho",
       "Parte I, capítulo II — A crise do caso julgado: quando o processo mata o direito",
+    );
+  if (tome === "tome-ii" && slug === "chapitre-iv")
+    return c(
+      "Partie II, chapitre IV — L’Imperium de la rectification",
+      "Part II, chapter IV — The Imperium of rectification",
+      "Parte II, capítulo IV — El Imperium de la rectificación",
+      "Parte II, capítulo IV — O Imperium da retificação",
     );
   return null;
 }

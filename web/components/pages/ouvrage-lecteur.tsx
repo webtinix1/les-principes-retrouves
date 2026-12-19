@@ -2,7 +2,16 @@
 
 import { useRef, useState } from "react";
 import type { TexteLecture } from "@/content/lectures";
-import { CorpsLecture, ExtraitTexte, SuiteReservee, type LibellesSuite } from "@/components/lecture";
+import {
+  CorpsLecture,
+  ExtraitTexte,
+  InvitationPdf,
+  LienPdfIntegral,
+  SuiteReservee,
+  type LibellesPdf,
+  type LibellesSuite,
+} from "@/components/lecture";
+import { pdfIntegral } from "@/lib/pdf-integral";
 
 /**
  * Lecteur des textes de la page Les ouvrages (prototype maître V16, script de
@@ -42,10 +51,12 @@ export function OuvrageLecteur({
   tomes,
   libelles,
   suite,
+  pdf,
 }: {
   tomes: TomeLecteur[];
   libelles: LibellesLecteur;
   suite: LibellesSuite;
+  pdf: LibellesPdf;
 }) {
   const premier = tomes.find((t) => t.textes.length > 0);
   const [tomeCourant, setTomeCourant] = useState(premier?.tome ?? "");
@@ -71,6 +82,7 @@ export function OuvrageLecteur({
     .flatMap((t) => t.textes.map((x) => ({ cle: cleDe(t.tome, x.slug), texte: x })))
     .find((x) => x.cle === choix);
   const aUnIntegral = !!selection && selection.texte.blocs.length > 0;
+  const pdfChoisi = selection ? pdfIntegral(tomeCourant, selection.texte.slug) : null;
 
   function choisirTome(tome: string) {
     setTomeCourant(tome);
@@ -142,6 +154,7 @@ export function OuvrageLecteur({
           >
             {libelles.lireIntegral}
           </button>
+          {pdfChoisi && <LienPdfIntegral href={pdfChoisi} libelles={pdf} />}
         </div>
       </div>
       <p className="lead">{libelles.chapeau}</p>
@@ -154,6 +167,7 @@ export function OuvrageLecteur({
           ouvrirIntegral={libelles.ouvrirIntegral}
           extrait={libelles.extrait}
           suite={suite}
+          pdf={pdf}
         />
       ))}
     </div>
@@ -167,6 +181,7 @@ function TomeTextes({
   ouvrirIntegral,
   extrait,
   suite,
+  pdf,
 }: {
   tome: TomeLecteur;
   choix: string;
@@ -174,6 +189,7 @@ function TomeTextes({
   ouvrirIntegral: string;
   extrait: string;
   suite: LibellesSuite;
+  pdf: LibellesPdf;
 }) {
   return (
     <>
@@ -189,6 +205,7 @@ function TomeTextes({
       ))}
       {tome.textes.map((x) => {
         const ouvert = integral && cleDe(tome.tome, x.slug) === choix;
+        const lienPdf = pdfIntegral(tome.tome, x.slug);
         return (
           <details
             key={x.slug}
@@ -202,8 +219,10 @@ function TomeTextes({
               <small>{ouvrirIntegral}</small>
             </summary>
             <div className="full-reading-body">
+              {lienPdf && <LienPdfIntegral href={lienPdf} libelles={pdf} />}
               <CorpsLecture texte={x} niveau={3} />
-              {x.suite_reservee && <SuiteReservee libelles={suite} />}
+              {x.suite_reservee && lienPdf && <InvitationPdf href={lienPdf} libelles={pdf} />}
+              {x.suite_reservee && !lienPdf && <SuiteReservee libelles={suite} />}
             </div>
           </details>
         );
